@@ -1,0 +1,14 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root,'tools','ldc','index.html'),'utf8');
+const renderer = fs.readFileSync(path.join(root,'tools','ldc','renderer.js'),'utf8');
+const main = fs.readFileSync(path.join(root,'tools','ldc','main.cjs'),'utf8');
+const historicalGuide = fs.readFileSync(path.join(root,'docs','history','ldc','LDC-v0.12.74.md'),'utf8');
+assert(/Launch \/ Focus Rush ID Maker/.test(html));
+assert(/Single-click Launch \/ Focus request sent/.test(renderer));
+assert(/v0\.12\.74/.test(historicalGuide));
+assert(/source housekeeping/i.test(historicalGuide));
+assert(/accepted baseline v0\.12\.73/i.test(historicalGuide));
+console.log('PASS: v0.12.74 historical LDC guide records the housekeeping candidate and v0.12.73 baseline while current single-click launch/focus behavior remains present');

@@ -1,0 +1,38 @@
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const ROOT = path.resolve(__dirname, '..');
+const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const plan = JSON.parse(read('tools/ldc/automation/plan-v0.12.80.json'));
+const runner = read('tools/ldc/automation/playwright-electron-runner.js');
+const acceptedRecord = read('docs/acceptance/ACCEPTANCE-RECORD-v0.12.80.md');
+const baselineManifest = JSON.parse(read('tools/ldc/protected-baseline-v0.12.79.json'));
+assert.strictEqual(plan.release, '0.12.80');
+assert.strictEqual(plan.driver, 'playwright-core/electron');
+assert(plan.steps.some(step => step.id === 'AUTO-PDF-001' && step.action === 'printPdfRegression'));
+assert(plan.pendingHuman.some(item => /Physical Epson.*USB-camera/i.test(item)));
+assert(plan.pendingHuman.some(item => /PDF PASS is not physical-output PASS/i.test(item)));
+assert(runner.includes("require('./print-pdf-proof.js')"));
+assert(runner.includes('renderPrintTestPage'));
+assert(runner.includes('new PrintEngine()'));
+assert(runner.includes('webContents.printToPDF'));
+assert(runner.includes('preferCSSPageSize: true'));
+assert(runner.includes("pageSize: { width: payload.widthIn, height: payload.heightIn }"));
+assert(runner.includes('physicalPrinterStatus'));
+assert.strictEqual(baselineManifest.acceptedBaseline, '0.12.79');
+assert.strictEqual(baselineManifest.allowedChanges.length, 0);
+assert(acceptedRecord.includes('ACCEPTED'));
+assert(acceptedRecord.includes('LDC-20260928095900-DB045D'));
+if (process.platform !== 'win32') {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'rush-v080-auto-'));
+  const result = spawnSync(process.execPath, [path.join(ROOT, 'tools/ldc/automation/playwright-electron-runner.js'), '--session-dir', temp, '--plan', path.join(ROOT, 'tools/ldc/automation/plan-v0.12.80.json')], { cwd: ROOT, encoding: 'utf8' });
+  assert.strictEqual(result.status, 0, result.stderr);
+  const report = JSON.parse(fs.readFileSync(path.join(temp, 'automation-report.json'), 'utf8'));
+  assert.strictEqual(report.status, 'NOT_APPLICABLE');
+  assert.strictEqual(report.release, '0.12.80');
+  assert.strictEqual(report.cleanup.status, 'PASS');
+  fs.rmSync(temp, { recursive: true, force: true });
+}
+console.log('PASS v0.12.80 historical Automatic Test Gate contract and accepted Windows Print-to-PDF evidence remain preserved.');

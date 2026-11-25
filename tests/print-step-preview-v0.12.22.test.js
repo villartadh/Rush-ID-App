@@ -1,0 +1,25 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "src", "index.html"), "utf8");
+const renderer = fs.readFileSync(path.join(root, "src", "renderer.js"), "utf8");
+const css = fs.readFileSync(path.join(root, "src", "ui.css"), "utf8");
+
+assert.match(html, /class="printWorkspace"/);
+assert.match(html, /class="printPreviewPanel"/);
+assert.match(html, /id="printPreviewImage"/);
+assert.match(html, /id="printPreviewSheetLabel"/);
+assert.match(html, /class="printStatusPanel"/);
+assert.match(html, /id="printValidation"/);
+assert.match(html, /id="printResult"/);
+assert.match(html, /id="printJob"[^>]*>🖨 Print<\/button>/);
+assert.doesNotMatch(html, /Print 4×6/);
+assert.match(renderer, /function renderPrintPreview\(\)/);
+assert.match(renderer, /drawPrintSheetCanvas\(layout, state\.printPreviewSheet, dpi\)/);
+assert.match(renderer, /canvas\.toDataURL\('image\/png'\)/);
+assert.match(renderer, /renderPrintPreview\(\);/);
+assert.ok(css.includes('.printWorkspace'));
+assert.ok(css.includes('.printPreviewPanel'));
+assert.ok(css.includes('.printStatusPanel'));
+console.log('PASS: v0.12.22 print preview/status workspace contract');

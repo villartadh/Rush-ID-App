@@ -1,0 +1,16 @@
+const fs=require('fs');const path=require('path');const assert=require('assert');
+const root=path.join(__dirname,'..');
+const main=fs.readFileSync(path.join(root,'src','main.js'),'utf8');
+const preload=fs.readFileSync(path.join(root,'src','preload.js'),'utf8');
+const vault=fs.readFileSync(path.join(root,'src','infrastructure','persistence','photo-vault-store.js'),'utf8');
+const renderer=fs.readFileSync(path.join(root,'src','renderer.js'),'utf8');
+const history=fs.readFileSync(path.join(root,'src','infrastructure','persistence','job-history-store.js'),'utf8');
+assert(vault.includes('aes-256-gcm'),'photo vault must use authenticated AES-256-GCM');
+assert(vault.includes('safeStorage.isEncryptionAvailable()'),'photo vault must require OS-backed encryption');
+assert(vault.includes('RIV1'),'photo vault record format missing');
+assert(main.includes('photo-vault-save')&&main.includes('photo-vault-read')&&main.includes('photo-vault-delete'),'photo vault IPC missing');
+assert(preload.includes('savePhotoVault')&&preload.includes('readPhotoVault'),'photo vault preload bridge missing');
+assert(history.includes('snapshot:')&&history.includes('assets:'),'history snapshot/asset metadata missing');
+assert(renderer.includes('currentJobSnapshot')&&renderer.includes('persistJobAssets'),'job snapshot persistence missing');
+assert(renderer.includes('data-reprint-job')&&renderer.includes('readPhotoVault'),'reprint UI/restore path missing');
+console.log('PASS: v0.10.18 encrypted photo vault + reprint contract');

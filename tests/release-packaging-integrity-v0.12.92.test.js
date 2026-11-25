@@ -1,0 +1,5 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path'); const ROOT=path.resolve(__dirname,'..');
+const required=['docs/releases/v0.12.92/RELEASE-DOSSIER-v0.12.92.md','docs/releases/v0.12.92/RELEASE-DOSSIER-v0.12.92.pdf','docs/acceptance/ACCEPTANCE-RECORD-v0.12.91.md','tools/ldc/automation/plan-v0.12.92.json','tools/pilot-preflight-v0.12.92.js','SOURCE-MANIFEST-v0.12.92.json']; required.forEach(r=>assert(fs.existsSync(path.join(ROOT,r)),`missing archived v0.12.92 release-control file: ${r}`));
+const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'SOURCE-MANIFEST-v0.12.92.json'),'utf8')); assert.strictEqual(manifest.release,'0.12.92'); assert(manifest.fileCount>=700,'archived v0.12.92 source manifest unexpectedly small');
+const plan=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/ldc/automation/plan-v0.12.92.json'),'utf8')); assert.strictEqual(plan.release,'0.12.92'); assert(plan.steps.some(x=>x.id==='AUTO-PDF-001'));
+console.log(`PASS archived v0.12.92 packaging evidence: ${manifest.fileCount} source-manifest entries preserved.`);

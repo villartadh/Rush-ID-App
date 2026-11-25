@@ -1,0 +1,12 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const notes = fs.readFileSync(path.join(ROOT, 'docs/releases/v0.12.78/legacy-records/RELEASE-NOTES-v0.12.78.md'), 'utf8');
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'SOURCE-MANIFEST-v0.12.78.json'), 'utf8'));
+assert(notes.includes('Based on accepted v0.12.77'));
+assert(notes.includes('62 unchanged v0.12.77 files; 1 authorized test-isolation change; 0 failures.'));
+assert.strictEqual(manifest.release, '0.12.78');
+assert(manifest.files.some(item => item.path === 'src/main.js'));
+assert(manifest.files.some(item => item.path === 'src/renderer.js'));
+console.log('PASS v0.12.78 historical production-protection record preserves the accepted v0.12.77 baseline and one-path test-isolation scope; live protection may advance for later corrective candidates.');

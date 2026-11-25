@@ -1,0 +1,21 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const controller = require(path.join(ROOT, 'tools/ldc/lib/display-scale-controller.js'));
+const ps = fs.readFileSync(path.join(ROOT, 'tools/ldc/display-scale-uia.ps1'), 'utf8');
+const guardian = fs.readFileSync(path.join(ROOT, 'tools/ldc/display-scale-guardian.js'), 'utf8');
+
+assert.deepStrictEqual(controller.TARGETS, [100,125,150]);
+assert.strictEqual(controller.percentFromScaleFactor(1), 100);
+assert.strictEqual(controller.percentFromScaleFactor(1.25), 125);
+assert.strictEqual(controller.percentFromScaleFactor(1.5), 150);
+assert.strictEqual(controller.normalizePercent(175), 175);
+assert.strictEqual(controller.normalizePercent('bad'), null);
+assert.strictEqual(controller.parseControllerResult('noise\n{"ok":true,"targetPercent":125}\n').targetPercent, 125);
+assert(ps.includes("Start-Process 'ms-settings:display'"), 'must use documented Windows Settings display URI');
+assert(ps.includes('UIAutomationClient') && ps.includes('ExpandCollapsePattern') && ps.includes('SelectionItemPattern'), 'must use Windows UI Automation patterns');
+assert(!/Registry|RegWrite|Set-ItemProperty|HKCU:|HKEY_/i.test(ps), 'must not write undocumented DPI registry values');
+assert(guardian.includes('originalPercent') && guardian.includes("'-Action','Set'"), 'guardian must request original-scale restoration');
+assert(guardian.includes('parentAlive'), 'guardian must detect LDC termination independently');
+console.log('PASS v0.12.83 display scale controller: 100/125/150 targets use Windows Settings UI Automation with original-scale recovery and no registry writes.');

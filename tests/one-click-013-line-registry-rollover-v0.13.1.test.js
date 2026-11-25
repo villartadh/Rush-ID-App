@@ -1,0 +1,12 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+const gate=fs.readFileSync(path.join(R,'tools/ldc/lib/gate-runner.js'),'utf8');
+const reg=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/registry-v0.13.1.json'),'utf8'));
+for(const p of ['tests/historical-final-ui-freeze-quality-accessibility-v0.12.69-v0.13.0.test.js','tests/historical-ldc-foundation-v0.12.70-v0.13.0.test.js','tests/historical-privacy-admin-boundary-v0.12.72-v0.13.0.test.js','tests/historical-playwright-gate-v0.12.78-v0.13.0.test.js']) assert(gate.includes(p),`One-Click runner must use archive-safe 0.13-line wrapper ${p}`);
+for(const p of ['tests/final-ui-freeze-quality-accessibility-v0.12.69.test.js','tests/ldc-foundation-v0.12.70.test.js','tests/privacy-admin-boundary-v0.12.72.test.js','tests/playwright-automatic-gate-v0.12.78.test.js']) assert(!gate.includes(`'${p}'`),`One-Click runner must not call stale direct 0.12-line assertion ${p}`);
+const files=reg.commands.map(x=>x.testFile);
+assert(!files.includes('tests/baseline-promotion-sync-v0.12.121.test.js'),'live registry must not execute archived v0.12.121 baseline test');
+assert(!files.includes('tests/scoped-production-protection-v0.12.120.test.js'),'live registry must not execute stale v0.12.119 protection test');
+assert(files.includes('tests/baseline-promotion-sync-v0.13.1.test.js'));
+assert(files.includes('tests/scoped-production-protection-v0.13.1.test.js'));
+assert.strictEqual(reg.acceptedBaseline,'0.12.121');
+console.log('PASS REG-131-001: One-Click uses archive-safe 0.13-line wrappers and current v0.12.121 baseline/protection contracts; stale direct assertions are excluded.');

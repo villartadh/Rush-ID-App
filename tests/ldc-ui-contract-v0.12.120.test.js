@@ -1,0 +1,3 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');const s=fs.readFileSync(path.join(R,'tools/ldc/automation/display-scale-smoke-runner.js'),'utf8');const a=fs.readFileSync(path.join(R,'tools/ldc/lib/winapp-ui-automation.js'),'utf8');
+for(const f of ['frame-package-preset-management','print-readiness-ready-state','settings-admin-operator-hierarchy','history-reprint-operator-separation','operator-status-consolidation']) assert(s.includes(`fixture: '${f}'`),`missing fixture ${f}`);assert(a.includes("mode === 'wgc'"));
+console.log('PASS v0.12.120 LDC contract: accepted v0.12.119 baseline plus five exact-HWND/WGC scaling fixtures are preserved.');

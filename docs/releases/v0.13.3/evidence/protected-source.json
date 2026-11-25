@@ -1,0 +1,19 @@
+{
+  "release": "0.13.3",
+  "baseline": "0.12.121",
+  "status": "PASS",
+  "baselineFiles": 63,
+  "currentFiles": 64,
+  "unchanged": 57,
+  "authorizedChanges": 7,
+  "failures": 0,
+  "authorizedPaths": [
+    "src/index.html",
+    "src/ui.css",
+    "src/renderer.js",
+    "src/preload.js",
+    "src/services/RendererComputeService.js",
+    "src/photo/photo-quality-inspector.js",
+    "src/diagnostics/monitor.js"
+  ]
+}

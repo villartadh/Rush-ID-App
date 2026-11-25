@@ -1,0 +1,6 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path'); const ROOT=path.resolve(__dirname,'..'); const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+const dossier=read('docs/releases/v0.12.85/RELEASE-DOSSIER-v0.12.85.md'); const acceptance=read('docs/acceptance/ACCEPTANCE-RECORD-v0.12.84.md'); const plan=JSON.parse(read('tools/ldc/automation/plan-v0.12.85.json'));
+for(const text of ['**Release:** v0.12.85','Accepted Baseline Promotion + Release Metadata Synchronization','**Accepted baseline:** v0.12.84','**Rollback baseline:** v0.12.80','LDC-20260929051339-860AA6','5782906136dda54aaa6c403c5869e76d56b2b3d2cd7e0f666e79bf656c4043c8']) assert(dossier.includes(text),`historical v0.12.85 dossier missing ${text}`);
+for(const text of ['100%','125%','150%','DPR 1.00','DPR 1.25','DPR 1.50','Restore','ACCEPTED','LDC-20260929051339-860AA6']) assert(acceptance.includes(text),`acceptance record missing ${text}`);
+assert.strictEqual(plan.release,'0.12.85'); assert(plan.planId.includes('v0.12.85'));
+console.log('PASS v0.12.85 historical accepted-baseline synchronization: archived dossier/plan preserve v0.12.84 native acceptance evidence and rollback v0.12.80 without constraining the live package version.');

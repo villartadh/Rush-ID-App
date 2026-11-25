@@ -1,0 +1,4 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.12.96.json'),'utf8'));const runner=fs.readFileSync(path.join(R,'tools/ldc/automation/playwright-electron-runner.js'),'utf8');
+assert.strictEqual(plan.release,'0.12.96');assert(plan.planId.includes('v0.12.96'));const a=plan.steps.find(x=>x.id==='AUTO-002');const b=plan.steps.find(x=>x.id==='AUTO-002B');assert(a&&b);assert.strictEqual(a.value,'v0.12.96 — One-Click Current-Title Stale-Check Collision Hotfix');assert(b.values.includes('v0.12.95'));assert(runner.includes("require('./stale-release-guard')"));assert(runner.includes('findStaleReleaseText'));
+console.log('PASS historical v0.12.96 One-Click plan/title and stale-guard contract remain archived without constraining the live package.');

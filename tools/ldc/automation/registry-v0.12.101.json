@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.101",
+  "title": "Accepted Baseline Promotion + Release-State Synchronization",
+  "acceptedBaseline": "0.12.100",
+  "requiredTestIds": [
+    "HIST-001",
+    "HIST-002",
+    "HIST-003",
+    "HIST-004",
+    "RPR-001",
+    "RPR-002",
+    "RPR-003",
+    "RPR-004",
+    "RPR-005",
+    "RPR-006",
+    "RPR-007",
+    "RPR-008",
+    "RPR-009",
+    "RPR-010",
+    "RPR-011",
+    "RPR-012",
+    "RPR-013",
+    "RPR-014",
+    "RPR-015",
+    "RPR-016",
+    "RPR-017",
+    "RPR-018",
+    "RPR-019",
+    "RPR-020",
+    "RPR-021",
+    "RPR-022",
+    "LAYOUT-097-001",
+    "LAYOUT-097-002",
+    "LAYOUT-097-003",
+    "LAYOUT-097-004",
+    "LAYOUT-097-005",
+    "PRINT-BASE-001",
+    "PRINT-BASE-002",
+    "PDF-BASE-001",
+    "PDF-BASE-002",
+    "AUTOGATE-100-001",
+    "AUTOGATE-100-002",
+    "VERSION-100-001",
+    "BASELINE-101-001"
+  ],
+  "commands": [
+    {
+      "label": "v0.12.101 accepted baseline promotion regression",
+      "testFile": "tests/baseline-promotion-sync-v0.12.101.test.js"
+    },
+    {
+      "label": "v0.12.101 Rush-mode History/Reprint accepted behavior regression",
+      "testFile": "tests/rush-mode-history-reprint-automation-v0.12.100.test.js"
+    },
+    {
+      "label": "v0.12.101 semantic-version rollover regression",
+      "testFile": "tests/version-rollover-v0.12.100.test.js"
+    },
+    {
+      "label": "v0.12.101 accepted layout/print protection regression",
+      "testFile": "tests/layout-print-protection-v0.12.98.test.js"
+    },
+    {
+      "label": "v0.12.101 scoped production protection",
+      "testFile": "tests/scoped-production-protection-v0.12.101.test.js"
+    }
+  ],
+  "countPolicy": "Expected release-specific test count is derived from requiredTestIds; command count is derived from commands. No hard-coded v0.12.101 count is authoritative elsewhere."
+}

@@ -1,0 +1,10 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+const b=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/protected-baseline-v0.12.119.json'),'utf8'));
+const a=fs.readFileSync(path.join(R,'docs/acceptance/ACCEPTANCE-RECORD-v0.12.119.md'),'utf8');
+const {loadProtectedManifest}=require(path.join(R,'tools/ldc/lib/protected-contracts.js'));
+const runner=require(path.join(R,'tools/ldc/lib/display-scaling-runner.js'));
+assert.strictEqual(b.acceptedBaseline,'0.12.119');assert.strictEqual(b.fileCount,63);
+assert.deepStrictEqual(b.allowedChanges.map(x=>x.path).sort(),['src/diagnostics/monitor.js','src/index.html','src/ui.css']);
+assert.strictEqual(loadProtectedManifest().acceptedBaseline,'0.12.119');assert.strictEqual(runner.resolveAcceptedBaseline(),'0.12.119');
+for(const x of ['ACCEPTED / IMMUTABLE','LDC-20261004234551-F3C8A0','LDC-20261004234736-3C0CAA','81 / 81','37 / 37','100% / 125% / 150% PASS']) assert(a.includes(x),`v0.12.119 acceptance record missing ${x}`);
+console.log('PASS BASELINE-120-001: accepted v0.12.119 baseline is authoritative and only App Status presentation files are authorized for v0.12.120.');

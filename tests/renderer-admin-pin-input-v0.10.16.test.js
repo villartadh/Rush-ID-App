@@ -1,0 +1,13 @@
+const fs=require('fs'); const path=require('path');
+const root=path.join(__dirname,'..');
+const renderer=fs.readFileSync(path.join(root,'src','renderer.js'),'utf8');
+const html=fs.readFileSync(path.join(root,'src','index.html'),'utf8');
+const styles=fs.readFileSync(path.join(root,'src','styles.css'),'utf8');
+if(!renderer.includes("input.disabled = false")) throw new Error('Admin PIN input must be explicitly enabled.');
+if(!renderer.includes("input.readOnly = false")) throw new Error('Admin PIN input must be explicitly editable.');
+if(!renderer.includes("const digits=String(input.value||'').replace(/\\D/g,'').slice(0,6)")) throw new Error('Admin PIN input must sanitize to six digits.');
+if(!renderer.includes('requestAnimationFrame(focusInput); setTimeout(focusInput,0); setTimeout(focusInput,50); setTimeout(focusInput,150);')) throw new Error('Admin PIN input focus handoff is missing.');
+if(!html.includes('id="adminPinModalInput"') || !html.includes('type="text"') || !html.includes('inputmode="numeric"')) throw new Error('Admin PIN input must use an editable text input with numeric input mode.');
+if(!styles.includes('.modalPinInput:focus')) throw new Error('Admin PIN focus styling is missing.');
+if(!styles.includes('@media (max-width:900px)')) throw new Error('Responsive 900px breakpoint is missing.');
+console.log('PASS: v0.10.18 Admin PIN input + responsive UI contract');

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.113",
+  "status": "PASS",
+  "command": "npm run test:v0.12.113",
+  "contracts": [
+    "PKG-113-001 PASS - all 17 Automatic Gate registry testFile entries exist",
+    "SCALE-113-001 PASS - photo load -> authoritative Step 3 re-entry -> visible quantity/add -> normal Continue",
+    "BOOT-112-001 PASS - benign native stderr cannot fail exit-code-0 bootstrap; non-zero exits fail closed",
+    "SCALE-111-001 PASS - production-generated readiness + zero new operator ERROR diagnostics",
+    "Protected source PASS - 61 unchanged + exactly 2 carried-forward authorized UI files"
+  ]
+}

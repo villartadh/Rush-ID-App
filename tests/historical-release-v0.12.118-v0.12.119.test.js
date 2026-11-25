@@ -1,0 +1,14 @@
+const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
+const R=path.resolve(__dirname,'..');
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.12.118.json'),'utf8'));
+const reg=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/registry-v0.12.118.json'),'utf8'));
+const man=JSON.parse(fs.readFileSync(path.join(R,'SOURCE-MANIFEST-v0.12.118.json'),'utf8'));
+const rej=fs.readFileSync(path.join(R,'docs/releases/v0.12.118/REJECTION-RECORD-v0.12.118.md'),'utf8');
+assert.strictEqual(plan.release,'0.12.118');
+assert.strictEqual(reg.release,'0.12.118');
+assert.strictEqual(reg.acceptedBaseline,'0.12.116');
+assert.strictEqual(man.release,'0.12.118');
+for(const token of ['REJECTED / NOT ACCEPTED','LDC-20261004141510-1E66A3','LDC-20261004141738-F4EFC7','78/80','History/Reprint operator separation regression','Settings/Admin accepted behavior regression']) assert(rej.includes(token),`v0.12.118 rejection record missing ${token}`);
+console.log('PASS HIST-118-119: archived v0.12.118 release identity, accepted baseline, scaling PASS and One-Click version-pinned behavior-test rejection are preserved without pinning the live package version.');

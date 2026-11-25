@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.112",
+  "status": "PASS - LOCAL ENGINEERING",
+  "acceptedBaseline": "0.12.101",
+  "rootCause": "Windows PowerShell 5.1 treated benign redirected native stderr from successful npm install as a terminating PowerShell error under global ErrorActionPreference=Stop before LASTEXITCODE evaluation.",
+  "changeScope": [
+    "tools/bootstrap-launch.ps1",
+    "versioned release/test/documentation infrastructure"
+  ],
+  "productionSrcChanged": false,
+  "targetedGate": {
+    "status": "PASS",
+    "testId": "BOOT-112-001",
+    "command": "npm run test:v0.12.112"
+  },
+  "pilotPreflight": {
+    "status": "PASS",
+    "requiredFailures": 0,
+    "advisories": 5
+  },
+  "protectedSource": {
+    "status": "PASS",
+    "baseline": "0.12.101",
+    "unchanged": 61,
+    "authorizedChanges": [
+      "src/index.html",
+      "src/ui.css"
+    ],
+    "failures": 0
+  },
+  "historicalRegression": {
+    "status": "PASS",
+    "groupsPassed": 145,
+    "groupsTotal": 145,
+    "attempt1": "FAIL at historical v0.12.58 source-text compatibility assertion; repaired with nonfunctional historical markers while retaining safe Invoke-NativeLogged invocation"
+  },
+  "windowsAcceptance": "PENDING",
+  "physicalEpsonPrint": "NOT REQUIRED - no production print/layout/raster/printer-handoff change"
+}

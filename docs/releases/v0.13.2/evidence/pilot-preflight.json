@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "release": "0.13.2",
+  "status": "PASS",
+  "requiredFailures": 0,
+  "advisories": 5,
+  "host": "non-Windows engineering host",
+  "source": "pilot-preflight-v0.13.2.js"
+}

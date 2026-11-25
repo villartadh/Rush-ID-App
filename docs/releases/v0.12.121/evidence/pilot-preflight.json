@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.121",
+  "generatedAt": "2026-10-05T01:27:04.659Z",
+  "platform": "linux",
+  "node": "v22.16.0",
+  "status": "PASS",
+  "failCount": 0,
+  "advisoryCount": 5,
+  "results": [
+    {
+      "id": "app-version",
+      "label": "Application version",
+      "status": "PASS",
+      "detail": "0.12.121 (expected 0.12.121)",
+      "severity": "required"
+    },
+    {
+      "id": "node-runtime",
+      "label": "Node runtime",
+      "status": "PASS",
+      "detail": "v22.16.0 (required >=22.12.0)",
+      "severity": "required"
+    },
+    {
+      "id": "electron-pin",
+      "label": "Electron dependency pin",
+      "status": "PASS",
+      "detail": "44.2.0 (expected 44.2.0)",
+      "severity": "required"
+    },
+    {
+      "id": "playwright-pin",
+      "label": "Playwright-core dependency pin",
+      "status": "PASS",
+      "detail": "1.63.0 (expected 1.63.0)",
+      "severity": "required"
+    },
+    {
+      "id": "file:src/main.js",
+      "label": "Main process",
+      "status": "PASS",
+      "detail": "src/main.js"
+    },
+    {
+      "id": "file:src/preload.js",
+      "label": "Preload bridge",
+      "status": "PASS",
+      "detail": "src/preload.js"
+    },
+    {
+      "id": "file:src/renderer.js",
+      "label": "Renderer",
+      "status": "PASS",
+      "detail": "src/renderer.js"
+    },
+    {
+      "id": "file:src/services/BackupService.js",
+      "label": "Backup service",
+      "status": "PASS",
+      "detail": "src/services/BackupService.js"
+    },
+    {
+      "id": "file:src/photo/auto-frame.js",
+      "label": "Auto Frame optimizer",
+      "status": "PASS",
+      "detail": "src/photo/auto-frame.js"
+    },
+    {
+      "id": "file:tests/support/runtime-workflow-harness-v0.12.57.js",
+      "label": "Runtime workflow harness",
+      "status": "PASS",
+      "detail": "tests/support/runtime-workflow-harness-v0.12.57.js"
+    },
+    {
+      "id": "file:PILOT-ACCEPTANCE-CHECKLIST.md",
+      "label": "Pilot acceptance checklist",
+      "status": "PASS",
+      "detail": "PILOT-ACCEPTANCE-CHECKLIST.md"
+    },
+    {
+      "id": "file:PILOT-RECOVERY-RUNBOOK.md",
+      "label": "Pilot recovery runbook",
+      "status": "PASS",
+      "detail": "PILOT-RECOVERY-RUNBOOK.md"
+    },
+    {
+      "id": "file:docs/releases/README.md",
+      "label": "Release documentation index",
+      "status": "PASS",
+      "detail": "docs/releases/README.md"
+    },
+    {
+      "id": "file:docs/releases/v0.12.121/RELEASE-DOSSIER-v0.12.121.md",
+      "label": "Current Release Dossier",
+      "status": "PASS",
+      "detail": "docs/releases/v0.12.121/RELEASE-DOSSIER-v0.12.121.md"
+    },
+    {
+      "id": "file:docs/releases/v0.12.121/RELEASE-DOSSIER-v0.12.121.pdf",
+      "label": "Current Release Dossier PDF",
+      "status": "PASS",
+      "detail": "docs/releases/v0.12.121/RELEASE-DOSSIER-v0.12.121.pdf"
+    },
+    {
+      "id": "file:tools/ldc/automation/plan-v0.12.121.json",
+      "label": "Automatic Test Gate plan",
+      "status": "PASS",
+      "detail": "tools/ldc/automation/plan-v0.12.121.json"
+    },
+    {
+      "id": "file:tools/ldc/automation/playwright-electron-runner.js",
+      "label": "Playwright Electron runner",
+      "status": "PASS",
+      "detail": "tools/ldc/automation/playwright-electron-runner.js"
+    },
+    {
+      "id": "file:tools/ldc/automation/print-pdf-proof.js",
+      "label": "Print-to-PDF proof validator",
+      "status": "PASS",
+      "detail": "tools/ldc/automation/print-pdf-proof.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/visual-review.js",
+      "label": "Visual evidence review",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/visual-review.js"
+    },
+    {
+      "id": "file:tests/bootstrap-native-stderr-v0.12.112.test.js",
+      "label": "Windows PowerShell native stderr bootstrap regression",
+      "status": "PASS",
+      "detail": "tests/bootstrap-native-stderr-v0.12.112.test.js"
+    },
+    {
+      "id": "file:tests/baseline-promotion-sync-v0.12.121.test.js",
+      "label": "Accepted v0.12.119 baseline promotion regression",
+      "status": "PASS",
+      "detail": "tests/baseline-promotion-sync-v0.12.121.test.js"
+    },
+    {
+      "id": "file:tests/live-history-reprint-behavior.test.js",
+      "label": "History/Reprint operator separation regression",
+      "status": "PASS",
+      "detail": "tests/live-history-reprint-behavior.test.js"
+    },
+    {
+      "id": "file:tests/display-scaling-history-reprint-fixture-v0.12.117.test.js",
+      "label": "History/Reprint scaling fixture regression",
+      "status": "PASS",
+      "detail": "tests/display-scaling-history-reprint-fixture-v0.12.117.test.js"
+    },
+    {
+      "id": "file:tests/live-settings-admin-behavior.test.js",
+      "label": "Settings/Admin accepted hierarchy regression",
+      "status": "PASS",
+      "detail": "tests/live-settings-admin-behavior.test.js"
+    },
+    {
+      "id": "file:tests/display-scaling-settings-fixture-v0.12.116.test.js",
+      "label": "Settings/Admin scaling fixture regression",
+      "status": "PASS",
+      "detail": "tests/display-scaling-settings-fixture-v0.12.116.test.js"
+    },
+    {
+      "id": "file:tests/one-click-historical-baseline-rollover-v0.12.115.test.js",
+      "label": "One-Click historical baseline registry rollover regression",
+      "status": "PASS",
+      "detail": "tests/one-click-historical-baseline-rollover-v0.12.115.test.js"
+    },
+    {
+      "id": "file:tests/one-click-live-behavior-version-independence-v0.12.119.test.js",
+      "label": "Live behavior version-independence regression",
+      "status": "PASS",
+      "detail": "tests/one-click-live-behavior-version-independence-v0.12.119.test.js"
+    },
+    {
+      "id": "file:tests/playwright-assert-hidden-action-v0.12.121.test.js",
+      "label": "One-Click assertHidden action support regression",
+      "status": "PASS",
+      "detail": "tests/playwright-assert-hidden-action-v0.12.121.test.js"
+    },
+    {
+      "id": "file:tests/operator-status-consolidation-v0.12.120.test.js",
+      "label": "Operator status consolidation regression",
+      "status": "PASS",
+      "detail": "tests/operator-status-consolidation-v0.12.120.test.js"
+    },
+    {
+      "id": "file:tests/display-scaling-operator-status-fixture-v0.12.120.test.js",
+      "label": "Operator status scaling fixture regression",
+      "status": "PASS",
+      "detail": "tests/display-scaling-operator-status-fixture-v0.12.120.test.js"
+    },
+    {
+      "id": "file:tests/acceptance-registry-file-existence-v0.12.121.test.js",
+      "label": "Automatic Gate registry file-existence regression",
+      "status": "PASS",
+      "detail": "tests/acceptance-registry-file-existence-v0.12.121.test.js"
+    },
+    {
+      "id": "file:tests/display-scaling-baseline-loader-v0.12.114.test.js",
+      "label": "Accepted-baseline display-scaling loader regression",
+      "status": "PASS",
+      "detail": "tests/display-scaling-baseline-loader-v0.12.114.test.js"
+    },
+    {
+      "id": "file:tests/display-scaling-step4-fixture-navigation-v0.12.113.test.js",
+      "label": "Step 4 fixture navigation regression",
+      "status": "PASS",
+      "detail": "tests/display-scaling-step4-fixture-navigation-v0.12.113.test.js"
+    },
+    {
+      "id": "file:tests/display-scaling-step4-diagnostic-coherence-v0.12.111.test.js",
+      "label": "Step 4 diagnostic-coherence scaling regression",
+      "status": "PASS",
+      "detail": "tests/display-scaling-step4-diagnostic-coherence-v0.12.111.test.js"
+    },
+    {
+      "id": "security-context-isolation",
+      "label": "Electron context isolation",
+      "status": "PASS",
+      "detail": "contextIsolation: true",
+      "severity": "required"
+    },
+    {
+      "id": "security-node-integration",
+      "label": "Renderer Node integration disabled",
+      "status": "PASS",
+      "detail": "nodeIntegration: false",
+      "severity": "required"
+    },
+    {
+      "id": "security-sandbox",
+      "label": "Electron renderer sandbox",
+      "status": "PASS",
+      "detail": "sandbox: true",
+      "severity": "required"
+    },
+    {
+      "id": "automation-isolated-userdata",
+      "label": "Automatic Test Gate isolated userData",
+      "status": "PASS",
+      "detail": "test-only userData is validated and assigned before the single-instance lock",
+      "severity": "required"
+    },
+    {
+      "id": "preload-isolation",
+      "label": "Preload compute isolation",
+      "status": "PASS",
+      "detail": "no direct preload imports of application compute modules",
+      "severity": "required"
+    },
+    {
+      "id": "layout-six-up",
+      "label": "Six 2×2 photos fit one 4×6 sheet",
+      "status": "PASS",
+      "detail": "6 photos / 1 sheet(s)",
+      "severity": "required"
+    },
+    {
+      "id": "layout-nine-up",
+      "label": "Nine 2×2 photos require two 4×6 sheets",
+      "status": "PASS",
+      "detail": "9 photos / 2 sheet(s)",
+      "severity": "required"
+    },
+    {
+      "id": "print-profile",
+      "label": "Production print profile validates",
+      "status": "PASS",
+      "detail": "4×6 / 300 DPI / Windows dialog contract",
+      "severity": "required"
+    },
+    {
+      "id": "print-raster-contract",
+      "label": "Renderer 4×6 raster contract",
+      "status": "PASS",
+      "detail": "1800×1200 pixels at 300 DPI",
+      "severity": "required"
+    },
+    {
+      "id": "print-pdf-proof-contract",
+      "label": "Automated Print-to-PDF proof contract",
+      "status": "PASS",
+      "detail": "production calibration raster -> PrintEngine HTML -> Electron printToPDF -> 6x4 MediaBox inspection",
+      "severity": "required"
+    },
+    {
+      "id": "reprint-gate",
+      "label": "Reprint Step 3 review gate",
+      "status": "PASS",
+      "detail": "History → Reprint requires Step 3 review before Step 4",
+      "severity": "required"
+    },
+    {
+      "id": "diagnostic-monitor",
+      "label": "Operator-friendly Diagnostic Monitor contract",
+      "status": "PASS",
+      "detail": "plain-language status in normal UI; raw technical evidence reserved for archived support reports",
+      "severity": "required"
+    },
+    {
+      "id": "ldc-operator-status",
+      "label": "Operator-friendly LDC status contract",
+      "status": "PASS",
+      "detail": "plain-language progress only; raw command output remains in background evidence files",
+      "severity": "required"
+    },
+    {
+      "id": "display-scale-gate",
+      "label": "Guarded Windows display scaling gate contract",
+      "status": "PASS",
+      "detail": "100/125/150% native scaling via Windows Settings UI Automation with original-setting recovery and no DPI registry writes",
+      "severity": "required"
+    },
+    {
+      "id": "display-scale-baseline-sync",
+      "label": "Display scaling uses live protected baseline",
+      "status": "PASS",
+      "detail": "scaling session baseline derives from tools/ldc protected-baseline pointer",
+      "severity": "required"
+    },
+    {
+      "id": "display-scale-winapp-adapter",
+      "label": "Microsoft WinApp exact-HWND UI Automation/WGC adapter",
+      "status": "PASS",
+      "detail": "exact HWND is verified with Microsoft UI Automation and captured through WGC; foreground state is not acceptance-critical",
+      "severity": "required"
+    },
+    {
+      "id": "display-scale-wgc-frame-path",
+      "label": "WinApp WGC frame-artifact path contract",
+      "status": "PASS",
+      "detail": "reported frameArtifacts.directory is authoritative; fallback strips the video extension",
+      "severity": "required"
+    },
+    {
+      "id": "display-scale-step3-evidence",
+      "label": "Display scaling captures changed Step 3 hierarchy",
+      "status": "PASS",
+      "detail": "100/125/150% smoke evidence targets Package presets, Manage presets, and Sheet layout",
+      "severity": "required"
+    },
+    {
+      "id": "winapp-bootstrap-contract",
+      "label": "One-click bootstrap provisions pinned Microsoft WinApp CLI",
+      "status": "PASS",
+      "detail": "Microsoft WinApp CLI 0.7.0 is installed only when missing",
+      "severity": "required"
+    },
+    {
+      "id": "protected-v0.12.119-src-scope",
+      "label": "v0.12.121 production source protection",
+      "status": "PASS",
+      "detail": "60 unchanged v0.12.119 files; 3 authorized App Status presentation change(s); 0 failure(s)",
+      "severity": "required"
+    },
+    {
+      "id": "history-reprint-isolation",
+      "label": "History/Reprint working identity separation",
+      "status": "PASS",
+      "detail": "reprint activeJobId is isolated from immutable sourceJobId and persisted as audit linkage",
+      "severity": "required"
+    },
+    {
+      "id": "file:tools/ldc/main.cjs",
+      "label": "LDC tools/ldc/main.cjs",
+      "status": "PASS",
+      "detail": "tools/ldc/main.cjs"
+    },
+    {
+      "id": "file:tools/ldc/preload.cjs",
+      "label": "LDC tools/ldc/preload.cjs",
+      "status": "PASS",
+      "detail": "tools/ldc/preload.cjs"
+    },
+    {
+      "id": "file:tools/ldc/index.html",
+      "label": "LDC tools/ldc/index.html",
+      "status": "PASS",
+      "detail": "tools/ldc/index.html"
+    },
+    {
+      "id": "file:tools/ldc/renderer.js",
+      "label": "LDC tools/ldc/renderer.js",
+      "status": "PASS",
+      "detail": "tools/ldc/renderer.js"
+    },
+    {
+      "id": "file:tools/ldc/styles.css",
+      "label": "LDC tools/ldc/styles.css",
+      "status": "PASS",
+      "detail": "tools/ldc/styles.css"
+    },
+    {
+      "id": "file:tools/ldc/gate-cli.js",
+      "label": "LDC tools/ldc/gate-cli.js",
+      "status": "PASS",
+      "detail": "tools/ldc/gate-cli.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/gate-runner.js",
+      "label": "LDC tools/ldc/lib/gate-runner.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/gate-runner.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/session-store.js",
+      "label": "LDC tools/ldc/lib/session-store.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/session-store.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/automation-runtime.js",
+      "label": "LDC tools/ldc/lib/automation-runtime.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/automation-runtime.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/visual-review.js",
+      "label": "LDC tools/ldc/lib/visual-review.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/visual-review.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/gate-report.js",
+      "label": "LDC tools/ldc/lib/gate-report.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/gate-report.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/display-scale-controller.js",
+      "label": "LDC tools/ldc/lib/display-scale-controller.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/display-scale-controller.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/display-scaling-runner.js",
+      "label": "LDC tools/ldc/lib/display-scaling-runner.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/display-scaling-runner.js"
+    },
+    {
+      "id": "file:tools/ldc/lib/winapp-ui-automation.js",
+      "label": "LDC tools/ldc/lib/winapp-ui-automation.js",
+      "status": "PASS",
+      "detail": "tools/ldc/lib/winapp-ui-automation.js"
+    },
+    {
+      "id": "file:tools/ldc/display-scale-uia.ps1",
+      "label": "LDC tools/ldc/display-scale-uia.ps1",
+      "status": "PASS",
+      "detail": "tools/ldc/display-scale-uia.ps1"
+    },
+    {
+      "id": "file:tools/ldc/display-scale-guardian.js",
+      "label": "LDC tools/ldc/display-scale-guardian.js",
+      "status": "PASS",
+      "detail": "tools/ldc/display-scale-guardian.js"
+    },
+    {
+      "id": "file:tools/ldc/automation/display-scale-smoke-runner.js",
+      "label": "LDC tools/ldc/automation/display-scale-smoke-runner.js",
+      "status": "PASS",
+      "detail": "tools/ldc/automation/display-scale-smoke-runner.js"
+    },
+    {
+      "id": "file:tools/ldc/automation/playwright-electron-runner.js",
+      "label": "LDC tools/ldc/automation/playwright-electron-runner.js",
+      "status": "PASS",
+      "detail": "tools/ldc/automation/playwright-electron-runner.js"
+    },
+    {
+      "id": "file:tools/ldc/automation/stale-release-guard.js",
+      "label": "LDC tools/ldc/automation/stale-release-guard.js",
+      "status": "PASS",
+      "detail": "tools/ldc/automation/stale-release-guard.js"
+    },
+    {
+      "id": "file:tools/ldc/automation/plan-v0.12.121.json",
+      "label": "LDC tools/ldc/automation/plan-v0.12.121.json",
+      "status": "PASS",
+      "detail": "tools/ldc/automation/plan-v0.12.121.json"
+    },
+    {
+      "id": "temp-write",
+      "label": "Local temporary storage write/read",
+      "status": "PASS",
+      "detail": "/tmp",
+      "severity": "required"
+    },
+    {
+      "id": "yunet-model",
+      "label": "YuNet model installed",
+      "status": "ADVISORY",
+      "detail": "run tools/install-face-engine.ps1",
+      "severity": "advisory"
+    },
+    {
+      "id": "modnet-model",
+      "label": "MODNet model installed",
+      "status": "ADVISORY",
+      "detail": "run tools/install-face-engine.ps1",
+      "severity": "advisory"
+    },
+    {
+      "id": "winapp-cli-installed",
+      "label": "Microsoft WinApp CLI available",
+      "status": "ADVISORY",
+      "detail": "Windows-only dependency; one-click Windows bootstrap provisions Microsoft.winappcli 0.7.0",
+      "severity": "advisory"
+    },
+    {
+      "id": "playwright-installed",
+      "label": "Playwright-core automation runtime installed",
+      "status": "ADVISORY",
+      "detail": "run npm install; the one-click launcher installs the pinned automation dependency",
+      "severity": "advisory"
+    },
+    {
+      "id": "electron-installed",
+      "label": "Electron binary installed",
+      "status": "ADVISORY",
+      "detail": "run npm install and npm run electron:install",
+      "severity": "advisory"
+    }
+  ]
+}

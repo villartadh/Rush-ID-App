@@ -1,0 +1,14 @@
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+const root = path.join(__dirname, "..");
+const renderer = fs.readFileSync(path.join(root, "src", "renderer.js"), "utf8");
+const main = fs.readFileSync(path.join(root, "src", "main.js"), "utf8");
+assert(renderer.includes("const SESSION_ID ="), "renderer must create one session id at application load");
+assert(main.includes("DiagnosticCore.buffer(5000)"), "renderer diagnostic console must retain a long session history");
+assert(renderer.includes("sessionId: SESSION_ID"), "renderer logs must carry the session id");
+assert(main.includes("fs.appendFileSync(logFile"), "main process must append logs rather than replace the session log");
+assert(main.includes('process.on("uncaughtException"'), "uncaught exceptions must remain logged");
+assert(main.includes('process.on("unhandledRejection"'), "unhandled rejections must remain logged");
+assert(main.includes("clear-current-log"), "explicit manual clear must remain available");
+console.log("PASS: v0.12.32 continuous session logging contract");

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "release": "0.13.1",
+  "baseline": "0.12.121",
+  "status": "PASS",
+  "expectedFileCount": 63,
+  "actualFileCount": 64,
+  "unchangedFileCount": 58,
+  "authorizedChangeCount": 6,
+  "authorizedChanges": [
+    "src/index.html",
+    "src/preload.js",
+    "src/renderer.js",
+    "src/services/RendererComputeService.js",
+    "src/ui.css",
+    "src/photo/photo-quality-inspector.js"
+  ],
+  "failureCount": 0
+}

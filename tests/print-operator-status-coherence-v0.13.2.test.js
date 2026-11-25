@@ -1,0 +1,20 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const R = path.resolve(__dirname, '..');
+const monitor = fs.readFileSync(path.join(R, 'src/diagnostics/monitor.js'), 'utf8');
+const renderer = fs.readFileSync(path.join(R, 'src/renderer.js'), 'utf8');
+const runner = fs.readFileSync(path.join(R, 'tools/ldc/automation/playwright-electron-runner.js'), 'utf8');
+const plan = JSON.parse(fs.readFileSync(path.join(R, 'tools/ldc/automation/plan-v0.13.2.json'), 'utf8'));
+
+assert(monitor.includes('if (/raster preparation started/i.test(message)) return null;'), 'raster preparation telemetry must stay out of operator status');
+assert(monitor.includes('const preparing = /submission started|print job started|calibration print started/i.test(message);'), 'operator status must only enter Preparing for an explicit print submission');
+assert(renderer.includes("logEvent('INFO','PRINT',testPage?'Calibration print started':'Print job submission started',{testPage});"), 'renderer must emit authoritative print-attempt start event');
+const submitIndex = renderer.indexOf("Print job submission started");
+const rasterIndex = renderer.indexOf('renderPrintRaster().pages', submitIndex);
+assert(submitIndex >= 0 && rasterIndex > submitIndex, 'print submission start must be emitted before raster generation for the real print attempt');
+assert(runner.includes("case 'printStatusCoherenceRegression'"), 'Playwright runner must support the print status coherence regression action');
+const step = plan.steps.find(x => x.id === 'AUTO-PRINTSTAT-132');
+assert(step, 'AUTO-PRINTSTAT-132 must exist');
+assert.strictEqual(step.action, 'printStatusCoherenceRegression');
+console.log('PASS PRINTSTAT-132-001: raster telemetry cannot overwrite authoritative print Ready state; explicit print attempts transition Preparing -> Ready and Windows automation verifies the sequence.');

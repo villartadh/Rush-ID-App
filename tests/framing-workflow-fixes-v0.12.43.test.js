@@ -1,0 +1,18 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+const renderer = fs.readFileSync(path.join(root, 'src', 'renderer.js'), 'utf8');
+const detector = fs.readFileSync(path.join(root, 'tools', 'face-detector.py'), 'utf8');
+assert(!html.includes('Realtime Orientation Preview'), 'Redundant Step 3 orientation preview must not return.');
+assert(html.includes('Photo Framing &amp; Adjustments'), 'Step 3 framing workspace must remain.');
+assert(html.includes('id="livePreviewGuides"'), 'Step 2 AI Guides toggle must exist.');
+assert(renderer.includes('drawReviewAIGuides(ctx, canvas);') && (renderer.includes('state.reviewGuides') || renderer.includes('state.showGuides')), 'Step 2 AI guides must render on the photo preview behind an explicit visibility state.');
+assert(renderer.includes('await detectFaceLocally();'), 'Enabling AI Guides should be able to initiate local detection when needed.');
+assert(renderer.includes('state.faceSafe = false;'), 'Detection must not silently consume the Auto Frame action.');
+assert(renderer.includes('state.faceSafe = true;'), 'Auto Frame must explicitly enable the guided crop.');
+assert(renderer.includes('state.editor.offsetX = 0;') && renderer.includes('state.editor.offsetY = 0;'), 'Auto Frame must reset manual pan before applying the automatic crop.');
+assert(renderer.includes('Math.min(5'), 'Step 3 zoom range must support a useful working range beyond 3×.');
+assert(detector.includes('selected_face["landmarks"]'), 'Selected detector result must preserve landmarks for guides/quality analysis.');
+console.log('PASS: v0.12.43 framing workflow fixes contract');

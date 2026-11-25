@@ -1,0 +1,3 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path'); const ROOT=path.resolve(__dirname,'..'); const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8'); const pre=read('tools/pilot-preflight-v0.12.93.js'); const dossier=read('docs/releases/v0.12.93/RELEASE-DOSSIER-v0.12.93.md'); const plan=JSON.parse(read('tools/ldc/automation/plan-v0.12.93.json'));
+assert(pre.includes("appVersion: '0.12.93'")); assert(pre.includes('v0.12.93/RELEASE-DOSSIER-v0.12.93.md')); assert(pre.includes('plan-v0.12.93.json')); assert(dossier.includes('**Release:** v0.12.93')); assert.strictEqual(plan.release,'0.12.93');
+console.log('PASS archived v0.12.93 bootstrap/preflight synchronization.');

@@ -1,0 +1,21 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'src', 'ui.css'), 'utf8');
+
+assert(html.includes('class="settingsDisclosure privacyDetails settingsSection"'));
+assert(html.includes('class="settingsDisclosure backupDetails settingsSection"'));
+assert(html.includes('<b>Backup &amp; recovery</b>'));
+assert(html.includes('<small>Create and verify a local update-safety backup</small>'));
+assert(css.includes('.settingsDrawerCard .settingsDisclosure > summary'));
+assert(css.includes('align-items: flex-start'));
+assert(css.includes('gap: 8px'));
+assert(css.includes('.settingsDrawerCard .settingsDisclosure > summary > span { display: grid;'));
+assert(css.includes('gap: 4px'));
+assert(css.includes('.settingsDrawerCard .settingsDisclosure > summary small { display: block;'));
+assert(css.includes('overflow-wrap: anywhere'));
+assert(css.includes('summary:focus-visible'));
+assert(css.includes('@media (max-width: 760px)'));
+console.log('PASS: v0.12.77 Settings disclosure layout separates Backup & recovery title/helper text, preserves focus visibility, and wraps cleanly in narrower/scaled workspaces');

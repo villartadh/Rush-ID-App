@@ -1,0 +1,17 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const releaseNotes = fs.readFileSync(path.join(root,'docs','history','release-notes','RELEASE-NOTES-v0.12.72.md'),'utf8');
+const ldcDoc = fs.readFileSync(path.join(root,'docs','history','ldc','LDC-v0.12.72.md'),'utf8');
+const renderer = fs.readFileSync(path.join(root,'tools','ldc','renderer.js'),'utf8');
+const gate = fs.readFileSync(path.join(root,'tools','ldc','lib','gate-runner.js'),'utf8');
+assert.match(releaseNotes, /Privacy\/Admin Service Boundary & Recovery Hardening/);
+assert.match(ldcDoc, /v0\.12\.71/);
+assert.match(renderer, /authorizedChangeCount/);
+assert.match(renderer, /unchangedFileCount/);
+assert.match(gate, /v0\.12\.72 privacy operations regression/);
+assert.match(gate, /v0\.12\.72 privacy\/admin boundary regression/);
+assert.match(gate, /v0\.12\.72 scoped production protection/);
+assert.match(releaseNotes, /Physical printing is not newly required|printing/i);
+console.log('PASS: v0.12.72 historical LDC/privacy scope remains preserved while later candidates may advance the active baseline and gate wording');

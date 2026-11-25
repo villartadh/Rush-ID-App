@@ -1,0 +1,14 @@
+const assert = require('assert');
+const { JOB_SESSION_SCHEMA, createJobSession, updateCustomer, updateSource, customerLabel } = require('../src/core/job-session');
+const s = createJobSession({ jobId: 'JOB-TEST' });
+assert.equal(s.schemaVersion, JOB_SESSION_SCHEMA);
+assert.equal(s.jobId, 'JOB-TEST');
+assert.ok(s.createdAt);
+assert.equal(customerLabel(s), 'Walk-in Customer');
+updateCustomer(s, { name: 'Juan Dela Cruz', mobile: '09171234567', reference: 'School ID' });
+assert.deepEqual(s.customer, { name: 'Juan Dela Cruz', mobile: '09171234567', reference: 'School ID' });
+updateSource(s, { fileName: 'photo.jpg', width: 1000, height: 800 });
+assert.equal(s.source.fileName, 'photo.jpg');
+assert.equal(s.source.width, 1000);
+assert.equal(customerLabel(s), 'Juan Dela Cruz');
+console.log('PASS: v0.10.18 structured job session');

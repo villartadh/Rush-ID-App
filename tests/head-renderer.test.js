@@ -1,0 +1,14 @@
+const assert = require('assert');
+const fs = require('fs');
+const renderer = fs.readFileSync('src/renderer.js', 'utf8');
+const preload = fs.readFileSync('src/preload.js', 'utf8');
+const html = fs.readFileSync('src/index.html', 'utf8');
+assert.match(preload, /planHeadPositionedCrop/);
+assert.match(renderer, /planHeadPositionedCrop/);
+assert.match(renderer, /targetEyeLine/);
+assert.match(renderer, /state\.eyeLineY/);
+assert.match(renderer, /\$\("autoFrame"\)/);
+assert.match(html, /id="eyeLine"/);
+assert.match(html, /id="targetEyeLine"/);
+assert.match(html, /id="autoFrame"/);
+console.log('PASS: head-positioning renderer integration tests');

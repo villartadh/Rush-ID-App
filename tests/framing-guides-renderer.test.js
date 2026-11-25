@@ -1,0 +1,10 @@
+const assert = require('assert');
+const fs = require('fs');
+const html = fs.readFileSync(require.resolve('../src/index.html'), 'utf8');
+const renderer = fs.readFileSync(require.resolve('../src/renderer.js'), 'utf8');
+assert(html.includes('id="showGuides"'), 'showGuides control missing');
+assert(html.includes('id="guideLegend"'), 'guide legend missing');
+assert(renderer.includes('drawFramingGuides'), 'renderer guide drawing missing');
+assert(renderer.includes('showGuides'), 'renderer showGuides state missing');
+assert(renderer.includes('buildGuideGeometry'), 'renderer must use the framing guide API');
+console.log('PASS: framing guide renderer integration tests');

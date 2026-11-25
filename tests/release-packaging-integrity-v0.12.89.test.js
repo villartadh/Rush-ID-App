@@ -1,0 +1,5 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path'); const ROOT=path.resolve(__dirname,'..');
+const required=['docs/releases/v0.12.89/RELEASE-DOSSIER-v0.12.89.md','docs/releases/v0.12.89/RELEASE-DOSSIER-v0.12.89.pdf','tools/ldc/automation/plan-v0.12.89.json','tools/pilot-preflight-v0.12.89.js','SOURCE-MANIFEST-v0.12.89.json']; required.forEach(r=>assert(fs.existsSync(path.join(ROOT,r)),`missing historical v0.12.89 release-control file: ${r}`));
+const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'SOURCE-MANIFEST-v0.12.89.json'),'utf8')); assert.strictEqual(manifest.release,'0.12.89'); assert(manifest.fileCount>=670);
+const plan=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/ldc/automation/plan-v0.12.89.json'),'utf8')); assert.strictEqual(plan.release,'0.12.89'); assert(plan.steps.some(x=>x.id==='AUTO-PDF-001'));
+console.log(`PASS historical v0.12.89 packaging record: archived dossier, plan, preflight and ${manifest.fileCount}-file source manifest remain present.`);

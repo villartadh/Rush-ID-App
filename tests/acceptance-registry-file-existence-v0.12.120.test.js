@@ -1,0 +1,5 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');const reg=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/registry-v0.12.120.json'),'utf8'));
+assert.strictEqual(reg.release,'0.12.120');assert.strictEqual(reg.acceptedBaseline,'0.12.119');for(const id of ['REG-119-001','STATUS-120-001','SCALE-120-001','BASELINE-120-001','PKG-120-001']) assert(reg.requiredTestIds.includes(id),`missing required ID ${id}`);
+const missing=[];for(const c of reg.commands||[]){assert(c.label&&c.testFile);if(!fs.existsSync(path.join(R,c.testFile)))missing.push(c.testFile);}assert.deepStrictEqual(missing,[]);
+const files=(reg.commands||[]).map(c=>c.testFile);assert(!files.includes('tests/baseline-promotion-sync-v0.12.119.test.js'),'live registry must not execute stale v0.12.119 baseline-sync test');assert(!files.includes('tests/scoped-production-protection-v0.12.119.test.js'),'live registry must not execute stale v0.12.119 scoped protection test');
+console.log(`PASS PKG-120-001: all ${reg.commands.length} Automatic Gate registry testFile entries exist and stale live-baseline tests are excluded.`);

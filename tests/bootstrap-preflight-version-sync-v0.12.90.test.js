@@ -1,0 +1,5 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path');
+const ROOT=path.resolve(__dirname,'..'); const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+const preflight=read('tools/pilot-preflight-v0.12.90.js'); const plan=JSON.parse(read('tools/ldc/automation/plan-v0.12.90.json')); const dossier=read('docs/releases/v0.12.90/RELEASE-DOSSIER-v0.12.90.md');
+assert(preflight.includes("appVersion: '0.12.90'")); assert(preflight.includes('docs/releases/v0.12.90/RELEASE-DOSSIER-v0.12.90.md')); assert(preflight.includes('tools/ldc/automation/plan-v0.12.90.json')); assert.strictEqual(plan.release,'0.12.90'); assert.strictEqual(plan.steps.find(x=>x.id==='AUTO-002').value,'v0.12.90 — Foreground Verification Runtime + Settings Yield Hotfix'); assert(dossier.includes('**Release:** v0.12.90'));
+console.log('PASS historical v0.12.90 bootstrap/preflight contract: archived preflight, plan and dossier remain internally synchronized without constraining the live package version.');

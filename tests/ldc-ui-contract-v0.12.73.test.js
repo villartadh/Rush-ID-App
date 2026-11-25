@@ -1,0 +1,11 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root,'tools','ldc','index.html'),'utf8');
+const renderer = fs.readFileSync(path.join(root,'tools','ldc','renderer.js'),'utf8');
+const releaseNotes = fs.readFileSync(path.join(root,'docs','history','release-notes','RELEASE-NOTES-v0.12.73.md'),'utf8');
+assert(/Launch \/ Focus Rush ID Maker/.test(html));
+assert(/launch\/focus requested/i.test(renderer));
+assert(/Launch\/Focus Recovery Hotfix/i.test(releaseNotes));
+console.log('PASS: v0.12.73 launch/focus recovery remains in the current LDC while its historical release identity is archived immutably');

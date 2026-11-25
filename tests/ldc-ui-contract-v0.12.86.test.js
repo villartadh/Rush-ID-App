@@ -1,0 +1,17 @@
+const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
+const ROOT=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+const html=read('tools/ldc/index.html');
+const renderer=read('tools/ldc/renderer.js');
+const dossier=read('docs/releases/v0.12.86/RELEASE-DOSSIER-v0.12.86.md');
+const plan=JSON.parse(read('tools/ldc/automation/plan-v0.12.86.json'));
+assert(dossier.includes('Operator Status Deduplication + Print Readiness Layout Refinement'));
+assert(dossier.includes('v0.12.84'));
+assert(dossier.includes('v0.12.80'));
+assert.strictEqual(plan.release,'0.12.86');
+for(const text of ['Run One-Click Automatic Test','Print-to-PDF proof','OPERATOR STATUS','Automatic 100% / 125% / 150% test','Test All &amp; Restore','Restore Original Scale']) assert(html.includes(text),`missing retained LDC control: ${text}`);
+assert(renderer.includes('runGate(false, true)'));
+assert(renderer.includes('runScaleTargets([100,125,150])'));
+console.log('PASS v0.12.86 historical LDC UI contract: its operator-status/print-readiness release identity is archived while current one-click, PDF and scaling controls remain intact.');

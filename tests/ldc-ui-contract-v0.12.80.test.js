@@ -1,0 +1,18 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(ROOT, 'tools/ldc/index.html'), 'utf8');
+const renderer = fs.readFileSync(path.join(ROOT, 'tools/ldc/renderer.js'), 'utf8');
+const releaseGuide = fs.readFileSync(path.join(ROOT, 'docs/releases/v0.12.80/legacy-records/LDC-v0.12.80.md'), 'utf8');
+const acceptance = fs.readFileSync(path.join(ROOT, 'docs/acceptance/ACCEPTANCE-RECORD-v0.12.80.md'), 'utf8');
+assert(html.includes('Run One-Click Automatic Test'));
+assert(html.includes('Print-to-PDF proof'));
+assert(renderer.includes("setText('printPdfResult'"));
+assert(renderer.includes("event.name === 'PDF_PRINT'"));
+assert(renderer.includes('runGate(false, true)'));
+assert(releaseGuide.includes('v0.12.80'));
+assert(/Automated Print-to-PDF Regression Foundation/.test(releaseGuide));
+assert(acceptance.includes('ACCEPTED'));
+assert(acceptance.includes('LDC-20260928095900-DB045D'));
+console.log('PASS v0.12.80 historical LDC UI contract: one-click PDF proof remains documented and its accepted Windows session is preserved.');

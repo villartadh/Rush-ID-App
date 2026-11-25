@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 1,
+  "release": "0.13.0",
+  "status": "PASS",
+  "startedAt": "2026-10-05T04:19:11.342Z",
+  "finishedAt": "2026-10-05T04:19:22.236Z",
+  "durationMs": 10894,
+  "count": 155,
+  "results": [
+    {
+      "name": "test:workflow",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 36,
+      "timedOut": false
+    },
+    {
+      "name": "test:workflow-ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:layout",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:crop",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 54,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:head",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:head-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector-stability",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector-0.8.7",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:quality",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-analysis",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:framing-rules",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:intelligent-framing",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:quality-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:guides",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:guides-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:background",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-stability",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-composite",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-performance",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:diagnostics",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector-0.9.6",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-refinement",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:version-sync",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:subject-selection",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:segmentation-quality",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-responsive",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-renderer-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 38,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-0.9.11",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:segmentation-quality-0.9.11",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:local-vision-terminology",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:neural-matting",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 31,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-neural-provider",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-0.9.13",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-preset-0.9.13",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-v0.9.14",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:yunet-detector",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-selection-state",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:photo-orientation",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:realtime-preview",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:orientation-preview",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:process-review",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:combined-package-preview",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:workflow-dependencies",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:job-session",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:customer-history",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:layout-retention",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:photo-vault",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:privacy-retention",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-history-handlers",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-security",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 198,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-security-ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 32,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-admin-modal",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-admin-pin-input",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-lock-unlock-lifecycle",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 183,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-ui-hide",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 32,
+      "timedOut": false
+    },
+    {
+      "name": "test:printing",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 277,
+      "timedOut": false
+    },
+    {
+      "name": "test:oop",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 39,
+      "timedOut": false
+    },
+    {
+      "name": "test:package-presets",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 32,
+      "timedOut": false
+    },
+    {
+      "name": "test:id-template-registry",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 32,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-builder",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-selection",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-persistence",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:reprint-fidelity",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-flow",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-flow-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:workflow-4-step",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:continuous-session-log",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-template-preview-sync",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:review-package-preview-sync",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:continuous-session-log-new-job",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:step2-preview-zoom-pan",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 81,
+      "timedOut": false
+    },
+    {
+      "name": "test:framing-workflow-fixes",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:framing-constraints",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:native-photo-picker",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:monitor",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 61,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.47",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 34,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.48",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.49",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 32,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.50",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.51",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.52",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.53",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.54",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 37,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.55",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.56",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.57",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 38,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.58",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 58,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.59",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 52,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.60",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.61",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.62",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 31,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.63",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 35,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.64",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 33,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.65",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.66",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.67",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 30,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.68",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.69",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.70",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 31,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.71",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 110,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.72",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 114,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.73",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 56,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.74",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 84,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.75",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 53,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.76",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 122,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.77",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 216,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.78",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 136,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.79",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 176,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.80",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 171,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.81",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 201,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.82",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 198,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.83",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 229,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.84",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 160,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.85",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 129,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.86",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 174,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.87",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 138,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.88",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 135,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.89",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 152,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.90",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 152,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.91",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 154,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.92",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 174,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.93",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 160,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.94",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 188,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.95",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 156,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.96",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 179,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.97",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 180,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.98",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 279,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.99",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 232,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.100",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 254,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.101",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 232,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.102",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 233,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.103",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 257,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.104",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.105",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 60,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.106",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 50,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.107",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 61,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.108",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 62,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.109",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 53,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.110",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.111",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 53,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.112",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 80,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.113",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 279,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.114",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 81,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.115",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.116",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.117",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.118",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.119",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.120",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.121",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.13.0",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 541,
+      "timedOut": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "release": "0.13.2",
+  "status": "PASS",
+  "command": "npm run test:v0.13.2",
+  "contracts": [
+    "AIQUAL-130-001",
+    "AIQUAL-130-002",
+    "SCALE-130-001",
+    "REG-131-001",
+    "PRINTSTAT-132-001",
+    "BASELINE-132-001",
+    "PKG-132-001"
+  ],
+  "generatedAt": "2026-10-05T07:19:57.033610+00:00"
+}

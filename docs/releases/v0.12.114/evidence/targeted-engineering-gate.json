@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.114",
+  "status": "PASS",
+  "generatedAt": "2026-10-04T08:35:50.155758+00:00",
+  "command": "npm run test:v0.12.114",
+  "contracts": [
+    "BASELINE-114-001",
+    "PKG-114-001",
+    "SCALE-114-001",
+    "SCALE-113-001",
+    "BOOT-112-001",
+    "SCALE-111-001"
+  ],
+  "protectedSource": {
+    "baseline": "0.12.113",
+    "expectedFileCount": 63,
+    "actualFileCount": 63,
+    "unchangedFileCount": 63,
+    "authorizedChangeCount": 0,
+    "failureCount": 0
+  },
+  "result": "release-specific suite PASS"
+}

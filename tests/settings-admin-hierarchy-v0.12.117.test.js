@@ -1,0 +1,13 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');
+const R=path.resolve(__dirname,'..');const pkg=require(path.join(R,'package.json'));
+const html=fs.readFileSync(path.join(R,'src/index.html'),'utf8');const css=fs.readFileSync(path.join(R,'src/ui.css'),'utf8');const renderer=fs.readFileSync(path.join(R,'src/renderer.js'),'utf8');
+assert.strictEqual(pkg.version,'0.12.117');assert.strictEqual(pkg.releaseTitle,'History/Reprint Operator Workflow Separation + Return-Customer Hierarchy');
+for(const token of ['class="settingsOperatorGuide"','Normal ID jobs','No settings changes needed','Protected changes','Administrator PIN required','Support status','Use App Status at the bottom','class="settingsGroupHeading"','PROTECTED SETTINGS','class="settingsDataGrid"','class="settingsRequirement">Admin required']) assert(html.includes(token),`missing Settings hierarchy token ${token}`);
+const adminStart=html.indexOf('class="settingsSection settingsAdminSection"');const privacyStart=html.indexOf('<b>Privacy &amp; data management</b>');assert(adminStart>=0&&privacyStart>adminStart,'Administrator access must remain before Privacy & data management');
+for(const id of ['adminStatus','adminPin','adminPinConfirm','setupAdminPin','unlockAdmin','changeAdminPin','lockAdmin','retentionDays','autoRetention','savePrivacy','runRetention','privacyStatus','createBackup','validateBackup','backupStatus']) assert(html.includes(`id="${id}"`),`missing preserved control #${id}`);
+assert(html.includes('<details class="settingsDisclosure privacyDetails settingsSection">'));assert(html.includes('<details class="settingsDisclosure backupDetails settingsSection">'));
+for(const rule of ['.settingsOperatorGuide {','.settingsAdminSection {','.settingsDataGrid {','.settingsRequirement {','@media (max-width: 700px)']) assert(css.includes(rule),`missing CSS ${rule}`);
+assert(css.includes('grid-template-columns: repeat(2, minmax(0, 1fr))'));assert(css.includes('.settingsDataGrid > details[open] { grid-column: 1 / -1; }'));
+for(const state of ['unconfigured','unlocked','lockedout','locked']) assert(renderer.includes(`statusEl.dataset.state = "${state}"`),`missing admin visual state ${state}`);
+assert.match(html,/id="settingsDescription">Manage local data, administrator access, and diagnostics\.<\/p>/);assert.match(html,/class="settingsDisclosure privacyDetails settingsSection"/);assert.match(html,/class="settingsDisclosure backupDetails settingsSection"/);
+console.log('PASS SETTINGS-116-CARRY-117: Settings/Admin density and operator hierarchy preserve accepted controls, order, accessibility contracts, and responsive disclosure structure.');

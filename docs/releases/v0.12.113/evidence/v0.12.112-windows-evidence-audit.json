@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "auditedRelease": "0.12.112",
+  "sessionsZipSha256": "3a53d573af3ee06cb328d885e4e83f3f98065dbb7233c6e237d9c3dfbe9d22a5",
+  "sourceCandidateSha256": "1609cd8389acf7395fb1da7a47547455b113fce6edc6fa33f6afe3d607e14dfe",
+  "acceptedBaseline": "0.12.101",
+  "decision": "REJECTED / NOT ACCEPTED",
+  "sessions": [
+    {
+      "sessionId": "LDC-20261003230714-C13998",
+      "overallStatus": "FAIL",
+      "release": "0.12.112",
+      "baseline": "0.12.101",
+      "phases": {
+        "SETUP": "PASS",
+        "REGRESSION": "FAIL",
+        "UI_AUTOMATION": "PASS",
+        "PDF_PRINT": "PASS",
+        "CLEANUP": "PASS",
+        "REPORT": "PASS"
+      },
+      "failedCommands": [
+        {
+          "label": "v0.12.112 Step 4 diagnostic-coherence scaling regression",
+          "status": "FAIL",
+          "exitCode": 1,
+          "timedOut": false,
+          "canceled": false,
+          "log": "commands/50-v0-12-112-step-4-diagnostic-coherence-scaling-regression.log"
+        }
+      ]
+    },
+    {
+      "sessionId": "LDC-20261003230823-5F3905",
+      "overallStatus": "FAIL",
+      "release": "0.12.112",
+      "baseline": "0.12.101",
+      "targetsAttempted": [
+        {
+          "targetPercent": 100,
+          "status": "FAIL",
+          "appError": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#quantity')\u001b[22m\n\u001b[2m    - locator resolved to <input min=\"1\" step=\"1\" max=\"100\" value=\"2\" id=\"quantity\" type=\"number\"/>\u001b[22m\n\u001b[2m    - fill(\"6\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        }
+      ],
+      "restoreStatus": "PASS"
+    }
+  ],
+  "rootCauses": [
+    "Automatic Gate registry referenced tests/display-scaling-step4-diagnostic-coherence-v0.12.112.test.js, absent from packaged source; Node MODULE_NOT_FOUND.",
+    "Secondary display-scaling fixture loaded a photo, which changed authoritative workflow state away from Step 3; #quantity existed but was hidden, causing Playwright fill timeout at 100%."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "project": "Rush ID Maker",
+  "release": "0.12.111",
+  "releaseTitle": "Secondary Print-Readiness Fixture Diagnostic Coherence Hotfix",
+  "date": "2026-10-03",
+  "status": "ENGINEERING CANDIDATE - WINDOWS ACCEPTANCE PENDING",
+  "acceptedBaseline": "0.12.101",
+  "rootCause": "The v0.12.110 secondary scaling fixture entered Step 4 before a printable job existed. Production preview logic correctly logged an ERROR, after which the fixture overwrote readiness DOM. v0.12.111 creates a valid isolated photo/package and requires production-generated readiness with no new operator ERROR diagnostics.",
+  "scope": {
+    "productionSrcChanged": false,
+    "changedAutomationPath": "tools/ldc/automation/display-scale-smoke-runner.js",
+    "protectedSource": {
+      "status": "PASS",
+      "baselineUnchangedFiles": 61,
+      "authorizedExistingDifferences": 2,
+      "authorizedPaths": [
+        "src/index.html",
+        "src/ui.css"
+      ],
+      "failures": 0
+    }
+  },
+  "validation": {
+    "pilotPreflight": {
+      "status": "PASS",
+      "requiredFailures": 0,
+      "advisories": 5,
+      "host": "non-Windows engineering host"
+    },
+    "releaseSpecificSuite": {
+      "status": "PASS",
+      "command": "npm run test:v0.12.111"
+    },
+    "historicalRegression": {
+      "status": "PASS",
+      "groupCount": 144,
+      "passed": 144,
+      "failed": 0,
+      "evidence": "full-historical-regression.json"
+    },
+    "firstHistoricalAttempt": {
+      "status": "FAIL - HARNESS ROLLOVER",
+      "detail": "v0.12.110 current-version metadata assertions were still live after rollover. Historical v0.12.110 was corrected to preserve SCALE-110-001 behavioral coverage without asserting that package.json remains 0.12.110.",
+      "evidence": [
+        "full-historical-regression-attempt1-fail.json",
+        "full-historical-regression-attempt1-fail.log"
+      ]
+    },
+    "windowsOneClick": {
+      "status": "PENDING",
+      "required": true
+    },
+    "windowsDisplayScaling100_125_150": {
+      "status": "PENDING",
+      "required": true
+    },
+    "windowsPrintToPdf": {
+      "status": "PENDING",
+      "required": true
+    },
+    "physicalEpsonPrint": {
+      "status": "NOT REQUIRED",
+      "reason": "No production print/layout/raster/printer-handoff source changes."
+    }
+  },
+  "promotionRule": "Do not promote v0.12.111 until the exact packaged bytes pass the Windows One-Click gate and Windows 100/125/150% display-scaling acceptance with coherent production-generated Step 4 readiness, zero new fixture-created operator ERROR rows, exact-HWND UI Automation, WGC evidence, PDF proof, and scale restoration."
+}

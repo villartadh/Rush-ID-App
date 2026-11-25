@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.112",
+  "status": "FAIL",
+  "startedAt": "2026-10-03T15:15:41.256Z",
+  "finishedAt": "2026-10-03T15:15:44.325Z",
+  "results": [
+    {
+      "name": "test:workflow",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:workflow-ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:layout",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:crop",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 51,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:head",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:head-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector-stability",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector-0.8.7",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:quality",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-analysis",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:framing-rules",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:intelligent-framing",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:quality-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:guides",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:guides-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:background",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-stability",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-composite",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 50,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-performance",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:diagnostics",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:detector-0.9.6",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-refinement",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:version-sync",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:subject-selection",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:segmentation-quality",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-responsive",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-renderer-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-0.9.11",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:segmentation-quality-0.9.11",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:local-vision-terminology",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:neural-matting",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-neural-provider",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-0.9.13",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:background-preset-0.9.13",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-clustering-v0.9.14",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 23,
+      "timedOut": false
+    },
+    {
+      "name": "test:yunet-detector",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:face-selection-state",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:photo-orientation",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:realtime-preview",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:orientation-preview",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:process-review",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:combined-package-preview",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:workflow-dependencies",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:job-session",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:customer-history",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:layout-retention",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:photo-vault",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:privacy-retention",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-history-handlers",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-security",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 183,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-security-ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-admin-modal",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:renderer-admin-pin-input",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-lock-unlock-lifecycle",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 183,
+      "timedOut": false
+    },
+    {
+      "name": "test:admin-ui-hide",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:printing",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 262,
+      "timedOut": false
+    },
+    {
+      "name": "test:oop",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 35,
+      "timedOut": false
+    },
+    {
+      "name": "test:package-presets",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:id-template-registry",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-builder",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 27,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-selection",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-persistence",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:reprint-fidelity",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-flow",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-id-template-flow-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:workflow-4-step",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:continuous-session-log",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:custom-template-preview-sync",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:review-package-preview-sync",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 24,
+      "timedOut": false
+    },
+    {
+      "name": "test:continuous-session-log-new-job",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:step2-preview-zoom-pan",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 75,
+      "timedOut": false
+    },
+    {
+      "name": "test:framing-workflow-fixes",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:framing-constraints",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:native-photo-picker",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 33,
+      "timedOut": false
+    },
+    {
+      "name": "test:monitor",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 52,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.47",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.48",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.49",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.50",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.51",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 29,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.52",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 28,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.53",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 32,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.54",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 33,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.55",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.56",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 26,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.57",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 35,
+      "timedOut": false
+    },
+    {
+      "name": "test:v0.12.58",
+      "status": "FAIL",
+      "exitCode": 1,
+      "durationMs": 30,
+      "timedOut": false
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none';">
+<title>Rush ID Maker</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="monitorCollapsed">
+<header class="appHeader">
+  <div class="brandBlock"><b>RUSH ID MAKER</b><span id="appVersionLabel">Loading version…</span></div>
+  <div class="headerTools"><div class="modeSwitch" role="group" aria-label="Workflow mode"><span>Mode</span><button id="rushMode" class="modeBtn active" type="button" aria-pressed="true" title="Show the routine photo workflow">Rush</button><button id="standardMode" class="modeBtn" type="button" aria-pressed="false" title="Show common adjustments">Standard</button><button id="advancedMode" class="modeBtn" type="button" aria-pressed="false" title="Show all technical controls">Advanced</button></div><button id="settingsOpen" class="settingsOpen" type="button" aria-haspopup="dialog" aria-controls="settingsDrawer">Settings</button></div>
+</header>
+
+<nav id="workflowNav" class="workflowNav" aria-label="Job steps">
+  <button type="button" class="stepNode current" data-step-nav="1"><span aria-hidden="true">1</span><b>Photo</b></button><i aria-hidden="true"></i>
+  <button type="button" class="stepNode locked" data-step-nav="2" disabled><span aria-hidden="true">2</span><b>Review</b></button><i aria-hidden="true"></i>
+  <button type="button" class="stepNode locked" data-step-nav="3" disabled><span aria-hidden="true">3</span><b>Frame &amp; Package</b></button><i aria-hidden="true"></i>
+  <button type="button" class="stepNode locked" data-step-nav="4" disabled><span aria-hidden="true">4</span><b>Print</b></button>
+</nav>
+
+<section id="guidedWorkflow" class="guidedWorkflow">
+  <div class="workflowMain">
+    <section class="workflowStep current" data-step="1">
+      <div class="stepTitle"><div><small>STEP 1 OF 4</small><h2>Choose a photo</h2><p>Select the customer’s image to begin. It stays on this computer for processing.</p></div><span class="stepBadge">PHOTO</span></div>
+      <div class="dropZone" id="photoDropZone">
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+        <label for="file" class="bigButton">Choose Photo</label>
+        <img id="sourcePreview" class="previewImg" alt="Source preview">
+        <div id="photoState" class="info">No photo loaded. Choose a JPG, PNG, or WebP.</div>
+      </div>
+      <div class="intakeUtilities" aria-label="Optional job information and history">
+        <details class="jobIntake card optionalSection" id="additionalJobDetails">
+          <summary><span><b>Additional details</b><small>Customer name, contact and job reference (optional)</small></span><span id="jobIdBadge" class="jobIdBadge">NEW JOB</span></summary>
+          <div class="jobIntakeContent">
+            <div class="jobIntakeGrid">
+              <div><label for="customerName">Customer name</label><input id="customerName" type="text" maxlength="120" placeholder="e.g. Juan Dela Cruz" autocomplete="name"></div>
+              <div><label for="customerMobile">Mobile</label><input id="customerMobile" type="tel" maxlength="32" placeholder="e.g. 0917 123 4567" autocomplete="tel"></div>
+              <div class="wide"><label for="customerReference">Reference / purpose</label><input id="customerReference" type="text" maxlength="120" placeholder="e.g. School ID, Passport, Employee ID"></div>
+            </div>
+            <div class="small" id="jobSessionStatus">A job ID is created after you choose a photo.</div>
+          </div>
+        </details>
+
+        <details class="historyPanel card optionalSection" id="customerHistory">
+          <summary><span><b>History &amp; reprint</b><small>Find a returning customer or restore a previous job</small></span><span class="historySummaryHint">LOCAL</span></summary>
+          <div class="historyPanelContent">
+            <div class="historySearch"><input id="historySearch" type="search" placeholder="Search name, mobile, reference, or job ID" autocomplete="off"><button id="historyRefresh" type="button">Search</button></div>
+            <div id="historyResults" class="historyResults"><span class="small">No customer history loaded.</span></div>
+          </div>
+        </details>
+      </div>
+      <div class="stepActions"><button id="step1Continue" class="primary" disabled>Continue to Review →</button></div>
+    </section>
+
+    <section class="workflowStep locked" data-step="2">
+      <div class="stepTitle"><div><small>STEP 2 OF 4</small><h2>Review the photo</h2><p>Auto-process is optional. After processing, background color changes update the previews immediately.</p></div><span class="stepBadge">REVIEW</span></div>
+      <div id="processChecklist" class="processChecklist"><div data-check="face">○ Face detection</div><div data-check="subject">○ Subject selection</div><div data-check="background">○ Background</div><div data-check="quality">○ Quality check</div></div>
+      <div id="faceCandidatePanel" class="candidatePanel" hidden><label>Which person is this ID for?</label><select id="faceCandidate"></select></div>
+      <div class="backgroundChoicePanel"><label>Photo background</label><div class="backgroundChoiceButtons" role="group" aria-label="Photo background processing"><button type="button" id="keepBackground" aria-pressed="false">Keep original background</button><button type="button" id="removeBackgroundChoice" class="active" aria-pressed="true">Remove background</button></div><p id="backgroundChoiceHint" class="small">Local processing will replace the background with the selected color.</p></div>
+      <details class="advancedDetails mattingOptions" id="mattingOptions"><summary>Cutout quality options</summary><div class="mattingOptionsGrid">
+        <div class="backgroundChoicePanel"><label>Cutout method</label><div class="backgroundChoiceButtons" role="group" aria-label="Background cutout method"><button type="button" id="backgroundEngineModnet" class="active" aria-pressed="true">AI (recommended)</button><button type="button" id="backgroundEngineFallback" aria-pressed="false">Classical fallback</button></div><p id="backgroundEngineHint" class="small">MODNet runs locally. If it cannot run, the app automatically uses the classical fallback.</p></div>
+        <div class="backgroundChoicePanel"><label for="haloCleanup">Edge halo cleanup</label><select id="haloCleanup"><option value="0">Off</option><option value="0.5" selected>Gentle</option><option value="1">Strong</option></select><p class="small">Reduces original background color along soft edges to better match the selected background. Review hair and clothing edges before packaging.</p></div>
+        <div class="backgroundChoicePanel"><label class="checkRow"><input id="protectSubjectCore" type="checkbox" checked> Protect neck and clothing center</label><p class="small">Uses the detected face position to preserve a wider inner torso area when shirt and background colors are similar. Turn off if the person is off-center or the guide is inaccurate.</p></div>
+      </div></details>
+      <div class="backgroundQuick" id="backgroundColorOptions"><label>Replacement color</label><div class="quickChoices" role="group" aria-label="Replacement background color"><button type="button" data-bg="white" class="bgChoice active" aria-pressed="true">White</button><button type="button" data-bg="lightblue" class="bgChoice" aria-pressed="false">Light Blue</button><button type="button" data-bg="lightgray" class="bgChoice" aria-pressed="false">Light Gray</button><button type="button" data-bg="custom" class="bgChoice" aria-pressed="false">Custom</button></div><input id="backgroundColor" type="color" value="#ffffff"></div>
+      <select id="backgroundMode" class="hiddenField"><option value="white" selected>White</option><option value="lightblue">Light Blue</option><option value="lightgray">Light Gray</option><option value="custom">Custom Color</option></select><button id="removeBackground" class="hiddenField">Remove Background</button><button id="resetBackground" class="hiddenField">Restore Original</button>
+      <div class="photoReviewWorkspace" id="photoReviewWorkspace">
+        <section class="livePreviewPanel" aria-label="Photo preview and cutout editor">
+          <div class="livePreviewHeader"><div><b>Photo preview &amp; cutout</b><span id="livePreviewMeta">Choose a photo to preview.</span></div><div class="livePreviewActions"><div class="livePreviewBadge" id="livePreviewStatus">ORIGINAL</div></div></div>
+          <div class="livePreviewStage" id="livePreviewStage"><canvas id="livePreviewCanvas" aria-label="Full photo preview; paint to include or exclude areas after background removal"></canvas><div id="matteBrushCursor" class="matteBrushCursor" hidden aria-hidden="true"></div><div id="livePreviewEmpty" class="livePreviewEmpty">Choose a photo to begin.</div></div>
+          <div class="livePreviewFooter"><span id="livePreviewHint">The full photo stays visible. Remove the background to enable Include and Exclude brushes.</span><label class="checkRow"><input id="livePreviewGuides" type="checkbox"> AI Guides</label></div>
+          <section id="matteTouchupPanel" class="matteTouchupPanel" hidden aria-label="Live cutout touch-up tools">
+            <div class="matteTouchupHeader"><b>Cutout touch-up</b><span>Paint the subject to include it, or paint the background to exclude it. The cutout updates when you release the brush.</span></div>
+            <div class="matteTouchupTools">
+              <div class="backgroundChoiceButtons" role="group" aria-label="Cutout tool"><button type="button" id="mattePanTool" class="active" aria-pressed="true">Pan</button><button type="button" id="matteRestoreTool" aria-pressed="false">Include subject</button><button type="button" id="matteEraseTool" aria-pressed="false">Exclude background</button></div>
+              <label for="matteBrushSize">Brush size</label><input id="matteBrushSize" type="range" min="6" max="48" step="2" value="20"><span id="matteBrushSizeLabel">20 px</span>
+              <button type="button" id="matteUndo">Undo</button><button type="button" id="matteClear">Reset cutout</button>
+            </div>
+            <p id="matteTouchupStatus" class="small" aria-live="polite">Brush changes are local and update automatically.</p>
+          </section>
+        </section>
+      </div>
+      <button id="autoProcess" class="primary bigAction">Process Photo</button>
+      <div class="stepActions"><button id="step2Back" class="secondaryAction">← Back</button><button id="step2Continue" class="primary" disabled>Skip Auto-process — Use Original →</button></div>
+    </section>
+
+
+    <section class="workflowStep locked" data-step="3">
+      <div class="stepTitle"><div><small>STEP 3 OF 4</small><h2>Frame &amp; build the package</h2><p>Frame the photo first, then build the customer package and confirm the 4 × 6 sheet before printing.</p></div><span class="stepBadge">FRAME &amp; PACKAGE</span></div>
+      <div class="choicePanel packageTemplatePanel">
+        <label for="template">ID template</label><select id="template"></select><div id="templateInfo" class="templateInfo">Choose a preset or use Custom.</div><div id="packageTemplateSummary" class="step3IDSummary" aria-live="polite"><b>Selected ID template</b><span>—</span><span>—</span></div>
+        <details class="customTemplateBuilder" id="customTemplateBuilder">
+          <summary>Create / manage custom ID template</summary>
+          <div class="customTemplateGrid">
+            <div class="wide"><label for="customTemplateName">Template name</label><input id="customTemplateName" type="text" maxlength="60" placeholder="e.g. Barangay ID Photo"></div>
+            <div><label for="customTemplateWidth">Width</label><input id="customTemplateWidth" type="number" min="0.01" max="100" step="0.01" placeholder="2"></div>
+            <div><label for="customTemplateHeight">Height</label><input id="customTemplateHeight" type="number" min="0.01" max="100" step="0.01" placeholder="2"></div>
+            <div><label for="customTemplateUnit">Unit</label><select id="customTemplateUnit"><option value="in">Inches</option><option value="cm">Centimeters</option><option value="mm">Millimeters</option></select></div>
+            <div class="wide"><label for="customTemplateCategory">Category</label><input id="customTemplateCategory" type="text" maxlength="40" value="Custom" placeholder="Custom"></div>
+          </div>
+          <div class="customTemplateActions"><button id="newCustomTemplate" type="button">New Template</button><button id="saveCustomTemplate" type="button">Save Template</button><button id="deleteCustomTemplate" type="button">Delete Selected Custom</button></div>
+          <div id="customTemplateStatus" class="small" aria-live="polite">Custom templates are stored locally on this PC.</div>
+        </details>
+        <div class="orientationChoices" role="group" aria-label="Photo orientation"><button type="button" data-orientation-choice="auto" class="orientationCard active" aria-pressed="true">Auto<small>Use template orientation intelligently</small></button><button type="button" data-orientation-choice="portrait" class="orientationCard" aria-pressed="false">Portrait<small>Force vertical physical photo</small></button><button type="button" data-orientation-choice="landscape" class="orientationCard" aria-pressed="false">Landscape<small>Force horizontal physical photo</small></button></div>
+        <select id="photoOrientation" class="hiddenField"><option value="auto" selected>Auto</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select><button id="applyTemplate" class="hiddenField">Use Template</button>
+        <section class="framingWorkspace" aria-label="Photo framing and adjustments">
+          <div class="framingWorkspaceHeader"><div><b>Photo Framing &amp; Adjustments</b><span id="framingWorkspaceMeta">Select an ID template to begin.</span></div><div class="orientationPreviewBadge" id="framingWorkspaceStatus">READY</div></div>
+          <div class="framingWorkspaceGrid">
+            <div class="framingCanvasPanel">
+              <div class="framingCanvasStage"><canvas id="framingCanvas" aria-label="Template-aware ID photo framing canvas"></canvas><div id="framingCanvasEmpty" class="orientationPreviewEmpty">Choose a photo and ID template.</div></div>
+              <div class="framingCanvasControls" role="group" aria-label="Photo framing controls">
+                <button type="button" id="autoFrame" class="primary">Auto Frame</button>
+                <button type="button" id="framingFit">Fit</button>
+                <button type="button" id="framingZoomOut" aria-label="Zoom out">−</button>
+                <span id="framingZoomLabel">100%</span>
+                <button type="button" id="framingZoomIn" aria-label="Zoom in">+</button>
+                <button type="button" id="framingPan" class="active" aria-pressed="true">Pan</button>
+                <button type="button" id="framingRotateLeft" aria-label="Rotate left">↶</button>
+                <button type="button" id="framingRotateRight" aria-label="Rotate right">↷</button>
+                <button type="button" id="framingUndo" disabled>Undo</button>
+                <button type="button" id="framingRedo" disabled>Redo</button>
+                <label class="checkRow framingGuideToggle"><input id="framingGuidesQuick" type="checkbox" checked> Guides</label>
+              </div>
+            </div>
+            <aside class="framingWorkspaceSide">
+              <div id="framingQuality" class="framingQuality"><b>Final ID Quality</b><div class="qualityMuted">Choose a template and review the frame.</div></div>
+              <details class="advancedDetails" id="photoAdjustments"><summary>Photo Adjustments</summary>
+                <div class="advancedGrid">
+                  <div><h4>Position &amp; scale</h4><label>Zoom</label><input id="zoom" type="range" min="1" max="3" step="0.01" value="1"><div class="editorValue"><span>100%</span><span id="zoomValue">1.00×</span></div><label>Horizontal position</label><input id="offsetX" type="range" min="-1" max="1" step="0.01" value="0"><div class="editorValue"><span>Left</span><span id="offsetXValue">0</span><span>Right</span></div><label>Vertical position</label><input id="offsetY" type="range" min="-1" max="1" step="0.01" value="0"><div class="editorValue"><span>Up</span><span id="offsetYValue">0</span><span>Down</span></div><button id="resetEditor" type="button">Reset Photo</button></div>
+                  <div><h4>Image adjustments</h4><label>Brightness</label><input id="brightness" type="range" min="-0.5" max="0.5" step="0.01" value="0"><div class="editorValue"><span>−</span><span id="brightnessValue">0</span><span>+</span></div><label>Contrast</label><input id="contrast" type="range" min="-0.5" max="0.5" step="0.01" value="0"><div class="editorValue"><span>−</span><span id="contrastValue">0</span><span>+</span></div><label>Saturation</label><input id="saturation" type="range" min="-1" max="1" step="0.01" value="0"><div class="editorValue"><span>−</span><span id="saturationValue">0</span><span>+</span></div></div>
+                  <div><h4>Face &amp; guides</h4><label class="checkRow"><input id="faceSafe" type="checkbox" checked> Keep detected face inside crop</label><div id="faceGuidePanel" class="info">No face guide set.</div><div class="faceGuideGrid"><div><label>Face X</label><input id="faceX" type="number" min="0" max="1" step=".01" value=".35"></div><div><label>Face Y</label><input id="faceY" type="number" min="0" max="1" step=".01" value=".22"></div><div><label>Face W</label><input id="faceW" type="number" min=".01" max="1" step=".01" value=".30"></div><div><label>Face H</label><input id="faceH" type="number" min=".01" max="1" step=".01" value=".30"></div></div><button id="applyFaceGuide" type="button">Apply Face Guide</button><button id="clearFaceGuide" type="button">Clear Face Guide</button><button id="detectFace" class="primary" type="button">Detect Face &amp; Eyes Locally</button><div class="faceGuideGrid"><div><label>Detected Eye Line</label><input id="eyeLine" type="number" min="0" max="1" step=".01" value=".40" disabled></div><div><label>Target Eye Line</label><input id="targetEyeLine" type="number" min=".20" max=".65" step=".01" value=".40"></div></div><label class="checkRow"><input id="showGuides" type="checkbox" checked> Show visual framing guides</label><div id="guideLegend" class="guideLegend">Face box · Eye line · Target eye line · Center · Headroom</div></div>
+                </div>
+              </details>
+            </aside>
+          </div>
+        </section>
+      </div>
+      <section class="packageBuilderPanel" aria-labelledby="packageBuilderTitle">
+        <div class="packageBuilderHeader"><div><small>PACKAGE</small><h3 id="packageBuilderTitle">Build the package</h3></div><div id="packageSummary" class="packageSummary empty"><b>Package not configured</b><span>Add a photo size or load a saved package preset.</span></div></div>
+        <div class="packageAddRow">
+          <div class="packageQuick"><div><label>Width (in)</label><input id="width" type="number" min=".25" step=".01" value="2" readonly></div><div><label>Height (in)</label><input id="height" type="number" min=".25" step=".01" value="2" readonly></div><div><label>Quantity</label><input id="quantity" type="number" min="1" max="100" step="1" value="2"></div></div>
+          <button id="add" class="primary packageAddButton">+ Add size</button>
+        </div>
+        <div id="items" class="packageItemList" aria-live="polite"></div>
+        <div class="packagePresetPanel" aria-label="Saved package presets">
+          <div class="packagePresetHeader"><b>Saved package</b><span>Load a common combination or save the current one.</span></div>
+          <div class="packagePresetControls">
+            <select id="packagePresetSelect" aria-label="Saved package preset"><option value="">Choose a saved package…</option></select>
+            <button id="loadPackagePreset" type="button">Load</button>
+            <button id="deletePackagePreset" type="button" class="quietDanger">Delete</button>
+          </div>
+          <details class="packagePresetSaveDetails"><summary>Save current package</summary><div class="packagePresetSave"><input id="packagePresetName" type="text" maxlength="60" placeholder="Preset name, e.g. School ID Set"><button id="savePackagePreset" type="button">Save</button></div></details>
+          <div id="packagePresetStatus" class="small" aria-live="polite">Presets are stored locally on this PC.</div>
+        </div>
+        <details class="advancedDetails standardControls packageLayoutDetails" id="packageOptions"><summary>Advanced layout</summary>
+          <div class="layoutSpacingControl">
+            <label>Sheet spacing</label>
+            <div class="spacingModeButtons" role="group" aria-label="Sheet spacing mode"><button type="button" id="spacingBorderless" class="active" aria-pressed="true">Borderless layout</button><button type="button" id="spacingManual" aria-pressed="false">Manual spacing</button></div>
+            <p id="spacingModeHint" class="small">Uses zero margin and gap in the app layout. Edge-to-edge printing also depends on the printer setting in the Windows dialog.</p>
+            <div id="manualSpacingFields" class="manualSpacingFields" hidden><div><label for="margin">Margin (in)</label><input id="margin" type="number" min="0" max="1" step=".01" value=".05"></div><div><label for="gap">Gap (in)</label><input id="gap" type="number" min="0" max="1" step=".01" value=".05"></div></div>
+          </div>
+          <div class="advancedGrid"><div><label>Layout rotation</label><select id="rotate"><option value="smart" selected>Smart (Recommended)</option><option value="yes">Yes</option><option value="no">No</option></select></div><div><button id="clear" class="secondaryAction">Clear Package</button></div></div>
+        </details>
+      </section>
+      <div class="previewHead"><h3 id="previewTitle">4×6 Print Preview</h3><div class="sheetNav" id="sheetNav" hidden><button id="prevSheet">◀</button><span id="sheetLabel">0 / 0</span><button id="nextSheet">▶</button></div></div>
+      <p class="cutGuideNote">Only fine cut-edge outlines are shown in this 4×6 preview. Face and framing guides remain available in Photo Framing &amp; Adjustments and are not included in the sheet preview or print raster. Per-photo size/orientation annotations remain in the editing/package UI and are not placed on the sheet.</p>
+      <div class="stage"><div class="paper" id="paper"></div></div>
+      <div id="reviewSummary" class="reviewSummary">Build the package above to generate the live 4×6 print preview.</div>
+      <div class="stepActions"><button id="step3Back" class="secondaryAction">← Back to Review</button><button id="step3Continue" class="primary" disabled>Continue to Print →</button></div>
+    </section>
+
+
+    <section class="workflowStep locked" data-step="4">
+      <div class="stepTitle"><div><small>STEP 4 OF 4</small><h2>Print the job</h2><p>The Windows print dialog opens. Confirm 4×6 paper, loaded paper source, and 100% / Actual Size before printing.</p></div><span class="stepBadge">PRINT</span></div>
+      <div class="printWorkspace">
+        <section class="printPreviewPanel" aria-label="Actual 4×6 print preview">
+          <div class="printPreviewHeader"><div><b>Actual Print Preview</b><span>Exactly the 4×6 raster prepared for the print job.</span></div><div id="printPreviewNav" class="printPreviewNav" hidden><button id="printPreviewPrev" type="button" aria-label="Previous print sheet">◀</button><span id="printPreviewSheetLabel">1 / 1</span><button id="printPreviewNext" type="button" aria-label="Next print sheet">▶</button></div></div>
+          <div class="printPreviewStage"><div class="printPreviewPaper"><img id="printPreviewImage" alt="Actual 4×6 print preview" hidden></div><div id="printPreviewEmpty" class="printPreviewEmpty">Complete the package and 4×6 layout to generate the print preview.</div></div>
+          <div class="printPreviewFooter"><span id="printPreviewMeta">4×6 · 1800 × 1200 px · 300 DPI</span></div>
+        </section>
+        <section id="printReadinessPanel" class="printStatusPanel" aria-label="Print readiness">
+          <div class="printStatusHeader"><div id="printReadyIcon" class="readyIcon" aria-hidden="true">✓</div><div><b>Print readiness</b><span id="printSummary">Complete the package and preview to prepare the print job.</span></div></div>
+          <div class="printStatusBody">
+            <span class="actualSizeBadge">4×6 · ACTUAL SIZE · 100%</span>
+            <div id="printValidation" class="printValidation info" role="status" aria-live="polite">Complete the package preview to prepare printing.</div>
+            <div id="printResult" class="printResult" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+      <div class="printActions printActionsPrimary">
+        <details id="printerTools" class="printerTools"><summary>Printer tools</summary><div class="printerToolsBody"><button id="testPrint" type="button" class="secondaryAction">Print Test Page</button><span>Calibration only. Normal jobs should use the Print button.</span></div></details>
+        <button id="printJob" type="button" class="primary bigPrintButton" disabled>🖨 Print</button>
+      </div>
+      <div class="stepActions"><button id="step4Back" class="secondaryAction">← Back to Frame &amp; Package</button><button id="newJob" class="primary">Start New Job</button></div>
+    </section>
+  </div>
+
+  <aside class="workflowSide card" aria-label="Job status and operator information">
+    <section class="currentActionPanel sidePrimaryPanel" aria-labelledby="currentActionTitle">
+      <div class="sideSectionHeader">
+        <div><small>NOW</small><h3 id="workflowStepName">Photo</h3></div>
+        <span id="workflowStepBadge" class="workflowStepBadge">STEP 1 / 4</span>
+      </div>
+      <p id="workflowStepHint" class="workflowStepHint">Choose the source photo for this job.</p>
+      <div id="message" class="sideActionMessage ok" role="status" aria-live="polite">Choose a photo to begin.</div>
+    </section>
+
+    <section class="sideJobSummary" aria-labelledby="jobSummaryTitle">
+      <div class="sideSectionHeader compact"><div><small>JOB</small><h3 id="jobSummaryTitle">Job details</h3></div></div>
+      <div class="sideIdentityList">
+        <div class="sideIdentityRow metricCustomer"><span>Customer</span><b id="jobCustomerStatus">Walk-in</b></div>
+        <div class="sideIdentityRow metricPhoto"><span>Photo</span><b id="jobPhotoStatus">Waiting</b></div>
+        <div class="sideIdentityRow metricJob"><span>Job ID</span><b id="jobIdStatus">NEW</b></div>
+      </div>
+      <div class="sidePackageFacts" aria-label="Package facts">
+        <div class="packageFact metricIdType"><span>Package</span><b id="jobTypeStatus">Not configured</b></div>
+        <div class="packageFact metricPhotos"><span>Photos</span><b id="total">0</b></div>
+        <div class="packageFact metricSheets"><span>Sheets</span><b id="sheets">0</b></div>
+        <div class="packageFact advancedMetric metricRotated"><span>Rotated</span><b id="rotated">0</b></div>
+      </div>
+      <div id="jobPackageBreakdown" class="packageMixStatus" hidden></div>
+      <span id="entries" class="hiddenField">0</span><span id="onSheet" class="hiddenField">0</span>
+    </section>
+
+    <details class="sideUpdates" id="operatorUpdates">
+      <summary><span><b>Operator details</b><small>Processing, AI and technical status</small></span><span class="sideDetailsChevron" aria-hidden="true">⌄</span></summary>
+      <div class="sideUpdatesContent">
+        <div class="sideUpdateGroup"><b>Photo processing</b><div id="aiStatus" class="small" aria-live="polite">Local AI: waiting for a photo</div><div id="faceDetectStatus" class="info" aria-live="polite">Local AI runs on this PC. No image upload is required.</div><div id="backgroundStatus" class="info" aria-live="polite">Choose whether to keep the original background or replace it during local processing.</div><div id="processBusy" class="processBusy" hidden>Processing locally…</div></div>
+      </div>
+    </details>
+  </aside>
+</section>
+
+<section id="settingsDrawer" class="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true" tabindex="-1" hidden>
+  <div class="settingsDrawerCard">
+    <div class="settingsDrawerHeader"><div><small>APPLICATION</small><h2 id="settingsTitle">Settings &amp; administration</h2><p>Manage local data, administrator access, and diagnostics.</p></div><button id="settingsClose" type="button" aria-label="Close settings">Close</button></div>
+    <section class="settingsSection settingsAdminSection" aria-labelledby="adminAccessTitle">
+      <div class="settingsSectionHeader"><div><small>PROTECTED ACTIONS</small><h3 id="adminAccessTitle">Administrator access</h3><p>Unlock only when deletion, export, retention changes, or cleanup are needed.</p></div><span id="adminStatus" class="adminStatus">Checking…</span></div>
+      <div class="adminSecurityBox">
+        <div class="small">A 6-digit Administrator PIN protects privacy-sensitive operations.</div>
+        <div id="adminPinGrid" class="adminPinGrid">
+          <div><label for="adminPin">Admin PIN</label><input id="adminPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 digits"></div>
+          <div><label for="adminPinConfirm">Confirm / new PIN</label><input id="adminPinConfirm" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 digits"></div>
+        </div>
+        <div class="privacyActions"><button id="setupAdminPin">Set Admin PIN</button><button id="unlockAdmin" class="primary">Unlock Admin</button><button id="changeAdminPin">Change PIN</button><button id="lockAdmin">Lock</button></div>
+        <div id="adminSecurityMessage" class="info" role="status" aria-live="polite">Admin security: loading…</div>
+      </div>
+    </section>
+
+    <details class="privacyDetails settingsSection">
+      <summary><span><b>Privacy &amp; data management</b><small>Retention policy and local cleanup</small></span></summary>
+      <div class="privacyPanel">
+        <div class="small">Customer history and saved photos stay on this PC. Saved photo assets use OS-backed encryption when available.</div>
+        <label for="retentionDays">Photo / job retention</label>
+        <select id="retentionDays"><option value="0">Manual cleanup only</option><option value="30">30 days</option><option value="90" selected>90 days</option><option value="180">180 days</option><option value="365">365 days</option></select>
+        <label class="checkRow"><input id="autoRetention" type="checkbox"> Run automatic cleanup when the app starts</label>
+        <div class="privacyActions"><button id="savePrivacy">Save policy</button><button id="runRetention" class="primary">Run cleanup now</button></div>
+        <div id="privacyStatus" class="info" role="status" aria-live="polite">Privacy policy: loading…</div>
+        <div class="small">Deletion removes the encrypted photo assets and local job record. File deletion cannot guarantee physical-sector erasure on SSD/HDD storage.</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<aside id="diagnosticMonitor" aria-label="Diagnostic Monitor">
+ <div class="monitorHead"><b>Diagnostic Monitor</b><span id="monitorCount">0 events</span><button id="toggleDiagnostics" type="button" aria-expanded="false" aria-controls="monitorBody">Expand</button></div>
+ <div id="monitorBody" hidden><div class="diagnosticActions"><button id="clearDiagnostics" type="button">Clear</button><button id="copyDiagnostics" type="button">Copy All</button><button id="saveDiagnostics" type="button">Save / Export Log</button><button id="openLogFolder" type="button">Open log folder</button><label><input id="diagnosticAutoScroll" type="checkbox" checked> Auto-scroll</label></div>
+ <div id="diagnosticConsole" role="log" aria-label="Timestamped diagnostic events"></div><div id="diagnosticPath" role="status">Monitor starting…</div></div>
+</aside>
+<script src="diagnostics/core.js"></script>
+<script src="diagnostics/monitor.js"></script>
+<script src="diagnostics/viewport-telemetry.js"></script>
+<script src="renderer.js"></script>
+
+    <div id="adminPinModal" class="appModal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="adminPinModalTitle">
+      <div class="appModalCard">
+        <div class="appModalHead"><b id="adminPinModalTitle">Administrator Authorization</b></div>
+        <div id="adminPinModalMessage" class="small">Enter the 6-digit Admin PIN.</div>
+        <input id="adminPinModalInput" class="modalPinInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" spellcheck="false" aria-label="6-digit Administrator PIN" placeholder="6 digits" />
+        <div class="privacyActions"><button id="adminPinModalCancel">Cancel</button><button id="adminPinModalConfirm" class="primary">Unlock</button></div>
+      </div>
+    </div>
+
+</body>
+</html>

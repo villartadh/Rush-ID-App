@@ -1,0 +1,23 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'src/ui.css'), 'utf8');
+const renderer = fs.readFileSync(path.join(root, 'src/renderer.js'), 'utf8');
+const preload = fs.readFileSync(path.join(root, 'src/preload.js'), 'utf8');
+const service = fs.readFileSync(path.join(root, 'src/services/RendererComputeService.js'), 'utf8');
+
+for (const token of ['id="aiQualityInspector"','AI Photo Quality Inspector','Local advisory analysis only','id="aiQualityBadge"','id="aiQualityChecks"','id="aiQualityDetails"']) assert(html.includes(token), `missing ${token}`);
+assert(css.includes('.aiQualityInspector[data-status="READY"]'));
+assert(css.includes('.aiQualityChecks'));
+assert(renderer.includes('function runPhotoQualityInspector('));
+assert(renderer.includes('runPhotoQualityInspector("photo-loaded")'));
+assert(renderer.includes('runPhotoQualityInspector("face-detected")'));
+assert(renderer.includes('runPhotoQualityInspector("auto-process-complete")'));
+assert(renderer.includes('advisoryOnly: true'));
+assert(preload.includes('analyzePhotoQuality'));
+assert(service.includes('case "analyzePhotoQuality"'));
+assert(!html.includes('AI Auto Correct'));
+assert(!html.includes('Apply AI Correction'));
+console.log('PASS AIQUAL-130-002: Step 2 exposes an operator-readable local advisory quality panel; inspection is wired to load/face/process events and no automatic correction control is introduced.');

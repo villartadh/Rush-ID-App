@@ -1,0 +1,16 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const renderer = fs.readFileSync(path.join(root,'tools','ldc','renderer.js'),'utf8');
+const main = fs.readFileSync(path.join(root,'tools','ldc','main.cjs'),'utf8');
+const appMain = fs.readFileSync(path.join(root,'src','main.js'),'utf8');
+assert.match(renderer, /addEventListener\('click',[\s\S]{0,900}window\.ldc\.launchApp\(\)/, 'one normal click must issue launch/focus');
+assert.doesNotMatch(renderer, /addEventListener\(['"]dblclick['"]/, 'double-click must not be required');
+assert.match(renderer, /launchRequestPending/, 'rapid duplicate clicks must be suppressed while launch request is in flight');
+assert.match(renderer, /Single-click Launch \/ Focus request sent\./);
+assert.match(main, /mainWindow\.minimize\(\)/, 'LDC must yield foreground on launch request');
+assert.match(appMain, /mainWindow\.show\(\); mainWindow\.focus\(\); mainWindow\.moveTop\?\.\(\)/, 'main app must reaffirm visible/focused state after renderer load');
+assert.match(appMain, /requestSingleInstanceLock\(\)/);
+assert.match(appMain, /second-instance/);
+console.log('PASS: v0.12.74 LDC uses one normal click for one launch/focus request, suppresses duplicate clicks, yields foreground, and preserves single-instance focus recovery');

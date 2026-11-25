@@ -1,0 +1,30 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const historicalRelease = read('docs/releases/v0.12.81/legacy-records/RELEASE-NOTES-v0.12.81.md');
+const html = read('src/index.html');
+const monitor = read('src/diagnostics/monitor.js');
+const main = read('src/main.js');
+const css = read('src/ui.css');
+assert(historicalRelease.includes('v0.12.81'), 'historical release identity must remain archived');
+assert(historicalRelease.includes('Evidence Status Reconciliation + Operator-Friendly Diagnostics'), 'historical release title must remain archived');
+for (const text of ['App Status','Simple operator view','Current status','What is happening','What you should do','Copy summary','Save summary','Technical details are captured automatically for archived support reports.']) {
+  assert(html.includes(text), `missing operator-facing monitor text: ${text}`);
+}
+assert(!html.includes('Open log folder'), 'raw technical log-folder access must not appear in the normal operator monitor');
+assert(!html.includes('Auto-scroll'), 'technical console auto-scroll control must not appear in the normal operator monitor');
+assert(!html.includes('Copy All'), 'raw-copy wording must not appear in the normal operator monitor');
+assert(!html.includes('Save / Export Log'), 'raw-log export wording must not appear in the normal operator monitor');
+assert(monitor.includes('Full sanitized technical evidence is retained in the background for archived support reports.'), 'operator summary must explain the archived technical-evidence boundary');
+assert(monitor.includes('retained = core.buffer(5000)'), 'background technical ring buffer must remain active');
+assert(monitor.includes('bridge.snapshot()'), 'background persisted diagnostics must still replay into the technical evidence buffer');
+assert(monitor.includes('bridge.copy(summaryText())'), 'Copy must use the simplified summary');
+assert(monitor.includes('bridge.save(summaryText())'), 'Save must use the simplified summary');
+assert(!monitor.includes('bridge.clear()'), 'Clear status must not erase background technical evidence');
+assert(main.includes('status-summary.txt'), 'operator Save summary must use a human-readable status-summary filename');
+assert(main.includes('safeLog('), 'trusted main-process technical logging must remain intact');
+assert(css.includes('.operatorStatusGrid'), 'operator status hierarchy must have dedicated responsive layout');
+assert(css.includes('@media (max-width: 980px)'), 'operator status panel must retain narrow-layout handling');
+console.log('PASS v0.12.81 operator-friendly diagnostics: normal UI is plain-language only while background technical evidence remains intact for archived support reports.');

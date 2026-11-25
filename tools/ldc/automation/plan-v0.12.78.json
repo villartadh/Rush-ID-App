@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "planId": "rush-id-maker-v0.12.78-electron-smoke",
+  "release": "0.12.78",
+  "driver": "playwright-core/electron",
+  "purpose": "Deterministic, non-destructive Electron UI journey adapted from the Explore Camotes Automatic Test Gate pattern.",
+  "privacy": {
+    "customerData": "not-used",
+    "printableKeys": "redacted",
+    "typedValues": "not-captured",
+    "clipboard": "not-captured",
+    "visualEvidence": "captured-in-isolated-test-session; operator-review-required-before-support-archive"
+  },
+  "steps": [
+    {
+      "id": "AUTO-001",
+      "name": "Application window opens",
+      "action": "assertVisible",
+      "selector": "body"
+    },
+    {
+      "id": "AUTO-002",
+      "name": "Version label matches candidate",
+      "action": "assertTextContains",
+      "selector": "#appVersionLabel",
+      "value": "0.12.78"
+    },
+    {
+      "id": "AUTO-003",
+      "name": "Step 1 is visible",
+      "action": "assertText",
+      "selector": ".workflowStep.current h2",
+      "value": "Choose a photo"
+    },
+    {
+      "id": "AUTO-004",
+      "name": "Standard mode activates",
+      "action": "clickAssertAttribute",
+      "selector": "#standardMode",
+      "attribute": "aria-pressed",
+      "value": "true"
+    },
+    {
+      "id": "AUTO-005",
+      "name": "Advanced mode activates",
+      "action": "clickAssertAttribute",
+      "selector": "#advancedMode",
+      "attribute": "aria-pressed",
+      "value": "true"
+    },
+    {
+      "id": "AUTO-006",
+      "name": "Rush mode restores",
+      "action": "clickAssertAttribute",
+      "selector": "#rushMode",
+      "attribute": "aria-pressed",
+      "value": "true"
+    },
+    {
+      "id": "AUTO-007",
+      "name": "Settings opens",
+      "action": "clickAssertVisible",
+      "selector": "#settingsOpen",
+      "target": "#settingsDrawer"
+    },
+    {
+      "id": "AUTO-008",
+      "name": "Backup disclosure expands",
+      "action": "clickAssertAttribute",
+      "selector": ".backupDetails > summary",
+      "target": ".backupDetails",
+      "attribute": "open",
+      "value": ""
+    },
+    {
+      "id": "AUTO-009",
+      "name": "Backup title is structurally separate",
+      "action": "assertText",
+      "selector": ".backupDetails > summary b",
+      "value": "Backup & recovery"
+    },
+    {
+      "id": "AUTO-010",
+      "name": "Backup helper is structurally separate",
+      "action": "assertText",
+      "selector": ".backupDetails > summary small",
+      "value": "Create and verify a local update-safety backup"
+    },
+    {
+      "id": "AUTO-011",
+      "name": "Expanded Settings screenshot",
+      "action": "screenshot",
+      "nameHint": "settings-backup-expanded"
+    },
+    {
+      "id": "AUTO-012",
+      "name": "Escape closes Settings",
+      "action": "pressAssertHidden",
+      "key": "Escape",
+      "selector": "#settingsDrawer"
+    },
+    {
+      "id": "AUTO-013",
+      "name": "Settings focus returns to opener",
+      "action": "assertFocused",
+      "selector": "#settingsOpen"
+    },
+    {
+      "id": "AUTO-014",
+      "name": "Diagnostic Monitor expands",
+      "action": "clickAssertVisible",
+      "selector": "#toggleDiagnostics",
+      "target": "#monitorBody"
+    },
+    {
+      "id": "AUTO-015",
+      "name": "Diagnostic Monitor screenshot",
+      "action": "screenshot",
+      "nameHint": "diagnostic-monitor-expanded"
+    },
+    {
+      "id": "AUTO-016",
+      "name": "Diagnostic Monitor collapses",
+      "action": "clickAssertHidden",
+      "selector": "#toggleDiagnostics",
+      "target": "#monitorBody"
+    },
+    {
+      "id": "AUTO-017",
+      "name": "Narrow viewport remains usable",
+      "action": "resizeAssertNoOverflow",
+      "width": 1040,
+      "height": 760
+    },
+    {
+      "id": "AUTO-018",
+      "name": "Narrow viewport screenshot",
+      "action": "screenshot",
+      "nameHint": "narrow-viewport"
+    },
+    {
+      "id": "AUTO-019",
+      "name": "Primary viewport restored",
+      "action": "resize",
+      "width": 1484,
+      "height": 901
+    },
+    {
+      "id": "AUTO-020",
+      "name": "Final Step 1 screenshot",
+      "action": "screenshot",
+      "nameHint": "final-step1"
+    }
+  ],
+  "pendingHuman": [
+    "Windows native file/folder/print dialogs are not driven in this foundation release.",
+    "Physical printer output and measured sheet correctness remain PENDING HUMAN.",
+    "Windows 100%/125%/150% OS-scale visual acceptance remains a native operator cell; Playwright viewport resizing does not substitute for DPR/OS scaling."
+  ]
+}

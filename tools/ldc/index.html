@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'">
+  <title>Rush ID Maker Local Development Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">RUSH ID MAKER · LOCAL DEVELOPMENT CONTROL</p>
+      <h1>Local Development Control</h1>
+      <p id="releaseLine" class="muted">Loading candidate status…</p>
+    </div>
+    <div class="topActions">
+      <button id="launchApp" class="secondary">Launch / Focus Rush ID Maker</button>
+      <button id="refreshStatus" class="secondary">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="statusGrid" aria-label="release status">
+      <article class="card emphasis">
+        <span>Accepted baseline</span>
+        <strong id="baseline">—</strong>
+      </article>
+      <article class="card">
+        <span>Candidate</span>
+        <strong id="candidate">—</strong>
+      </article>
+      <article class="card">
+        <span>Protected production source</span>
+        <strong id="protectedStatus">—</strong>
+        <small id="protectedDetail"></small>
+      </article>
+      <article class="card">
+        <span>Automatic test readiness</span>
+        <strong id="automationStatus">—</strong>
+        <small id="automationDetail"></small>
+      </article>
+      <article class="card">
+        <span>Current release state</span>
+        <strong class="pending">Candidate / not accepted</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panelHeader">
+        <div>
+          <p class="eyebrow">DEVELOPMENT GATES</p>
+          <h2>Release readiness</h2>
+        </div>
+      </div>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>Gate</th><th>Decision</th><th>Status</th><th>Evidence / next action</th></tr></thead>
+          <tbody id="gateRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split">
+      <section class="panel">
+        <div class="panelHeader">
+          <div>
+            <p class="eyebrow">AUTOMATIC TEST</p>
+            <h2>Run controlled verification</h2>
+          </div>
+        </div>
+        <p class="muted">One click checks the accepted workflow, tests the application interface, verifies the PDF print output, cleans temporary test data, and prepares an evidence report. The test uses isolated test data and does not type customer information. The separate AI UAT button automatically runs the seven bundled representative portraits through the real Step 2/YuNet quality workflow.</p>
+        <div class="actionGrid">
+          <button id="runAutomatic" class="primary heroAction">Run One-Click Automatic Test</button>
+          <button id="runAiUat" class="secondary aiUatAction">Run 7-Photo AI UAT</button>
+          <button id="verifyBaseline" class="secondary">Verify protected source</button>
+          <button id="runTargeted" class="secondary">Run Engineering Gate</button>
+          <button id="runFull" class="secondary">Run Full Gate</button>
+          <button id="cancelGate" class="danger" disabled>Cancel Active Gate</button>
+          <button id="supportArchive" class="secondary" disabled>Create Support Archive</button>
+        </div>
+        <div id="automationStepSummary" class="automationStepSummary" aria-live="polite">The automatic application test has not started.</div>
+        <div id="gateSummary" class="summary" aria-live="polite">Ready to test.</div>
+      </section>
+
+      <section class="panel operatorMonitorPanel" aria-labelledby="operatorMonitorTitle">
+        <div class="panelHeader">
+          <div>
+            <p class="eyebrow">OPERATOR STATUS</p>
+            <h2 id="operatorMonitorTitle">Test status</h2>
+          </div>
+          <button id="clearMonitor" class="ghost">Clear status</button>
+        </div>
+        <p class="monitorIntro">This view shows only information an operator needs. Technical logs, commands, paths, process details, hashes, and test internals are captured automatically in the background for the evidence report and support archive.</p>
+        <div class="operatorMonitorGrid">
+          <article class="operatorMonitorCard">
+            <span>Current status</span>
+            <strong id="operatorCurrentStatus">Ready</strong>
+          </article>
+          <article class="operatorMonitorCard">
+            <span>What is running</span>
+            <strong id="operatorRunning">Nothing is running</strong>
+          </article>
+          <article class="operatorMonitorCard">
+            <span>Result</span>
+            <strong id="operatorResult">Not started</strong>
+          </article>
+        </div>
+        <div class="progressBlock" aria-label="test progress">
+          <div class="progressHead"><span>Progress</span><strong id="operatorProgressText">0%</strong></div>
+          <div class="progressTrack" aria-hidden="true"><div id="operatorProgressBar" class="progressBar"></div></div>
+        </div>
+        <div class="nextActionCard">
+          <span>What you should do</span>
+          <strong id="operatorNextAction">When ready, click Run One-Click Automatic Test.</strong>
+        </div>
+        <div class="recentActivityBlock">
+          <div class="recentActivityHead"><span>Recent activity</span><small>Plain-language updates only</small></div>
+          <ul id="operatorActivityList" class="operatorActivityList" aria-live="polite">
+            <li>Local Development Control is ready.</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+
+    <section id="displayScalePanel" class="panel displayScalePanel" aria-labelledby="displayScaleTitle">
+      <div class="panelHeader">
+        <div>
+          <p class="eyebrow">WINDOWS DISPLAY SCALING</p>
+          <h2 id="displayScaleTitle">Automatic 100% / 125% / 150% test</h2>
+        </div>
+      </div>
+      <p class="muted">The LDC tests the operator-facing App Status and Rush ID Maker UI at real Windows display scales. Windows Settings may appear briefly while a scale is selected. At every scale, the exact native window handle is verified through Microsoft Windows UI Automation and captured through Windows.Graphics.Capture (WGC), so reliable evidence does not depend on stealing foreground focus. The original scale is restored after the test and a separate restore guardian remains active during the cycle.</p>
+      <div class="displayScaleStatusGrid">
+        <article class="operatorMonitorCard"><span>Current Windows scale</span><strong id="displayScaleCurrent">Checking…</strong></article>
+        <article class="operatorMonitorCard"><span>Original scale for this test</span><strong id="displayScaleOriginal">Not started</strong></article>
+        <article class="operatorMonitorCard"><span>Scaling test result</span><strong id="displayScaleResult">Not started</strong></article>
+        <article class="operatorMonitorCard"><span>Restore policy</span><strong>Return to original setting</strong></article>
+      </div>
+      <div class="actionGrid displayScaleActions">
+        <button id="testScale100" class="secondary">Test 100%</button>
+        <button id="testScale125" class="secondary">Test 125%</button>
+        <button id="testScale150" class="secondary">Test 150%</button>
+        <button id="testScaleAll" class="primary heroAction">Test All &amp; Restore</button>
+        <button id="cancelScaleTest" class="danger" disabled>Cancel Scaling Test</button>
+        <button id="restoreScaleNow" class="secondary">Restore Original Scale</button>
+      </div>
+      <div class="scaleProgress" aria-live="polite">
+        <strong id="displayScaleStage">Ready.</strong>
+        <span id="displayScaleDetail">No Windows display setting has been changed.</span>
+      </div>
+      <p class="privacyNote">Safety: the scaling controller uses Windows Settings UI Automation, independent DPI/DPR verification, exact-HWND Microsoft UI Automation, and WGC native-window capture. Playwright DOM metrics alone cannot pass the gate. If the exact LDC/Rush ID Maker window cannot be verified or WGC capture fails, that scale FAILS and restoration is attempted immediately.</p>
+    </section>
+
+    <section class="panel evidencePanel">
+      <div class="panelHeader">
+        <div>
+          <p class="eyebrow">SESSION EVIDENCE</p>
+          <h2>Latest controlled session</h2>
+        </div>
+        <div class="topActions"><button id="openEvidence" class="secondary" disabled>Open evidence folder</button><button id="reviewVisuals" class="secondary" disabled>Mark visuals reviewed</button></div>
+      </div>
+      <dl class="evidenceGrid">
+        <div><dt>Session</dt><dd id="sessionId">—</dd></div>
+        <div><dt>Result</dt><dd id="sessionResult">—</dd></div>
+        <div><dt>Evidence path</dt><dd id="evidencePath">—</dd></div>
+        <div><dt>Support ZIP</dt><dd id="supportPath">—</dd></div>
+        <div><dt>Application test</dt><dd id="automationResult">—</dd></div>
+        <div><dt>Print-to-PDF proof</dt><dd id="printPdfResult">—</dd></div>
+        <div><dt>Visual review</dt><dd id="visualReviewStatus">Not reviewed</dd></div>
+      </dl>
+      <p class="privacyNote">Privacy rule: printable keys, typed values, clipboard contents, customer images, credentials, and secrets are not collected as interaction values. Review captured visual pixels locally before approving them for support-archive inclusion.</p>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

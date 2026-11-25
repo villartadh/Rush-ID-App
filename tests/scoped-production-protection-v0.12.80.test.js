@@ -1,0 +1,11 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/ldc/protected-baseline-v0.12.79.json'), 'utf8'));
+assert.strictEqual(manifest.acceptedBaseline, '0.12.79');
+assert.strictEqual(manifest.fileCount, 63);
+assert.strictEqual(manifest.allowedChanges.length, 0);
+assert.strictEqual(manifest.files.length, 63);
+for (const item of manifest.files) assert.match(item.sha256, /^[a-f0-9]{64}$/i);
+console.log('PASS v0.12.80 historical source-protection contract: all 63 accepted v0.12.79 production files were frozen with zero authorized production changes.');

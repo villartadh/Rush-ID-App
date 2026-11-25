@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.121",
+  "status": "PASS",
+  "contracts": [
+    "AUTOACT-121-001",
+    "STATUS-120-001",
+    "SCALE-120-001",
+    "BASELINE-121-001",
+    "PKG-121-001",
+    "History/Reprint live behavior",
+    "Settings/Admin live behavior",
+    "Step 3/Step 4",
+    "BOOT-112-001",
+    "WGC contracts",
+    "version/title",
+    "LDC UI",
+    "documentation",
+    "package integrity"
+  ],
+  "command": "npm run test:v0.12.121",
+  "trackedFileCountAtTargetedGate": 1364
+}

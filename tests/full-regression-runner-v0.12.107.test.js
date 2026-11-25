@@ -1,0 +1,1 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');const r=fs.readFileSync(path.join(R,'tools/full-regression-v0.12.107.js'),'utf8');assert(r.includes('pkg.scripts.test'));assert(r.includes('spawnSync(command'));console.log('PASS v0.12.107 full-regression runner executes the package test registry directly.');

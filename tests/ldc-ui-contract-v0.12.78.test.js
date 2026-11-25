@@ -1,0 +1,30 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(ROOT, 'tools/ldc/index.html'), 'utf8');
+const renderer = fs.readFileSync(path.join(ROOT, 'tools/ldc/renderer.js'), 'utf8');
+const preload = fs.readFileSync(path.join(ROOT, 'tools/ldc/preload.cjs'), 'utf8');
+const main = fs.readFileSync(path.join(ROOT, 'tools/ldc/main.cjs'), 'utf8');
+const styles = fs.readFileSync(path.join(ROOT, 'tools/ldc/styles.css'), 'utf8');
+
+assert(html.includes('id="runAutomatic"'));
+assert(html.includes('Run One-Click Automatic Test'));
+assert(html.includes('id="automationStatus"'));
+assert(html.includes('id="automationStepSummary"'));
+assert(html.includes('id="reviewVisuals"'));
+assert(html.includes('Mark visuals reviewed'));
+assert(html.includes('Playwright UI journey') || html.includes('Application test')); // later operator-friendly wording may hide Playwright jargon
+assert(renderer.includes("runGate(false, true)"));
+assert(renderer.includes("automaticJourney"));
+assert(renderer.includes('AUTOMATION_EVENT'));
+assert(renderer.includes('window.ldc.recordInteraction'));
+assert(renderer.includes('<PRINTABLE-KEY-REDACTED>'));
+assert(renderer.includes('window.ldc.reviewVisuals'));
+assert(preload.includes("ldc:review-visuals"));
+assert(preload.includes("ldc:record-interaction"));
+assert(main.includes("ldc:review-visuals"));
+assert(main.includes("ldc:record-interaction"));
+assert(main.includes('getAutomationCapability'));
+assert(styles.includes('.heroAction'));
+console.log('PASS v0.12.78 LDC UI contract: one-click Automatic Test Gate, Playwright capability status, live step evidence, safe input metadata, visual review, cancellation, and support archive controls are exposed.');

@@ -1,0 +1,11 @@
+const fs = require("fs");
+const path = require("path");
+const py = fs.readFileSync(path.join(__dirname, "..", "tools", "background-remove.py"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "..", "src", "index.html"), "utf8");
+const renderer = fs.readFileSync(path.join(__dirname, "..", "src", "renderer.js"), "utf8");
+if (!py.includes("transparentImageDataUrl")) throw new Error("Transparent result contract missing.");
+if (!py.includes("composite_images") || !py.includes("color")) throw new Error("Composited background output is missing.");
+if (!py.includes("processorVersion.*grabcut-local-0.9.18") && !py.includes("grabcut-local-0.9.18")) throw new Error("Processor version not updated.");
+if (!renderer.includes("transparentAvailable")) throw new Error("Renderer does not log transparent-result availability.");
+if (!html.includes("The full photo stays visible") || !html.includes("Remove the background to enable Include and Exclude brushes")) throw new Error("Background UI documentation not updated.");
+console.log("PASS: background compositing contract");

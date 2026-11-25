@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const css = fs.readFileSync(path.join(root, 'src', 'styles.css'), 'utf8');
+const renderer = fs.readFileSync(path.join(root, 'src', 'renderer.js'), 'utf8');
+if (!css.includes('.hidden{display:none!important}')) throw new Error('Generic .hidden utility missing.');
+if (!renderer.includes('adminChangePinMode')) throw new Error('Admin change-PIN UI state missing.');
+if (!renderer.includes("grid.classList.toggle('hidden', !(showSetupFields || showChangeFields))")) throw new Error('Admin PIN grid is not truly hidden by state.');
+if (!renderer.includes("change.textContent = adminChangePinMode ? 'Save New PIN' : 'Change PIN'")) throw new Error('Change PIN toggle UI missing.');
+console.log('PASS: v0.10.18 admin PIN fields are hidden by state, not merely disabled');

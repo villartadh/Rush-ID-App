@@ -1,0 +1,36 @@
+[
+  {
+    "id": "six-up-2x2-single-sheet",
+    "description": "Six 2x2 ID photos must remain a single 4x6 sheet.",
+    "items": [
+      { "width": 2, "height": 2, "quantity": 6, "orientationMode": "auto", "templateId": "2x2", "templateName": "2 x 2 in" }
+    ],
+    "margin": 0,
+    "gap": 0,
+    "expectedPhotos": 6,
+    "expectedSheets": 1
+  },
+  {
+    "id": "nine-up-2x2-two-sheets",
+    "description": "Nine 2x2 ID photos require two 4x6 sheets and must not be treated as package duplication.",
+    "items": [
+      { "width": 2, "height": 2, "quantity": 9, "orientationMode": "auto", "templateId": "2x2", "templateName": "2 x 2 in" }
+    ],
+    "margin": 0,
+    "gap": 0,
+    "expectedPhotos": 9,
+    "expectedSheets": 2
+  },
+  {
+    "id": "mixed-package-single-sheet",
+    "description": "A representative mixed package keeps its real item/copy semantics while producing a valid sheet.",
+    "items": [
+      { "width": 2, "height": 2, "quantity": 2, "orientationMode": "auto", "templateId": "2x2", "templateName": "2 x 2 in" },
+      { "width": 1, "height": 1, "quantity": 4, "orientationMode": "auto", "templateId": "1x1", "templateName": "1 x 1 in" }
+    ],
+    "margin": 0,
+    "gap": 0,
+    "expectedPhotos": 6,
+    "expectedSheets": 1
+  }
+]

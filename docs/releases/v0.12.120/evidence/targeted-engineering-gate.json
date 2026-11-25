@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.120",
+  "generatedAt": "2026-10-05T00:23:48Z",
+  "status": "PASS",
+  "suite": "npm run test:v0.12.120",
+  "contracts": [
+    "STATUS-120-001",
+    "SCALE-120-001",
+    "BASELINE-120-001",
+    "PKG-120-001"
+  ],
+  "summary": "Complete v0.12.120 targeted suite PASS, including version-independent History/Reprint/Settings behavior, Step 3/Step 4 scaling contracts, BOOT-112-001, WGC evidence contracts, release metadata, preflight wiring, protected source, LDC contract, One-Click plan, documentation and preliminary packaging integrity."
+}

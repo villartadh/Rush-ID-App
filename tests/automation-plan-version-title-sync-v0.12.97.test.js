@@ -1,0 +1,3 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.12.97.json'),'utf8'));
+assert.strictEqual(plan.release,'0.12.97');assert(plan.planId.includes('v0.12.97'));const a=plan.steps.find(x=>x.id==='AUTO-002');const b=plan.steps.find(x=>x.id==='AUTO-002B');assert(a&&b);assert.strictEqual(a.value,'v0.12.97 — Gap-Aware Smart Orientation Hardening');assert(b.values.includes('v0.12.96'));assert(plan.pendingHuman.some(x=>/physical Epson.*before promotion/i.test(x)));console.log('PASS historical v0.12.97 automation plan/title and required Epson acceptance contract remain archived without constraining the live package.');

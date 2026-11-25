@@ -1,0 +1,11 @@
+const fs=require('fs'); const path=require('path');
+const root=path.join(__dirname,'..'); const renderer=fs.readFileSync(path.join(root,'src','renderer.js'),'utf8'); const html=fs.readFileSync(path.join(root,'src','index.html'),'utf8');
+if(!renderer.includes('updateAdminSecurityUI(result)')) throw new Error('Admin UI state synchronizer missing');
+if(!renderer.includes("grid.classList.toggle('hidden', !(showSetupFields || showChangeFields))")) throw new Error('Admin PIN fields must follow configured/change-mode visibility state');
+if(!renderer.includes("unlock.classList.toggle('hidden', !configured || authorized)")) throw new Error('Unlock visibility missing');
+if(!renderer.includes("change.classList.toggle('hidden', !authorized)")) throw new Error('Change visibility missing');
+if(!renderer.includes("document.addEventListener('keydown',onDocumentKey,true)")) throw new Error('Global PIN key capture missing');
+if(!renderer.includes('input.value+=event.key')) throw new Error('Global digit capture missing');
+if(!renderer.includes("if (!(await ensureAdminAccess('delete customer data'))) return;\n    const confirmed")) throw new Error('Delete must authorize before confirmation');
+if(!html.includes('id="adminPinGrid"') || !html.includes('aria-hidden="true"')) throw new Error('Admin UI markup state hooks missing');
+console.log('PASS: v0.10.18 Admin authorization focus + state UI contract');

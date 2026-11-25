@@ -1,0 +1,14 @@
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "src", "index.html"), "utf8");
+const main = fs.readFileSync(path.join(root, "src", "main.js"), "utf8");
+const preload = fs.readFileSync(path.join(root, "src", "preload.js"), "utf8");
+const renderer = fs.readFileSync(path.join(root, "src", "renderer.js"), "utf8");
+const pkg = require(path.join(root, "package.json"));
+if (html.includes("v0.9.4") || html.includes("v0.9.5") || html.includes("v0.9.6")) throw new Error("Stale hard-coded UI version found.");
+if (!main.includes("app.getVersion()")) throw new Error("Main process is not using Electron app version.");
+if (!preload.includes("getAppVersion")) throw new Error("Version bridge missing.");
+if (!renderer.includes("syncAppVersion")) throw new Error("Renderer version synchronization missing.");
+if (!/^\d+\.\d+\.\d+$/.test(pkg.version)) throw new Error("Package version must be semantic versioning.");
+console.log("PASS: version synchronization contract");

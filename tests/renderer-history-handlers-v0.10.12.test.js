@@ -1,0 +1,16 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const renderer = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8');
+const renderStart = renderer.indexOf('function renderHistoryResults(records = [])');
+const searchStart = renderer.indexOf('async function searchHistory()');
+assert(renderStart >= 0, 'renderHistoryResults must exist');
+assert(searchStart > renderStart, 'searchHistory must follow renderHistoryResults');
+const renderBlock = renderer.slice(renderStart, searchStart);
+assert(renderBlock.includes("el.querySelectorAll('[data-export-job]')"), 'export handlers must bind inside renderHistoryResults');
+assert(renderBlock.includes("el.querySelectorAll('[data-delete-job]')"), 'delete handlers must bind inside renderHistoryResults');
+const searchBlock = renderer.slice(searchStart, renderer.indexOf('function syncJobSessionUI()', searchStart));
+assert(!searchBlock.includes('el.querySelectorAll'), 'searchHistory must not reference out-of-scope el');
+assert(!searchBlock.includes('[data-export-job]'), 'export handler must not be outside renderHistoryResults');
+assert(!searchBlock.includes('[data-delete-job]'), 'delete handler must not be outside renderHistoryResults');
+console.log('PASS: v0.10.18 renderer history handler scope contract');

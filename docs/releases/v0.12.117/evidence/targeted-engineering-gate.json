@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.117",
+  "status": "PASS",
+  "generatedAt": "2026-10-04T13:32:05.040041+00:00",
+  "checks": [
+    {
+      "id": "HISTORYUI-117-001",
+      "status": "PASS"
+    },
+    {
+      "id": "SCALE-117-001",
+      "status": "PASS"
+    },
+    {
+      "id": "BASELINE-117-001",
+      "status": "PASS"
+    },
+    {
+      "id": "PKG-117-001",
+      "status": "PASS"
+    },
+    {
+      "id": "targeted-suite",
+      "status": "PASS",
+      "detail": "npm run test:v0.12.117"
+    },
+    {
+      "id": "pilot-preflight",
+      "status": "PASS",
+      "requiredFailures": 0,
+      "advisories": 5
+    },
+    {
+      "id": "protected-source",
+      "status": "PASS",
+      "unchanged": 60,
+      "authorizedChanges": 3,
+      "failures": 0
+    },
+    {
+      "id": "historical-regression",
+      "status": "PASS",
+      "groups": 150
+    }
+  ]
+}

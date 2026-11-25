@@ -1,0 +1,13 @@
+{
+  "release": "0.13.3",
+  "result": "PASS",
+  "requiredFailures": 0,
+  "advisories": 5,
+  "notes": [
+    "YuNet model",
+    "MODNet model",
+    "Microsoft WinApp CLI",
+    "Playwright runtime",
+    "Electron binary are host advisories on non-Windows engineering host"
+  ]
+}

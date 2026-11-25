@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "release": "0.13.2",
+  "status": "PASS",
+  "acceptedBaseline": "0.12.121",
+  "expectedBaselineFiles": 63,
+  "actualProductionFiles": 64,
+  "unchangedBaselineFiles": 57,
+  "authorizedChanges": 7,
+  "authorizedPaths": [
+    "src/index.html",
+    "src/ui.css",
+    "src/renderer.js",
+    "src/preload.js",
+    "src/services/RendererComputeService.js",
+    "src/photo/photo-quality-inspector.js",
+    "src/diagnostics/monitor.js"
+  ],
+  "failures": 0
+}

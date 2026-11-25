@@ -1,0 +1,16 @@
+const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
+const R=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(R,'src/index.html'),'utf8');
+const css=fs.readFileSync(path.join(R,'src/ui.css'),'utf8');
+const renderer=fs.readFileSync(path.join(R,'src/renderer.js'),'utf8');
+for(const t of ['RETURNING CUSTOMER','History &amp; reprint','LOCAL · RESTORE / REPRINT','historyWorkflowGuide','NEW JOB','Use Customer','Reuse saved customer details only','REPRINT','Restore the saved photo and package into a new protected reprint job','Find saved job','LOCAL ONLY']) assert(html.includes(t),`missing History/Reprint hierarchy token ${t}`);
+for(const id of ['historySearch','historyRefresh','historyResults']) assert(html.includes(`id="${id}"`),`missing #${id}`);
+for(const t of ['.historyWorkflowGuide {','.historyActionBadge {','.historySearchHeader {','.historyWorkflowActions, .historyDataActions {','@media (max-width: 700px)']) assert(css.includes(t),`missing CSS ${t}`);
+for(const t of ['data-history-job','data-reprint-job','data-export-job','data-delete-job','historyWorkflowActions','historyDataActions','historyReprintAction']) assert(renderer.includes(t),`missing renderer contract ${t}`);
+assert(renderer.includes('createWorkingJobId("RET")'));
+assert(renderer.includes('beginReprintContext(r)'));
+assert(renderer.includes('state.reprintReviewPending = true'));
+assert(renderer.includes('enterWorkflowStep(3, { allowLocked: true })'));
+console.log('PASS HISTORYUI-LIVE: current History/Reprint behavior contract is version-independent and preserves new-job/reprint separation plus protected reprint handlers.');

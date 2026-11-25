@@ -1,0 +1,4 @@
+const assert=require('assert');const path=require('path');const R=path.resolve(__dirname,'..');const {verifyProtectedSource}=require(path.join(R,'tools/ldc/lib/protected-contracts.js'));const r=verifyProtectedSource();
+assert.strictEqual(r.status,'PASS');assert.strictEqual(r.baseline,'0.12.121');assert.strictEqual(r.expectedFileCount,63);assert.strictEqual(r.actualFileCount,64);assert.strictEqual(r.unchangedFileCount,58);assert.strictEqual(r.authorizedChangeCount,6);assert.strictEqual(r.failureCount,0);
+assert.deepStrictEqual(r.authorizedChanges.sort(),['src/index.html','src/photo/photo-quality-inspector.js','src/preload.js','src/renderer.js','src/services/RendererComputeService.js','src/ui.css']);
+console.log('PASS v0.13.1 protected production source: 58/63 accepted v0.12.121 files unchanged; six narrowly authorized AI Phase 1 integration paths; print/layout/raster/printer handoff remain protected.');

@@ -1,0 +1,12 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const guide = fs.readFileSync(path.join(root, 'docs', 'releases', 'v0.12.75', 'legacy-records', 'LDC-v0.12.75.md'), 'utf8');
+const renderer = fs.readFileSync(path.join(root, 'tools', 'ldc', 'renderer.js'), 'utf8');
+assert(guide.includes('v0.12.75 is a packaging-only corrective release'));
+assert(guide.includes('Accepted rollback baseline remains v0.12.73'));
+assert(guide.includes('One normal click on **Launch / Focus Rush ID Maker**'));
+assert(renderer.includes("Single-click Launch / Focus request sent."));
+assert(renderer.includes('launchRequestPending'));
+console.log('PASS: historical v0.12.75 LDC contract remains documented while current LDC may advance to later candidates');

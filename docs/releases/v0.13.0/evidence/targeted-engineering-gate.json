@@ -1,0 +1,12 @@
+{
+  "release": "0.13.0",
+  "status": "PASS",
+  "suite": "npm run test:v0.13.0",
+  "requiredIdCount": 91,
+  "commandCount": 41,
+  "notes": [
+    "AI quality engine/UI/scaling contracts PASS",
+    "Accepted baseline v0.12.121 protection PASS",
+    "Package integrity PASS"
+  ]
+}

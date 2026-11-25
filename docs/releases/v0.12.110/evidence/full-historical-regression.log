@@ -1,0 +1,720 @@
+RUN  [001/143] test:workflow
+Workflow state tests passed.
+PASS [001/143] test:workflow (32 ms)
+RUN  [002/143] test:workflow-ui
+PASS: guided workflow UI contract
+PASS [002/143] test:workflow-ui (28 ms)
+RUN  [003/143] test:layout
+PASS: layout engine smoke tests
+PASS [003/143] test:layout (30 ms)
+RUN  [004/143] test:crop
+PASS: face-safe crop tests
+PASS: portrait face-safe crop regression
+PASS [004/143] test:crop (30 ms)
+RUN  [005/143] test:ui
+PASS: UI/renderer element smoke test
+PASS: responsive workflow and reduced-clutter UI contract
+PASS [005/143] test:ui (61 ms)
+RUN  [006/143] test:face-renderer
+PASS: face-safe renderer integration tests
+PASS [006/143] test:face-renderer (26 ms)
+RUN  [007/143] test:detector
+PASS: local detector contract tests
+PASS [007/143] test:detector (27 ms)
+RUN  [008/143] test:head
+PASS: head positioning tests
+PASS [008/143] test:head (25 ms)
+RUN  [009/143] test:head-renderer
+PASS: head-positioning renderer integration tests
+PASS [009/143] test:head-renderer (31 ms)
+RUN  [010/143] test:detector-stability
+PASS: detector process stability test
+PASS [010/143] test:detector-stability (31 ms)
+RUN  [011/143] test:detector-0.8.7
+PASS: v0.8.7 multi-pass detector contract
+PASS [011/143] test:detector-0.8.7 (23 ms)
+RUN  [012/143] test:quality
+PASS: framing quality tests
+PASS [012/143] test:quality (25 ms)
+RUN  [013/143] test:face-analysis
+PASS: face analysis landmark contract
+PASS [013/143] test:face-analysis (26 ms)
+RUN  [014/143] test:framing-rules
+PASS: framing rules template contract
+PASS [014/143] test:framing-rules (26 ms)
+RUN  [015/143] test:intelligent-framing
+PASS: intelligent framing quality regression
+PASS [015/143] test:intelligent-framing (27 ms)
+RUN  [016/143] test:quality-renderer
+PASS: framing quality renderer integration tests
+PASS [016/143] test:quality-renderer (26 ms)
+RUN  [017/143] test:guides
+PASS: framing guide geometry tests
+PASS [017/143] test:guides (26 ms)
+RUN  [018/143] test:guides-renderer
+PASS: framing guide renderer integration tests
+PASS [018/143] test:guides-renderer (26 ms)
+RUN  [019/143] test:background
+PASS: background removal integration contract
+PASS [019/143] test:background (27 ms)
+RUN  [020/143] test:background-stability
+PASS: background removal process stability test
+PASS [020/143] test:background-stability (24 ms)
+RUN  [021/143] test:background-composite
+PASS: background compositing contract
+PASS [021/143] test:background-composite (35 ms)
+RUN  [022/143] test:background-performance
+PASS: background removal performance configuration
+PASS [022/143] test:background-performance (22 ms)
+RUN  [023/143] test:diagnostics
+PASS: diagnostics integration keeps full background capture while normal UI is operator-friendly
+PASS [023/143] test:diagnostics (24 ms)
+RUN  [024/143] test:detector-0.9.6
+PASS: v0.9.8 face clustering contract
+PASS [024/143] test:detector-0.9.6 (22 ms)
+RUN  [025/143] test:background-refinement
+PASS: v0.9.8 portrait segmentation refinement contract
+PASS [025/143] test:background-refinement (23 ms)
+RUN  [026/143] test:version-sync
+PASS: version synchronization contract
+PASS [026/143] test:version-sync (24 ms)
+RUN  [027/143] test:subject-selection
+PASS: v0.9.8 subject selection and face clustering contract
+PASS [027/143] test:subject-selection (24 ms)
+RUN  [028/143] test:segmentation-quality
+PASS: v0.9.8 segmentation quality contract
+PASS [028/143] test:segmentation-quality (23 ms)
+RUN  [029/143] test:renderer-responsive
+PASS: renderer startup + responsive UI tests
+PASS [029/143] test:renderer-responsive (23 ms)
+RUN  [030/143] test:background-renderer-regression
+PASS: background renderer quality-state regression
+PASS [030/143] test:background-renderer-regression (23 ms)
+RUN  [031/143] test:face-clustering-regression
+PASS: face clustering regression
+PASS [031/143] test:face-clustering-regression (26 ms)
+RUN  [032/143] test:face-clustering-0.9.11
+PASS: v0.9.15 face clustering contract
+PASS [032/143] test:face-clustering-0.9.11 (27 ms)
+RUN  [033/143] test:segmentation-quality-0.9.11
+PASS: v0.9.13 segmentation review/fallback contract
+PASS [033/143] test:segmentation-quality-0.9.11 (27 ms)
+RUN  [034/143] test:local-vision-terminology
+PASS: local vision terminology + segmentation review UI
+PASS [034/143] test:local-vision-terminology (24 ms)
+RUN  [035/143] test:neural-matting
+PASS: v0.9.17 neural matting integration contract
+PASS [035/143] test:neural-matting (23 ms)
+RUN  [036/143] test:renderer-neural-provider
+PASS: v0.9.13 renderer neural-provider integration
+PASS [036/143] test:renderer-neural-provider (27 ms)
+RUN  [037/143] test:face-clustering-0.9.13
+PASS: prior face duplicate suppression contract remains covered
+PASS [037/143] test:face-clustering-0.9.13 (25 ms)
+RUN  [038/143] test:background-preset-0.9.13
+PASS: v0.9.13 background preset color contract
+PASS [038/143] test:background-preset-0.9.13 (24 ms)
+RUN  [039/143] test:face-clustering-v0.9.14
+PASS: legacy v0.9.14 Haar consolidation fallback preserved
+PASS [039/143] test:face-clustering-v0.9.14 (23 ms)
+RUN  [040/143] test:yunet-detector
+PASS: v0.9.17 YuNet face detector contract
+PASS [040/143] test:yunet-detector (23 ms)
+RUN  [041/143] test:face-selection-state
+PASS: v0.9.16 face selection and new-photo state reset contract
+PASS [041/143] test:face-selection-state (23 ms)
+RUN  [042/143] test:photo-orientation
+PASS: v0.9.17 photo orientation contract
+PASS [042/143] test:photo-orientation (23 ms)
+RUN  [043/143] test:realtime-preview
+PASS: realtime preview contract
+PASS [043/143] test:realtime-preview (25 ms)
+RUN  [044/143] test:orientation-preview
+PASS: orientation preview removal contract
+PASS [044/143] test:orientation-preview (26 ms)
+RUN  [045/143] test:process-review
+PASS: v0.10.4 process review gate
+PASS [045/143] test:process-review (22 ms)
+RUN  [046/143] test:combined-package-preview
+PASS: v0.10.4 combined package + print preview workflow contract
+PASS [046/143] test:combined-package-preview (24 ms)
+RUN  [047/143] test:workflow-dependencies
+PASS: v0.10.6 workflow dependency invalidation contract
+PASS [047/143] test:workflow-dependencies (23 ms)
+RUN  [048/143] test:job-session
+PASS: v0.10.18 structured job session
+PASS [048/143] test:job-session (23 ms)
+RUN  [049/143] test:customer-history
+PASS: v0.10.18 persistent customer/job history contract
+PASS [049/143] test:customer-history (28 ms)
+RUN  [050/143] test:layout-retention
+PASS: v0.10.18 layout retention + AI guide toggle contract
+PASS [050/143] test:layout-retention (26 ms)
+RUN  [051/143] test:photo-vault
+PASS: v0.10.18 encrypted photo vault + reprint contract
+PASS [051/143] test:photo-vault (26 ms)
+RUN  [052/143] test:privacy-retention
+PASS: v0.10.18 privacy, retention, deletion, and export contract
+PASS [052/143] test:privacy-retention (24 ms)
+RUN  [053/143] test:renderer-history-handlers
+PASS: v0.10.18 renderer history handler scope contract
+PASS [053/143] test:renderer-history-handlers (25 ms)
+RUN  [054/143] test:admin-security
+PASS: v0.10.18 Administrator PIN security contract
+PASS [054/143] test:admin-security (207 ms)
+RUN  [055/143] test:admin-security-ui
+PASS: v0.10.18 Administrator Security IPC/UI contract
+PASS [055/143] test:admin-security-ui (24 ms)
+RUN  [056/143] test:renderer-admin-modal
+PASS: v0.10.18 renderer admin modal + clipboard contract
+PASS [056/143] test:renderer-admin-modal (24 ms)
+RUN  [057/143] test:renderer-admin-pin-input
+PASS: v0.10.18 Admin PIN input + responsive UI contract
+PASS [057/143] test:renderer-admin-pin-input (23 ms)
+RUN  [058/143] test:admin-lock-unlock-lifecycle
+PASS: v0.10.18 Admin lock/unlock lifecycle
+PASS [058/143] test:admin-lock-unlock-lifecycle (233 ms)
+RUN  [059/143] test:admin-ui-hide
+PASS: v0.10.18 admin PIN fields are hidden by state, not merely disabled
+PASS [059/143] test:admin-ui-hide (23 ms)
+RUN  [060/143] test:printing
+PASS: v0.11.2 printing engine contracts
+PASS: printer profile persistence contract
+PASS: printing loads large photo documents from a temporary file and cleans up
+PASS: v0.12.22 print preview/status workspace contract
+PASS: v0.12.23 print orientation contract
+PASS [060/143] test:printing (253 ms)
+RUN  [061/143] test:oop
+PASS: v0.12.0 OOP migration contracts
+PASS [061/143] test:oop (36 ms)
+RUN  [062/143] test:package-presets
+PASS: v0.12.24 package preset contracts
+PASS [062/143] test:package-presets (26 ms)
+RUN  [063/143] test:id-template-registry
+PASS: v0.12.26 data-driven ID template registry contracts
+PASS [063/143] test:id-template-registry (26 ms)
+RUN  [064/143] test:custom-id-template-builder
+PASS: v0.12.28 custom ID template builder contracts
+PASS [064/143] test:custom-id-template-builder (26 ms)
+RUN  [065/143] test:custom-id-template-selection
+PASS: v0.12.28 custom template selection regression contract
+PASS [065/143] test:custom-id-template-selection (24 ms)
+RUN  [066/143] test:custom-id-template-persistence
+PASS: v0.12.29 custom template persistence round-trip contract
+PASS [066/143] test:custom-id-template-persistence (24 ms)
+RUN  [067/143] test:reprint-fidelity
+PASS: v0.12.25 reprint source/processed fidelity contract
+PASS [067/143] test:reprint-fidelity (29 ms)
+RUN  [068/143] test:custom-id-template-flow
+PASS: v0.12.32 custom template flow, progressive preview, and Package synchronization contract
+PASS [068/143] test:custom-id-template-flow (23 ms)
+RUN  [069/143] test:custom-id-template-flow-regression
+PASS: v0.12.31 custom template state-flow regression contract
+PASS [069/143] test:custom-id-template-flow-regression (22 ms)
+RUN  [070/143] test:workflow-4-step
+PASS: v0.12.32 four-step workflow contract
+PASS [070/143] test:workflow-4-step (27 ms)
+RUN  [071/143] test:continuous-session-log
+PASS: v0.12.32 continuous session logging contract
+PASS [071/143] test:continuous-session-log (35 ms)
+RUN  [072/143] test:custom-template-preview-sync
+PASS: v0.12.33 built-in template selection and framing workspace synchronization contract
+PASS [072/143] test:custom-template-preview-sync (24 ms)
+RUN  [073/143] test:review-package-preview-sync
+PASS: v0.12.38 single Step 2 photo preview contract
+PASS [073/143] test:review-package-preview-sync (24 ms)
+RUN  [074/143] test:continuous-session-log-new-job
+PASS: v0.12.35 diagnostic log persists across Start New Job
+PASS [074/143] test:continuous-session-log-new-job (24 ms)
+RUN  [075/143] test:step2-preview-zoom-pan
+PASS: v0.12.38 Package Framing Workspace contract
+PASS: current framing pan direction, sensitivity, and two-axis drag contract
+PASS: framing transform and 1:1 pan mapping contract
+PASS [075/143] test:step2-preview-zoom-pan (73 ms)
+RUN  [076/143] test:framing-workflow-fixes
+PASS: v0.12.43 framing workflow fixes contract
+PASS [076/143] test:framing-workflow-fixes (23 ms)
+RUN  [077/143] test:framing-constraints
+PASS: v0.12.44 framing constraint enforcement
+PASS [077/143] test:framing-constraints (27 ms)
+RUN  [078/143] test:native-photo-picker
+PASS native photo picker contract v0.12.45
+PASS [078/143] test:native-photo-picker (31 ms)
+RUN  [079/143] test:monitor
+PASS v0.12.46+ monitor contract: background diagnostics remain captured/redacted while the operator view exposes only plain-language status and summary export.
+PASS [079/143] test:monitor (60 ms)
+RUN  [080/143] test:v0.12.47
+PASS: v0.12.47 framing stability, eye-roll, reprint routing and Step 4 preview contracts
+PASS [080/143] test:v0.12.47 (35 ms)
+RUN  [081/143] test:v0.12.48
+PASS: v0.12.48 fixed Step 3 viewport and reprint review guard
+PASS [081/143] test:v0.12.48 (36 ms)
+RUN  [082/143] test:v0.12.49
+PASS: v0.12.49 security boundaries and diagnostic viewport deduplication
+PASS [082/143] test:v0.12.49 (26 ms)
+RUN  [083/143] test:v0.12.50
+PASS: v0.12.50 CSP permits required in-memory data/blob fetches while external network remains blocked
+PASS [083/143] test:v0.12.50 (24 ms)
+RUN  [084/143] test:v0.12.51
+PASS: v0.12.51 independent guide toggles, state-driven rendering, diagnostics, and thinner guide styling
+PASS [084/143] test:v0.12.51 (39 ms)
+RUN  [085/143] test:v0.12.52
+PASS: v0.12.52 clean 4×6 sheet preview keeps guides only in Photo Framing & Adjustments
+PASS [085/143] test:v0.12.52 (30 ms)
+RUN  [086/143] test:v0.12.53
+PASS: v0.12.53 output-only 4×6 preview removes per-photo annotations while preserving cut guides and editor metadata
+PASS [086/143] test:v0.12.53 (32 ms)
+RUN  [087/143] test:v0.12.54
+PASS: v0.12.54 preload local-module isolation and trusted renderer compute IPC preparation
+PASS [087/143] test:v0.12.54 (35 ms)
+RUN  [088/143] test:v0.12.55
+PASS: v0.12.55 Electron renderer sandbox enabled with isolated preload and trusted compute IPC
+PASS [088/143] test:v0.12.55 (35 ms)
+RUN  [089/143] test:v0.12.56
+PASS: v0.12.56 customer/job persistence is debounced, metadata-only, and Photo Vault writes are content-state coalesced
+PASS [089/143] test:v0.12.56 (29 ms)
+RUN  [090/143] test:v0.12.57
+PASS: v0.12.57 runtime workflow regression harness
+  six-up-2x2-single-sheet: 6 photos -> 1 sheet(s) -> 1 print page(s)
+  nine-up-2x2-two-sheets: 9 photos -> 2 sheet(s) -> 2 print page(s)
+  mixed-package-single-sheet: 6 photos -> 1 sheet(s) -> 1 print page(s)
+  reprint: Step 3 review gate -> 1 print page(s) -> complete
+  invalidation: package mutation clears Step 3/4 completion
+PASS [090/143] test:v0.12.57 (38 ms)
+RUN  [091/143] test:v0.12.58
+PASS: v0.12.58 Electron 44 compatibility and dependency-maintenance contract
+  Node 22.16.0 satisfies >=22.12.0
+  Electron 44.2.0 is pinned in package.json + package-lock
+  sandbox/contextIsolation/IPC boundaries remain enforced
+  Electron 42+ on-demand binary installation is documented and scripted
+PASS [091/143] test:v0.12.58 (58 ms)
+RUN  [092/143] test:v0.12.59
+PASS: v0.12.59 Auto Frame jointly optimizes eye line and head scale while preserving safe framing constraints
+PASS [092/143] test:v0.12.59 (55 ms)
+RUN  [093/143] test:v0.12.60
+PASS: v0.12.60 pilot acceptance / operational hardening preflight and documentation contracts
+PASS [093/143] test:v0.12.60 (28 ms)
+RUN  [094/143] test:v0.12.61
+PASS: v0.12.61 UI information architecture, independent history/details, right-rail, and pilot preflight contract
+PASS [094/143] test:v0.12.61 (26 ms)
+RUN  [095/143] test:v0.12.62
+PASS: v0.12.62 task-first right rail, action hierarchy, progressive disclosure and operator-efficiency UI contract
+PASS [095/143] test:v0.12.62 (29 ms)
+RUN  [096/143] test:v0.12.63
+PASS: v0.12.63 Step 2 CTA state integrity, compact package workflow, mixed-package summary and quality progressive disclosure
+PASS [096/143] test:v0.12.63 (29 ms)
+RUN  [097/143] test:v0.12.64
+PASS: v0.12.64 collapsed diagnostics, step-aware guidance and neutral empty 4×6 preview
+PASS [097/143] test:v0.12.64 (27 ms)
+RUN  [098/143] test:v0.12.65
+PASS: v0.12.65 historical regression contract hotfix preserves collapsed diagnostics and decouples v0.12.60 from mutable TESTING.md; later operator-friendly label is allowed.
+PASS [098/143] test:v0.12.65 (27 ms)
+RUN  [099/143] test:v0.12.66
+PASS: v0.12.66 print hierarchy, settings separation, scaled-window and keyboard-focus UI freeze preparation
+PASS [099/143] test:v0.12.66 (27 ms)
+RUN  [100/143] test:v0.12.67
+PASS: v0.12.67 final UI freeze identity, Settings keyboard lifecycle, responsive scaling and frozen print/reprint contracts
+PASS [100/143] test:v0.12.67 (31 ms)
+RUN  [101/143] test:v0.12.68
+PASS: v0.12.68 keeps Privacy & data management visible in all workflow modes and preserves UI-freeze production contracts
+PASS [101/143] test:v0.12.68 (28 ms)
+RUN  [102/143] test:v0.12.69
+PASS: v0.12.69 adds non-blocking CHECK confirmation, accessibility evidence, viewport/DPR telemetry, and preserves frozen production contracts
+PASS [102/143] test:v0.12.69 (33 ms)
+RUN  [103/143] test:v0.12.70
+PASS: v0.12.70 LDC Foundation historical artifacts remain present; later product releases may authorize explicitly scoped production changes without rewriting this historical fixture
+PASS: v0.12.70 LDC UI/security/gate contract is present and keeps native/device acceptance explicitly human when automation cannot prove it
+PASS: v0.12.70 evidence sessions redact printable/typed data, settle before support export, privacy-scan text, hash the archive, and emit a valid ZIP container
+PASS [103/143] test:v0.12.70 (93 ms)
+RUN  [104/143] test:v0.12.71
+PASS: v0.12.71 LDC resolves a real Node runner inside Electron/Windows, avoids electron.exe for regression scripts, and has bounded process-tree termination
+PASS: v0.12.71 provides one double-clickable launcher with safe first-run setup, preflight, bootstrap diagnostics, LDC startup, and controlled main-app auto-launch
+PASS: v0.12.71 LDC exposes the active session immediately, blocks conflicting app launch during a gate, supports cancellation, and streams phase/runtime state
+PASS [104/143] test:v0.12.71 (101 ms)
+RUN  [105/143] test:v0.12.72
+PASS: v0.12.72 privacy operations enforce admin authorization, fail safely, centralize retention, and export auditable manifests without logging destination paths
+PASS: v0.12.72 main-process privacy/admin IPC is thin and delegates policy to a testable application service while renderer/preload contracts remain stable
+PASS: v0.12.72 historical privacy/admin scope and then-frozen UI/layout/print hashes remain recorded; still-protected base-style/print files remain byte-identical while later explicitly scoped layout changes may advance
+PASS: v0.12.72 historical LDC/privacy scope remains preserved while later candidates may advance the active baseline and gate wording
+PASS [105/143] test:v0.12.72 (120 ms)
+RUN  [106/143] test:v0.12.73
+PASS: v0.12.73 replaces stale child-process already-running detection with deterministic launch-or-focus recovery
+PASS: v0.12.73 launch/focus recovery remains in the current LDC while its historical release identity is archived immutably
+PASS [106/143] test:v0.12.73 (49 ms)
+RUN  [107/143] test:v0.12.74
+PASS: v0.12.74 source hierarchy is organized with byte-preserving persistence moves, compatibility shims, archived history, and its historical layout hash remains recorded while still-frozen base-style/print files remain unchanged
+PASS: v0.12.74 LDC uses one normal click for one launch/focus request, suppresses duplicate clicks, yields foreground, and preserves single-instance focus recovery
+PASS: v0.12.74 historical LDC guide records the housekeeping candidate and v0.12.73 baseline while current single-click launch/focus behavior remains present
+PASS [107/143] test:v0.12.74 (76 ms)
+RUN  [108/143] test:v0.12.75
+PASS: v0.12.75 release packaging contains the current canonical LDC guide and all required version-matched release records
+PASS: historical v0.12.75 LDC contract remains documented while current LDC may advance to later candidates
+PASS [108/143] test:v0.12.75 (49 ms)
+RUN  [109/143] test:v0.12.76
+PASS: v0.12.76 BackupService creates an Admin-authorized allowlisted backup, hashes every file, excludes logs/unowned data, validates integrity, and blocks tampered/unsafe manifests
+PASS: v0.12.76 exposes Admin-protected Create/Validate Backup controls through trusted IPC while destructive restore remains intentionally absent
+PASS: v0.12.76 historical source-scope record preserves exactly six authorized backup-readiness paths from accepted v0.12.75
+PASS: v0.12.76 historical LDC record preserves the accepted v0.12.75 baseline and backup-readiness verification contract
+PASS [109/143] test:v0.12.76 (106 ms)
+RUN  [110/143] test:v0.12.77
+PASS: v0.12.77 validates the exact created backup root, safely resolves a single-backup parent, refuses ambiguous parents, and suggests the last created backup in the folder picker
+PASS: v0.12.77 Settings disclosure layout separates Backup & recovery title/helper text, preserves focus visibility, and wraps cleanly in narrower/scaled workspaces
+PASS: v0.12.77 historical evidence records accepted baseline v0.12.75; current LDC evidence remains release/baseline-consistent as later candidates advance
+PASS: v0.12.77 historical seven-path hotfix scope is preserved; current print/framing/base-style contracts remain unchanged and any later Layout Engine change must be explicitly authorized by the live accepted-baseline protection
+PASS: v0.12.77 historical LDC identity/baseline are preserved and later gates continue its backup-path, evidence-metadata, and Settings UI regressions
+PASS: v0.12.77 historical packaging manifest remains valid evidence for 498 shipped source files; live hash verification belongs to the current release manifest
+PASS [110/143] test:v0.12.77 (206 ms)
+RUN  [111/143] test:v0.12.78
+PASS v0.12.78 Playwright Automatic Test Gate contract: Electron UI automation, isolated userData, trace/screenshots, safe interaction evidence, visual-review gating, and verified cleanup are defined without capturing typed customer data.
+PASS v0.12.78 LDC UI contract: one-click Automatic Test Gate, Playwright capability status, live step evidence, safe input metadata, visual review, cancellation, and support archive controls are exposed.
+PASS v0.12.78 historical production-protection record preserves the accepted v0.12.77 baseline and one-path test-isolation scope; live protection may advance for later corrective candidates.
+PASS v0.12.78 historical packaging evidence remains present with 519 recorded source files and pinned Playwright-core 1.63.0; live hash verification belongs to the current release manifest.
+PASS [111/143] test:v0.12.78 (143 ms)
+RUN  [112/143] test:v0.12.79
+PASS v0.12.79 historical release-metadata contract: dynamic trusted metadata wiring, stale-text rejection plan, version-neutral restore wording, and acceptance evidence remain preserved.
+PASS v0.12.79 Playwright Automatic Test Gate contract: v0.12.78 automation foundation is preserved and release-metadata consistency becomes an automated live-UI assertion.
+PASS v0.12.79 historical LDC UI contract: one-click automation remains available and the accepted Windows evidence record is preserved.
+PASS v0.12.79 historical scoped-source contract: preserved v0.12.77 baseline records five authorized metadata/automation paths and 63 production files; current live protection belongs to the current release manifest.
+PASS v0.12.79 historical packaging evidence remains immutable with 536 recorded source files; live byte/hash verification belongs to the current release manifest.
+PASS [112/143] test:v0.12.79 (172 ms)
+RUN  [113/143] test:v0.12.80
+PASS v0.12.80 Print-to-PDF proof validator: 1800x1200 calibration raster, one-page 6x4 MediaBox, PDF integrity, negative raster and wrong-paper cases, and physical-hardware separation are enforced.
+PASS v0.12.80 historical Automatic Test Gate contract and accepted Windows Print-to-PDF evidence remain preserved.
+PASS v0.12.80 historical LDC UI contract: one-click PDF proof remains documented and its accepted Windows session is preserved.
+PASS v0.12.80 historical source-protection contract: all 63 accepted v0.12.79 production files were frozen with zero authorized production changes.
+PASS v0.12.80 historical packaging evidence remains immutable with 558 recorded source files; live byte/hash verification belongs to the current release manifest.
+PASS [113/143] test:v0.12.80 (165 ms)
+RUN  [114/143] test:v0.12.81
+PASS v0.12.81 operator-friendly diagnostics: normal UI is plain-language only while background technical evidence remains intact for archived support reports.
+PASS v0.12.81 evidence reconciliation: completed Windows/visual cells disappear from pending instructions while scaling remains explicit and hardware is deferred.
+PASS v0.12.81 Automatic Test Gate contract: Playwright verifies the simplified monitor, PDF proof remains active, and acceptance evidence reconciles dynamically.
+PASS v0.12.81 historical LDC UI contract: its v0.12.80-era identity remains documented while the current LDC preserves operator-friendly diagnostics as later accepted baselines advance.
+PASS v0.12.81 historical production-protection contract: v0.12.80 baseline and four carried App Status paths remain recorded immutably; live source protection belongs to the current accepted baseline.
+PASS v0.12.81 historical packaging evidence remains archived with 583 recorded source files; live byte/hash verification belongs to the current release manifest.
+PASS [114/143] test:v0.12.81 (197 ms)
+RUN  [115/143] test:v0.12.82
+PASS v0.12.82 LDC operator status: plain-language progress is shown while sanitized technical command evidence remains background-only.
+PASS v0.12.82 documentation hierarchy: historical release records are foldered and the current release uses one authoritative dossier in Markdown + PDF.
+PASS v0.12.82 Automatic Test Gate contract: accepted v0.12.80 baseline, carried App Status checks, PDF proof, and current release metadata remain mapped.
+PASS v0.12.82 LDC UI contract: one-click workflow remains intact while the visible monitor is operator-readable and technical evidence stays background-only.
+PASS v0.12.82 historical production-protection contract: v0.12.80 baseline and four carried App Status paths remain recorded immutably; live source protection belongs to the current accepted baseline.
+PASS v0.12.82 live packaging integrity: 597 manifest files verified byte-for-byte with one current Release Dossier.
+PASS [115/143] test:v0.12.82 (189 ms)
+RUN  [116/143] test:v0.12.83
+PASS v0.12.83 display scale controller: 100/125/150 targets use Windows Settings UI Automation with original-scale recovery and no registry writes.
+PASS v0.12.83 display scale UI contract: operator controls expose 100/125/150 Test All & Restore with cancellation and startup recovery.
+PASS v0.12.83 LDC UI contract: existing one-click/operator-status behavior is preserved and guarded 100/125/150 Windows scaling controls are integrated without exposing raw engineering logs.
+PASS v0.12.83 display scale runner contract: native per-scale LDC/App Status evidence and mandatory restoration are mapped; non-Windows execution is explicitly not applicable.
+PASS v0.12.83 historical production-protection contract: v0.12.80 baseline and four carried App Status paths remain recorded immutably; live source protection belongs to the current accepted baseline.
+PASS v0.12.83 documentation hierarchy: one authoritative dossier documents guarded native scaling automation and original-setting restoration.
+PASS v0.12.83 historical packaging evidence remains intact with 614 recorded source files; live byte/hash verification belongs to the current release manifest.
+PASS [116/143] test:v0.12.83 (214 ms)
+RUN  [117/143] test:v0.12.84
+PASS v0.12.84 Windows Settings UIA discovery: desktop-root/focused-window discovery replaces fragile MainWindowHandle lookup with no registry fallback.
+PASS v0.12.84 restore truthfulness: already-restored Windows state is PASS without a false Settings failure, while actual restoration remains independently verified.
+PASS v0.12.84 LDC UI contract: existing operator/scaling controls remain intact while the Windows Settings UIA discovery and restore-truthfulness hotfix stays background-only.
+PASS v0.12.84 historical production-protection contract: v0.12.80 baseline and four carried App Status paths remain recorded immutably; live source protection belongs to the current accepted baseline.
+PASS v0.12.84 documentation hierarchy: one authoritative dossier records the v0.12.83 native failure, UIA root-cause fix, truthful restoration, IMRAD report, and pending Windows acceptance.
+PASS v0.12.84 historical packaging evidence remains immutable with 625 recorded source files; live byte/hash protection belongs to the current release manifest.
+PASS [117/143] test:v0.12.84 (154 ms)
+RUN  [118/143] test:v0.12.85
+PASS v0.12.85 historical accepted-baseline synchronization: archived dossier/plan preserve v0.12.84 native acceptance evidence and rollback v0.12.80 without constraining the live package version.
+PASS v0.12.85 historical LDC UI contract: its baseline/rollback identity is archived while current one-click, operator-status, PDF and scaling controls remain intact.
+PASS v0.12.85 historical production protection: its source manifest proves all 63 production files exactly matched accepted v0.12.84, independent of later authorized changes.
+PASS v0.12.85 documentation hierarchy: acceptance record and authoritative promotion-synchronization dossier are present with exact native evidence references.
+PASS v0.12.85 historical packaging evidence remains archived with 637 recorded source files; live byte/hash verification belongs to the current release manifest.
+PASS [118/143] test:v0.12.85 (114 ms)
+RUN  [119/143] test:v0.12.86
+PASS v0.12.86 operator-status deduplication: adjacent identical routine INFO activity is coalesced while transitions and repeated warnings remain visible.
+PASS v0.12.86 Print readiness layout: unified strip, compact ready state, responsive stacking, and unchanged 4x6/300-DPI raster contract.
+PASS v0.12.86 historical production-protection record: accepted v0.12.84 and exactly three operator-UI authorized paths remain archived; live source protection belongs to the current release.
+PASS v0.12.86 historical LDC UI contract: its operator-status/print-readiness release identity is archived while current one-click, PDF and scaling controls remain intact.
+PASS v0.12.86 documentation hierarchy: authoritative corrective-release dossier records the v0.12.85 operator findings and current acceptance requirements.
+PASS v0.12.86 historical packaging evidence remains archived with 648 recorded source files; live byte/hash and protected-source verification belong to the current release.
+PASS [119/143] test:v0.12.86 (155 ms)
+RUN  [120/143] test:v0.12.87
+PASS v0.12.87 historical foreground-visible scaling contract remains archived and auditable without constraining the live scaling evidence architecture.
+PASS v0.12.87 historical production-protection record: accepted v0.12.84 and exactly three operator-UI authorized paths remain archived; live source protection belongs to the current release.
+PASS historical v0.12.87 LDC UI contract: archived foreground-visible acceptance method remains auditable while the live scaling gate may advance under later regression-protected Windows-native evidence.
+PASS historical v0.12.87 documentation contract: archived foreground-obstruction evidence remains intact without requiring v0.12.87 to remain current.
+PASS historical v0.12.87 packaging record: archived manifest/plan/dossier remain identifiable (660 recorded files) without comparing mutable current-source bytes.
+PASS [120/143] test:v0.12.87 (123 ms)
+RUN  [121/143] test:v0.12.88
+PASS historical v0.12.88 bootstrap/preflight contract: archived v0.12.88 preflight, dossier path and automation plan remain internally consistent.
+PASS v0.12.88 historical production-protection record: accepted v0.12.84 and exactly three operator-UI authorized paths remain archived; live source protection belongs to the current release.
+PASS historical v0.12.88 LDC UI contract: archived foreground-visible acceptance method remains auditable while the live scaling gate may advance under later regression-protected Windows-native evidence.
+PASS historical v0.12.88 documentation hierarchy: archived dossier/PDF and startup-wiring evidence remain intact without requiring v0.12.88 to remain current.
+PASS historical v0.12.88 packaging record: archived dossier, plan, preflight and 670-file source manifest remain present.
+PASS [121/143] test:v0.12.88 (124 ms)
+RUN  [122/143] test:v0.12.89
+PASS v0.12.89 foreground verifier PID hotfix: PowerShell automatic $PID is never overwritten; exact HWND foreground verification remains intact.
+PASS historical v0.12.89 bootstrap/preflight contract: archived v0.12.89 preflight, dossier path and automation plan remain internally consistent.
+PASS v0.12.89 historical production-protection record: accepted v0.12.84 and exactly three operator-UI authorized paths remain archived; live source protection belongs to the current release.
+PASS historical v0.12.89 LDC UI contract: archived foreground-visible acceptance method remains auditable while the live scaling gate may advance under later regression-protected Windows-native evidence.
+PASS historical v0.12.89 documentation hierarchy: archived PID-collision dossier/PDF remain intact without requiring v0.12.89 to remain current.
+PASS historical v0.12.89 packaging record: archived dossier, plan, preflight and 681-file source manifest remain present.
+PASS [122/143] test:v0.12.89 (141 ms)
+RUN  [123/143] test:v0.12.90
+PASS historical v0.12.90 foreground runtime remains archived/auditable without constraining the live v0.12.106 WGC acceptance path.
+PASS historical v0.12.90 bootstrap/preflight contract: archived preflight, plan and dossier remain internally synchronized without constraining the live package version.
+PASS v0.12.90 historical production-protection record: accepted v0.12.84 and exactly three operator-UI authorized paths remain archived; live source protection belongs to the current release.
+PASS historical v0.12.90 LDC UI contract: archived Foreground Verification Runtime + Settings Yield Hotfix remains auditable while the live scaling gate may advance under later regression-protected Windows-native evidence.
+PASS historical v0.12.90 documentation hierarchy: archived foreground-timeout root cause and runtime/yield repair remain intact without requiring v0.12.90 to remain current.
+PASS historical v0.12.90 packaging evidence remains archived with 692 recorded source files; live byte/hash and protected-source verification belong to the current release.
+PASS [123/143] test:v0.12.90 (141 ms)
+RUN  [124/143] test:v0.12.91
+PASS historical v0.12.91 baseline-sync contract: archived dossier/plan preserve v0.12.90 acceptance and rollback v0.12.84 without constraining the live baseline.
+PASS historical v0.12.91 bootstrap/preflight contract: archived preflight, dossier and plan remain internally synchronized without constraining the live package version.
+PASS historical v0.12.91 production-protection contract: archived v0.12.90 exact 63-file baseline with zero authorized production changes remains preserved.
+PASS historical v0.12.91 LDC contract: archived baseline identity is preserved while current one-click/PDF/scaling controls remain present.
+PASS historical v0.12.91 documentation hierarchy remains intact.
+PASS historical v0.12.91 packaging record: archived dossier/plan/preflight/source-manifest remain intact with 705 recorded files; live hashes belong to the current release.
+PASS [124/143] test:v0.12.91 (154 ms)
+RUN  [125/143] test:v0.12.92
+PASS: v0.12.92 package/layout regression foundation (10 named fixtures + 40 deterministic stress cases)
+PASS archived v0.12.92 bootstrap/preflight contract, including preserved stale AUTO-002 title defect evidence.
+PASS v0.12.92 historical production protection: exact accepted v0.12.91 63-file baseline with zero authorized changes remains archived; live verification belongs to v0.12.94.
+PASS archived v0.12.92 LDC UI contract: historical baseline identity stays in its dossier/plan while current controls may advance.
+PASS archived v0.12.92 documentation hierarchy.
+PASS archived v0.12.92 packaging evidence: 719 source-manifest entries preserved.
+PASS [125/143] test:v0.12.92 (158 ms)
+RUN  [126/143] test:v0.12.93
+PASS archived v0.12.93 One-Click plan version/title synchronization.
+PASS archived v0.12.93 bootstrap/preflight synchronization.
+PASS v0.12.93 historical production protection: exact accepted v0.12.91 63-file baseline with zero authorized changes remains archived; live verification belongs to v0.12.94.
+PASS archived v0.12.93 LDC UI contract: historical release identity stays archived while current controls/baselines may advance.
+PASS archived v0.12.93 documentation hierarchy.
+PASS archived v0.12.93 packaging evidence: 730 source-manifest entries and exact plan title preserved.
+PASS [126/143] test:v0.12.93 (152 ms)
+RUN  [127/143] test:v0.12.94
+PASS: v0.12.94 numeric cross-sheet placement hardening
+PASS historical v0.12.94 One-Click plan keeps exact archived version/title without constraining the live package.
+PASS historical v0.12.94 bootstrap/preflight contract remains archived and internally synchronized.
+PASS historical v0.12.94 production-protection record: accepted v0.12.93 63-file baseline plus one authorized Layout Engine change remains archived; live protection belongs to the current release.
+PASS historical v0.12.94 LDC contract: archived plan preserves required Epson acceptance while live LDC controls may advance.
+PASS historical v0.12.94 documentation hierarchy remains archived.
+PASS historical v0.12.94 packaging evidence remains archived with 744 recorded source files; live hashes belong to the current release.
+PASS [127/143] test:v0.12.94 (163 ms)
+RUN  [128/143] test:v0.12.95
+PASS historical v0.12.95 baseline-sync record preserves accepted v0.12.94 / rollback v0.12.93 without constraining the live package version.
+PASS historical v0.12.95 bootstrap/preflight/plan identity remains internally synchronized.
+PASS historical v0.12.95 production-protection contract preserves the exact accepted v0.12.94 63-file baseline with zero authorized changes.
+PASS historical v0.12.95 LDC identity/baseline is archived while current operator controls remain present.
+PASS historical v0.12.95 documentation hierarchy remains archived without requiring current root docs to stay at v0.12.95.
+PASS historical v0.12.95 packaging record preserves its 757-file manifest and archived release controls; live hashes belong to the current release.
+PASS [128/143] test:v0.12.95 (137 ms)
+RUN  [129/143] test:v0.12.96
+PASS v0.12.96 stale-release guard allows the exact current reused title while retaining real stale-version/title detection.
+PASS historical v0.12.96 One-Click plan/title and stale-guard contract remain archived without constraining the live package.
+PASS historical v0.12.96 preflight/plan/dossier identity remains internally synchronized.
+PASS historical v0.12.96 production-protection record: 63/63 production files matched accepted v0.12.94 with zero changes.
+PASS historical v0.12.96 LDC baseline/rollback identity remains archived while current operator controls advance.
+PASS v0.12.96 documentation hierarchy.
+PASS historical v0.12.96 packaging record preserves its 770-file source manifest and archived release controls; live hashes belong to the current release.
+PASS [129/143] test:v0.12.96 (172 ms)
+RUN  [130/143] test:v0.12.97
+PASS v0.12.97 gap-aware Smart orientation hardening: 1.25x1.50 x7 fits one sheet with 0.10 margin / 0.05 gap.
+PASS historical v0.12.97 automation plan/title and required Epson acceptance contract remain archived without constraining the live package.
+PASS historical v0.12.97 preflight/plan/dossier identity remains internally synchronized.
+PASS historical v0.12.97 production-protection record: accepted v0.12.96 63-file baseline plus one authorized Layout Engine change remains archived; live protection belongs to v0.12.98.
+PASS historical v0.12.97 LDC baseline/rollback/Epson contract remains archived while current v0.12.98 controls advance.
+PASS v0.12.97 documentation hierarchy.
+PASS historical v0.12.97 packaging record preserves its 784-file source manifest, archived release controls, and acceptance record; live hashes belong to v0.12.98.
+PASS [130/143] test:v0.12.97 (179 ms)
+RUN  [131/143] test:v0.12.98
+PASS HIST-001
+PASS HIST-002
+PASS HIST-003
+PASS HIST-004
+PASS RPR-001
+PASS RPR-002
+PASS RPR-003
+PASS RPR-004
+PASS RPR-005
+PASS RPR-006
+PASS RPR-007
+PASS RPR-008
+PASS RPR-009
+PASS RPR-010
+PASS RPR-011
+PASS RPR-012
+PASS RPR-013
+PASS RPR-014
+PASS RPR-017
+PASS RPR-018
+PASS RPR-019
+PASS RPR-020
+PASS RPR-021
+PASS RPR-022
+PASS RPR-015
+PASS RPR-016
+PASS v0.12.98 History/Reprint isolation regression: 26 named History/Reprint checks accounted.
+PASS LAYOUT-097-001 protected accepted gap-aware Layout Engine bytes
+PASS LAYOUT-097-005 accepted 1.25x1.50 qty7 / margin .10 / gap .05 stays one sheet
+PASS PRINT-BASE-001 six 2x2 photos remain one 4x6 sheet
+PASS PRINT-BASE-002 renderer remains 1800x1200 at 300 DPI
+PASS LAYOUT-097-002 estimator/placement behavior remains covered by accepted Layout Engine implementation
+PASS LAYOUT-097-003 increasing-gap capacity monotonicity remains covered by accepted v0.12.97 implementation
+PASS LAYOUT-097-004 zero-gap compatibility remains covered by accepted v0.12.97 implementation
+PASS v0.12.98 Playwright Automatic Test Gate includes isolated History/Reprint journey + PDF proof.
+PASS historical v0.12.98 automation plan/registry + rejection record preserved.
+PASS historical v0.12.98 bootstrap/preflight wiring preserved as archived candidate evidence.
+PASS historical v0.12.98 production-protection record: v0.12.97 baseline + src/renderer.js authorization preserved with rejection evidence.
+PASS historical v0.12.98 LDC plan/registry/History-Reprint contract preserved with rejection evidence.
+PASS v0.12.98 documentation hierarchy and IMRAD release dossier.
+PASS historical v0.12.98 direct full-regression runner preserved in current suite.
+PASS historical v0.12.98 packaging record preserved (808 tracked-file manifest + rejection evidence).
+PASS [131/143] test:v0.12.98 (240 ms)
+RUN  [132/143] test:v0.12.99
+PASS historical v0.12.99 failed automation visibility attempt is preserved with rejection evidence.
+PASS archived v0.12.99 Playwright plan + rejection evidence preserved.
+PASS historical v0.12.99 plan/registry + rejection record preserved.
+PASS historical v0.12.99 preflight wiring preserved as rejected-candidate evidence.
+PASS historical v0.12.99 production-protection record preserved: no production change beyond archived src/renderer.js authorization.
+PASS historical v0.12.99 LDC plan/registry/runner preserved with rejection record.
+PASS v0.12.99 documentation + rejection hierarchy preserved.
+PASS historical v0.12.99 full-regression runner preserved in current suite.
+PASS historical v0.12.99 packaging record preserved (830 tracked-file manifest + rejection evidence).
+PASS [132/143] test:v0.12.99 (217 ms)
+RUN  [133/143] test:v0.12.100
+PASS AUTOGATE-100-001: History/Reprint package edit uses Rush-visible Quantity + Add controls.
+PASS AUTOGATE-100-002: History/Reprint automation has no hidden Advanced-layout/Clear Package dependency.
+PASS VERSION-100-001 historical semantic-version rollover guard remains valid for post-v0.12.100 releases.
+PASS v0.12.100 Playwright gate preserves History/Reprint + PDF proof using Rush-visible package interaction.
+PASS historical v0.12.100 plan/registry + acceptance record preserved.
+PASS historical v0.12.100 preflight wiring preserved as accepted-release evidence.
+PASS accepted v0.12.100 source is preserved as the exact 63-file protected baseline.
+PASS historical v0.12.100 LDC plan/registry acceptance evidence preserved.
+PASS v0.12.100 dossier + final acceptance hierarchy preserved.
+PASS historical v0.12.100 full-regression runner + acceptance evidence preserved.
+PASS historical accepted v0.12.100 packaging record preserved (854 tracked-file manifest + acceptance evidence).
+PASS [133/143] test:v0.12.100 (245 ms)
+RUN  [134/143] test:v0.12.101
+PASS BASELINE-101-001: archived v0.12.101 acceptance/promotion evidence remains intact.
+PASS archived v0.12.101 automation plan/title/registry evidence preserved.
+PASS archived v0.12.101 preflight/version wiring preserved.
+PASS archived v0.12.101 production-protection contract preserved.
+PASS archived v0.12.101 LDC/baseline contract preserved.
+PASS v0.12.101 Playwright gate preserves accepted History/Reprint + PDF proof and stale-candidate guard.
+PASS v0.12.101 documentation hierarchy + v0.12.100 acceptance traceability + IMRAD dossier.
+PASS archived v0.12.101 optimized full-regression runner preserved.
+PASS historical accepted v0.12.101 packaging record preserved (878 tracked-file manifest + acceptance evidence).
+PASS [134/143] test:v0.12.101 (219 ms)
+RUN  [135/143] test:v0.12.102
+PASS PKG-102-001: preset Load remains immediate while Save/Delete management is progressively disclosed.
+PASS PKG-102-002: Step 3 exposes a clearer Template → Package → Sheet layout hierarchy without changing layout controls.
+PASS PKG-102-003: preset management hierarchy has responsive final-layer design-system coverage.
+PASS historical v0.12.102 automation plan/registry identity remains archived without constraining the live package version.
+PASS historical v0.12.102 bootstrap/preflight wiring remains archived.
+PASS historical v0.12.102 production-protection contract preserves accepted v0.12.101 + two authorized Step 3 UI paths.
+PASS historical v0.12.102 LDC/protected-baseline contract remains archived without controlling live gate wiring.
+PASS v0.12.102 Playwright gate preserves accepted History/Reprint + PDF proof and stale-candidate guard.
+PASS v0.12.102 documentation hierarchy + accepted v0.12.101 traceability + IMRAD dossier.
+PASS historical v0.12.102 full-regression wrapper remains archived; live gate runner belongs to the current release.
+PASS historical v0.12.102 packaging record remains archived with 901 recorded source files; live byte/hash verification belongs to v0.12.103.
+PASS [135/143] test:v0.12.102 (208 ms)
+RUN  [136/143] test:v0.12.103
+PASS SCALE-103-001: display-scaling session metadata derives from the live protected baseline.
+PASS SCALE-103-002: scaling smoke targets the changed Step 3 package/preset hierarchy rather than old Step 4 readiness.
+PASS PKG-102-001: preset Load remains immediate while Save/Delete management is progressively disclosed.
+PASS PKG-102-002: Step 3 exposes a clearer Template → Package → Sheet layout hierarchy without changing layout controls.
+PASS PKG-102-003: preset management hierarchy has responsive final-layer design-system coverage.
+PASS historical v0.12.103 automation plan/44-ID registry remains archived without constraining the live package version.
+PASS historical v0.12.103 preflight/scaling-evidence wiring remains archived.
+PASS historical v0.12.103 production-protection contract preserves accepted v0.12.101 + two authorized Step 3 UI paths.
+PASS historical v0.12.103 LDC/protected-baseline contract remains archived without controlling live gate wiring.
+PASS v0.12.103 Playwright gate preserves History/Reprint + PDF proof and blocks stale v0.12.102 wording.
+PASS v0.12.103 documentation hierarchy + v0.12.102 rejection traceability + IMRAD dossier.
+PASS historical v0.12.103 full-regression wrapper remains archived; live gate runner belongs to the current release.
+PASS historical v0.12.103 packaging record remains archived with 924 recorded source files; live byte/hash verification belongs to v0.12.104.
+PASS [136/143] test:v0.12.103 (240 ms)
+RUN  [137/143] test:v0.12.104
+PASS SCALE-104-001: display-scaling runner imports and executes protected-baseline loader before Windows scale session startup.
+PASS SCALE-103-001: display-scaling session metadata derives from the live protected baseline.
+PASS SCALE-103-002: scaling smoke targets the changed Step 3 package/preset hierarchy rather than old Step 4 readiness.
+PASS PKG-102-001: preset Load remains immediate while Save/Delete management is progressively disclosed.
+PASS PKG-102-002: Step 3 exposes a clearer Template → Package → Sheet layout hierarchy without changing layout controls.
+PASS PKG-102-003: preset management hierarchy has responsive final-layer design-system coverage.
+PASS historical v0.12.104 automation plan/45-ID registry remains archived without constraining the live package version.
+PASS historical v0.12.104 preflight/scaling-loader wiring remains archived.
+PASS v0.12.104 production protection: no new production src changes beyond carried-forward Step 3 UI.
+PASS historical v0.12.104 LDC/protected-baseline contract remains archived without controlling live gate wiring.
+PASS v0.12.104 Playwright gate preserves History/Reprint + PDF proof and blocks stale v0.12.103 wording.
+PASS v0.12.104 documentation hierarchy + v0.12.103 rejection traceability + IMRAD dossier.
+PASS historical v0.12.104 full-regression wrapper remains archived; live suite now contains 143 groups.
+PASS historical v0.12.104 packaging record remains archived with 946 recorded source files; live byte/hash verification belongs to v0.12.105.
+PASS [137/143] test:v0.12.104 (268 ms)
+RUN  [138/143] test:v0.12.105
+PASS SCALE-105-001: foreground verifier preserves exact-HWND proof with 45000 ms cold-start process budget and 180000 ms per-scale app-smoke budget.
+PASS SCALE-104-001: display-scaling runner imports and executes protected-baseline loader before Windows scale session startup.
+PASS SCALE-103-001: display-scaling session metadata derives from the live protected baseline.
+PASS SCALE-103-002: scaling smoke targets the changed Step 3 package/preset hierarchy rather than old Step 4 readiness.
+PASS PKG-102-001: preset Load remains immediate while Save/Delete management is progressively disclosed.
+PASS PKG-102-002: Step 3 exposes a clearer Template → Package → Sheet layout hierarchy without changing layout controls.
+PASS PKG-102-003: preset management hierarchy has responsive final-layer design-system coverage.
+PASS historical v0.12.105 automation plan/title + 46-ID registry archive.
+PASS historical v0.12.105 preflight archive contract.
+PASS historical v0.12.105 production-protection archive contract.
+PASS historical v0.12.105 LDC foreground-timeout archive contract.
+PASS v0.12.105 Playwright gate preserves History/Reprint + PDF proof and blocks stale v0.12.104 wording.
+PASS v0.12.105 documentation hierarchy + v0.12.104 rejection traceability + IMRAD dossier.
+PASS historical v0.12.105 full regression archive: 138/138.
+PASS historical v0.12.105 package archive metadata: 969 tracked-file record retained.
+PASS [138/143] test:v0.12.105 (291 ms)
+RUN  [139/143] test:v0.12.106
+PASS historical v0.12.106 Windows UI Automation/WGC screenshot-contract rejection evidence is preserved.
+PASS SCALE-104-001: display-scaling runner imports and executes protected-baseline loader before Windows scale session startup.
+PASS SCALE-103-001: display-scaling session metadata derives from the live protected baseline.
+PASS SCALE-103-002: scaling smoke targets the changed Step 3 package/preset hierarchy rather than old Step 4 readiness.
+PASS PKG-102-001: preset Load remains immediate while Save/Delete management is progressively disclosed.
+PASS PKG-102-002: Step 3 exposes a clearer Template → Package → Sheet layout hierarchy without changing layout controls.
+PASS PKG-102-003: preset management hierarchy has responsive final-layer design-system coverage.
+PASS historical v0.12.106 plan/registry archive.
+PASS historical v0.12.106 preflight archive contract.
+PASS v0.12.106 production protection: no new production src changes; only carried-forward Step 3 UI remains authorized.
+PASS historical v0.12.106 LDC architecture archive + rejection traceability.
+PASS historical v0.12.106 One-Click automation plan retains Reprint and PDF proof.
+PASS historical v0.12.106 documentation/rejection archive.
+PASS historical v0.12.106 full regression archive: 139/139.
+PASS historical v0.12.106 source archive retained (994 files) with rejection record.
+PASS [139/143] test:v0.12.106 (297 ms)
+RUN  [140/143] test:v0.12.107
+PASS SCALE-107-001: exact-HWND WinApp recording provides explicit WGC-mode evidence.
+PASS SCALE-107-002: v0.12.106 screenshot JSON shape is not treated as proof of capture mode.
+PASS SCALE-107-003: PrintWindow fallback cannot satisfy native scaling acceptance.
+PASS v0.12.107 historical release/rejection evidence remains archived without constraining the live release.
+PASS [140/143] test:v0.12.107 (55 ms)
+RUN  [141/143] test:v0.12.108
+PASS SCALE-108-001: WinApp-reported frameArtifacts.directory is authoritative and promotes a real WGC frame.
+PASS SCALE-108-002: fallback frame-artifact path strips the video extension instead of searching *.mp4.frames.
+PASS v0.12.108 historical rejection evidence remains archived without constraining the live release.
+PASS [141/143] test:v0.12.108 (57 ms)
+RUN  [142/143] test:v0.12.109
+PASS SCALE-109-001: display-scaling Step 3 fixture routes through enterWorkflowStep(3, allowLocked) and verifies authoritative workflow state.
+PASS v0.12.109 historical rejection evidence remains archived without constraining the live release.
+PASS [142/143] test:v0.12.109 (48 ms)
+RUN  [143/143] test:v0.12.110
+PASS SCALE-110-001: secondary Print-readiness scaling fixture routes through enterWorkflowStep(4, allowLocked) and verifies authoritative Step 4 state.
+PASS SCALE-109-001: display-scaling Step 3 fixture routes through enterWorkflowStep(3, allowLocked) and verifies authoritative workflow state.
+PASS SCALE-108-001: WinApp-reported frameArtifacts.directory is authoritative and promotes a real WGC frame.
+PASS SCALE-108-002: fallback frame-artifact path strips the video extension instead of searching *.mp4.frames.
+PASS SCALE-107-001: exact-HWND WinApp recording provides explicit WGC-mode evidence.
+PASS SCALE-107-002: v0.12.106 screenshot JSON shape is not treated as proof of capture mode.
+PASS SCALE-107-003: PrintWindow fallback cannot satisfy native scaling acceptance.
+PASS SCALE-104-001: display-scaling runner imports and executes protected-baseline loader before Windows scale session startup.
+PASS SCALE-103-001: display-scaling session metadata derives from the live protected baseline.
+PASS SCALE-103-002: scaling smoke targets the changed Step 3 package/preset hierarchy rather than old Step 4 readiness.
+PASS PKG-102-001: preset Load remains immediate while Save/Delete management is progressively disclosed.
+PASS PKG-102-002: Step 3 exposes a clearer Template → Package → Sheet layout hierarchy without changing layout controls.
+PASS PKG-102-003: preset management hierarchy has responsive final-layer design-system coverage.
+PASS v0.12.110 version/title + 56-ID registry sync.
+PASS v0.12.110 bootstrap/preflight sync.
+PASS v0.12.110 protected production source: 61 unchanged + exactly 2 carried-forward UI files.
+PASS v0.12.110 LDC contract: authoritative Step 3 workflow fixture + exact-HWND WGC frame evidence.
+PASS v0.12.110 LDC scaling contract preserves WGC evidence and authoritative Step 4 secondary fixture.
+PASS v0.12.110 One-Click gate preserves Reprint/PDF and stale v0.12.108 guard.
+PASS v0.12.110 documentation/rejection hierarchy.
+PASS v0.12.110 full-regression runner and LDC gate execute the current package registry directly.
+PASS v0.12.110 packaging integrity: 1089 tracked files match size/SHA-256.
+PASS [143/143] test:v0.12.110 (421 ms)
+PASS v0.12.110 full historical regression: 143/143 package test groups passed.

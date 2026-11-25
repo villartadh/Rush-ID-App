@@ -1,0 +1,6 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+for(const p of ['tools/ldc/automation/plan-v0.13.3.json','tools/ldc/automation/registry-v0.13.3.json','SOURCE-MANIFEST-v0.13.3.json','docs/releases/v0.13.3/RELEASE-DOSSIER-v0.13.3.md','docs/releases/v0.13.3/REJECTION-RECORD-v0.13.3.md']) assert(fs.existsSync(path.join(R,p)),`missing archived ${p}`);
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.13.3.json'),'utf8'));const reg=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/registry-v0.13.3.json'),'utf8'));const m=JSON.parse(fs.readFileSync(path.join(R,'SOURCE-MANIFEST-v0.13.3.json'),'utf8'));const rej=fs.readFileSync(path.join(R,'docs/releases/v0.13.3/REJECTION-RECORD-v0.13.3.md'),'utf8');
+assert.strictEqual(plan.release,'0.13.3');assert.strictEqual(reg.release,'0.13.3');assert.strictEqual(reg.acceptedBaseline,'0.12.121');assert.strictEqual(m.release,'0.13.3');
+for(const s of ['REJECTED / NOT ACCEPTED FOR PROMOTION','AI-UAT-001','AI-UAT-003','AI-UAT-006','754625241047e29df24dc0abe084b4f5b66e5a123473f5e6b71b69ee22497406']) assert(rej.includes(s),`v0.13.3 rejection record missing ${s}`);
+console.log('PASS HIST-133-134: v0.13.3 real-photo UAT rejection evidence is preserved without constraining the live v0.13.4 candidate.');

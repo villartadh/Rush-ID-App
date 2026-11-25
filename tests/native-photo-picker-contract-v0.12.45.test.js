@@ -1,0 +1,13 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8');
+const preload = fs.readFileSync(path.join(__dirname, '..', 'src', 'preload.js'), 'utf8');
+const renderer = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8');
+assert(main.includes('trustedHandle("choose-photo"'), 'Native photo picker IPC handler missing');
+assert(main.includes('showOpenDialog'), 'Native photo dialog missing');
+assert(main.includes('extensions: ["jpg", "jpeg", "png", "webp"]'), 'Image filters missing');
+assert(preload.includes('choosePhoto: () => ipcRenderer.invoke("choose-photo")'), 'Preload photo picker bridge missing');
+assert(renderer.includes('window.RushIDAPI.choosePhoto()'), 'Renderer does not use native photo picker');
+assert(renderer.includes('async function loadSelectedPhoto'), 'Shared photo loader missing');
+console.log('PASS native photo picker contract v0.12.45');

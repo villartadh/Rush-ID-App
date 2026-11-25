@@ -1,0 +1,15 @@
+{
+  "release": "0.13.3",
+  "result": "PASS",
+  "command": "npm run test:v0.13.3",
+  "requiredIds": [
+    "AIQUAL-130-001",
+    "AIQUAL-130-002",
+    "SCALE-130-001",
+    "REG-131-001",
+    "PRINTSTAT-132-001",
+    "HARNESS-133-001",
+    "BASELINE-133-001",
+    "PKG-133-001"
+  ]
+}

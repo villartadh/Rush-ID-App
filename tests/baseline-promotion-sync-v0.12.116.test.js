@@ -1,0 +1,5 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+const b=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/protected-baseline-v0.12.115.json'),'utf8'));const a=fs.readFileSync(path.join(R,'docs/acceptance/ACCEPTANCE-RECORD-v0.12.115.md'),'utf8');const {loadProtectedManifest}=require(path.join(R,'tools/ldc/lib/protected-contracts.js'));const runner=require(path.join(R,'tools/ldc/lib/display-scaling-runner.js'));
+assert.strictEqual(b.acceptedBaseline,'0.12.115');assert.strictEqual(b.fileCount,63);assert.deepStrictEqual(b.allowedChanges.map(x=>x.path).sort(),['src/index.html','src/renderer.js','src/ui.css']);assert.strictEqual(loadProtectedManifest().acceptedBaseline,'0.12.115');assert.strictEqual(runner.resolveAcceptedBaseline(),'0.12.115');
+for(const x of ['ACCEPTED / IMMUTABLE','LDC-20261004115446-1AEA62','LDC-20261004115626-B9AEFE','72/72 PASS','29/29 PASS','100% / 125% / 150% PASS']) assert(a.includes(x),`v0.12.115 acceptance record missing ${x}`);
+console.log('PASS BASELINE-116-001: accepted v0.12.115 baseline and authorized Settings/Admin UI scope are synchronized.');

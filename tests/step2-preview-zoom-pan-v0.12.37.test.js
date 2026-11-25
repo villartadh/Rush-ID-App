@@ -1,0 +1,26 @@
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "src", "index.html"), "utf8");
+const renderer = fs.readFileSync(path.join(root, "src", "renderer.js"), "utf8");
+const css = fs.readFileSync(path.join(root, "src", "styles.css"), "utf8");
+const pkg = require(path.join(root, "package.json"));
+
+assert.strictEqual(pkg.version, "0.12.37");
+assert(html.includes('id="previewZoomOut"') && html.includes('id="previewZoomFit"') && html.includes('id="previewZoomIn"'), "Step 2 must retain zoom controls.");
+assert(html.includes('id="mattePanTool"'), "Pan tool must be available for the preview.");
+assert(html.includes('id="matteRestoreTool"') && html.includes('id="matteEraseTool"'), "Include/Exclude cutout tools must remain available.");
+assert(html.includes("Remove Background"), "Background removal must remain explicitly activatable.");
+assert(html.includes("Replacement color"), "Replacement background control must remain available.");
+assert(renderer.includes('state.previewPanX = 0;') && renderer.includes('state.previewPanY = 0;'), "Preview pan must reset when fitting/resetting/new photo.");
+assert(renderer.includes('canvas.style.transform = `translate(${state.previewPanX}px, ${state.previewPanY}px) scale(${zoom})`'), "Preview must zoom the image surface without enlarging the preview layout.");
+assert(renderer.includes('state.matteTool === "pan"'), "Pan must be a first-class preview interaction mode.");
+assert(renderer.includes('state.previewPanning = true;'), "Left mouse drag must activate panning.");
+assert(renderer.includes('state.previewPanX = state.previewPanOriginX + (event.clientX - state.previewPanStartX);'), "Horizontal panning must follow left-drag movement.");
+assert(renderer.includes('state.previewPanY = state.previewPanOriginY + (event.clientY - state.previewPanStartY);'), "Vertical panning must follow left-drag movement.");
+assert(renderer.includes('state.matteTool = tool === "erase" ? "erase" : tool === "restore" ? "restore" : "pan";'), "Include/Exclude and Pan must be distinct tools.");
+assert(renderer.includes('await removeBackgroundLocally();'), "AI/local background removal must remain active.");
+assert(renderer.includes('state.matteEdits.push({ mode: state.matteTool'), "Include/Exclude strokes must be recorded for correction.");
+assert(css.includes('cursor:grab') && css.includes('cursor:grabbing'), "Preview should communicate pan interaction visually.");
+console.log("PASS: v0.12.37 Step 2 image-only zoom, two-axis pan, and background-removal contract");

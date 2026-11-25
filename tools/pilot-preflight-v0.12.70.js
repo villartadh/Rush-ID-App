@@ -1,0 +1,182 @@
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const crypto = require('crypto');
+
+const ROOT = path.resolve(__dirname, '..');
+const EXPECTED = {
+  appVersion: '0.12.70',
+  electron: '44.2.0',
+  nodeMin: [22, 12, 0],
+  yunetSha256: '8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4',
+  modnetSha256: 'd381d71c0e85f0edc28df99a6dd59544b0c33cc2bf234b1fc22aa417fec127be'
+};
+
+function versionTuple(value) {
+  const match = String(value || '').replace(/^v/, '').match(/^(\d+)\.(\d+)\.(\d+)/);
+  return match ? match.slice(1, 4).map(Number) : [0, 0, 0];
+}
+
+function gte(a, b) {
+  for (let i = 0; i < 3; i += 1) {
+    if (a[i] > b[i]) return true;
+    if (a[i] < b[i]) return false;
+  }
+  return true;
+}
+
+function sha256File(filePath) {
+  const hash = crypto.createHash('sha256');
+  hash.update(fs.readFileSync(filePath));
+  return hash.digest('hex');
+}
+
+function checkFile(label, relativePath) {
+  const filePath = path.join(ROOT, relativePath);
+  return {
+    id: `file:${relativePath}`,
+    label,
+    status: fs.existsSync(filePath) ? 'PASS' : 'FAIL',
+    detail: relativePath
+  };
+}
+
+function add(results, id, label, ok, detail, severity = 'required') {
+  results.push({ id, label, status: ok ? 'PASS' : (severity === 'advisory' ? 'ADVISORY' : 'FAIL'), detail, severity });
+}
+
+function runPreflight(options = {}) {
+  const requireFaceEngine = options.requireFaceEngine === true;
+  const requireElectronBinary = options.requireElectronBinary === true;
+  const results = [];
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const mainSource = fs.readFileSync(path.join(ROOT, 'src', 'main.js'), 'utf8');
+  const preloadSource = fs.readFileSync(path.join(ROOT, 'src', 'preload.js'), 'utf8');
+  const rendererSource = fs.readFileSync(path.join(ROOT, 'src', 'renderer.js'), 'utf8');
+
+  add(results, 'app-version', 'Application version', pkg.version === EXPECTED.appVersion, `${pkg.version} (expected ${EXPECTED.appVersion})`);
+  add(results, 'node-runtime', 'Node runtime', gte(versionTuple(process.version), EXPECTED.nodeMin), `${process.version} (required >=22.12.0)`);
+  add(results, 'electron-pin', 'Electron dependency pin', pkg.devDependencies?.electron === EXPECTED.electron, `${pkg.devDependencies?.electron || 'missing'} (expected ${EXPECTED.electron})`);
+
+  [
+    ['Main process', 'src/main.js'],
+    ['Preload bridge', 'src/preload.js'],
+    ['Renderer', 'src/renderer.js'],
+    ['Auto Frame optimizer', 'src/photo/auto-frame.js'],
+    ['Runtime workflow harness', 'tests/support/runtime-workflow-harness-v0.12.57.js'],
+    ['Pilot acceptance checklist', 'PILOT-ACCEPTANCE-CHECKLIST.md'],
+    ['Pilot recovery runbook', 'PILOT-RECOVERY-RUNBOOK.md'],
+    ['UI acceptance checklist', 'docs/history/acceptance-checklists/UI-ACCEPTANCE-CHECKLIST-v0.12.70.md'],
+    ['UI/UX audit', 'docs/history/ldc/LDC-v0.12.70.md']
+  ].forEach(([label, rel]) => results.push(checkFile(label, rel)));
+
+  add(results, 'security-context-isolation', 'Electron context isolation', /contextIsolation\s*:\s*true/.test(mainSource), 'contextIsolation: true');
+  add(results, 'security-node-integration', 'Renderer Node integration disabled', /nodeIntegration\s*:\s*false/.test(mainSource), 'nodeIntegration: false');
+  add(results, 'security-sandbox', 'Electron renderer sandbox', /sandbox\s*:\s*true/.test(mainSource), 'sandbox: true');
+  add(results, 'preload-isolation', 'Preload compute isolation', !/require\(['"]\.\/(?:photo|layout|domain|engines|services)\//.test(preloadSource), 'no direct preload imports of application compute modules');
+
+  const { packPackage } = require(path.join(ROOT, 'src', 'layout', 'layout-engine.js'));
+  const six = packPackage([{ width: 2, height: 2, quantity: 6, orientationMode: 'auto', templateId: '2x2', templateName: '2x2' }], { margin: 0, gap: 0, autoRotate: true });
+  const nine = packPackage([{ width: 2, height: 2, quantity: 9, orientationMode: 'auto', templateId: '2x2', templateName: '2x2' }], { margin: 0, gap: 0, autoRotate: true });
+  add(results, 'layout-six-up', 'Six 2×2 photos fit one 4×6 sheet', six.totalPhotos === 6 && six.sheets.length === 1 && six.impossible.length === 0, `${six.totalPhotos} photos / ${six.sheets.length} sheet(s)`);
+  add(results, 'layout-nine-up', 'Nine 2×2 photos require two 4×6 sheets', nine.totalPhotos === 9 && nine.sheets.length === 2 && nine.impossible.length === 0, `${nine.totalPhotos} photos / ${nine.sheets.length} sheet(s)`);
+
+  const { PrintEngine } = require(path.join(ROOT, 'src', 'engines', 'PrintEngine.js'));
+  const printEngine = new PrintEngine();
+  const printValidation = printEngine.validate({
+    jobId: 'PILOT-PREFLIGHT',
+    pages: ['data:image/png;base64,cGlsb3Q='],
+    copies: 1,
+    usePrintDialog: true,
+    profile: {
+      printerName: '',
+      paper: { id: '4x6', name: '4 × 6 in', widthIn: 6, heightIn: 4 },
+      dpi: 300,
+      borderless: false,
+      calibration: { scaleX: 1, scaleY: 1, offsetXIn: 0, offsetYIn: 0 }
+    }
+  });
+  add(results, 'print-profile', 'Production print profile validates', printValidation.ok === true && printValidation.profile?.dpi === 300 && printValidation.profile?.paper?.widthIn === 6 && printValidation.profile?.paper?.heightIn === 4, printValidation.ok ? '4×6 / 300 DPI / Windows dialog contract' : (printValidation.error || 'validation failed'));
+  add(results, 'print-raster-contract', 'Renderer 4×6 raster contract', /const dpi = 300;[\s\S]{0,160}width: 6 \* dpi, height: 4 \* dpi/.test(rendererSource), '1800×1200 pixels at 300 DPI');
+  add(results, 'reprint-gate', 'Reprint Step 3 review gate', /if \(n === 4 && state\.reprintReviewPending\)/.test(rendererSource) && /Reprint routed to Step 3 for framing review/.test(rendererSource), 'History → Reprint requires Step 3 review before Step 4');
+  add(results, 'diagnostic-monitor', 'Diagnostic Monitor contract', /Diagnostic Monitor/.test(fs.readFileSync(path.join(ROOT, 'docs', 'DIAGNOSTIC-MONITOR.md'), 'utf8')) && /Copy All|Save|Export/i.test(fs.readFileSync(path.join(ROOT, 'docs', 'DIAGNOSTIC-MONITOR.md'), 'utf8')), 'monitor documentation includes evidence export workflow');
+
+  const { verifyProtectedSource } = require(path.join(ROOT, 'tools', 'ldc', 'lib', 'protected-contracts.js'));
+  const protectedSource = verifyProtectedSource();
+  add(results, 'protected-v0.12.69-src', 'Accepted v0.12.69 production source is unchanged', protectedSource.status === 'PASS', `${protectedSource.actualFileCount}/${protectedSource.expectedFileCount} files; ${protectedSource.failureCount} failure(s)`);
+  ['tools/ldc/main.cjs','tools/ldc/preload.cjs','tools/ldc/index.html','tools/ldc/renderer.js','tools/ldc/styles.css','tools/ldc/gate-cli.js','tools/ldc/lib/gate-runner.js','tools/ldc/lib/session-store.js'].forEach((rel) => results.push(checkFile(`LDC ${rel}`, rel)));
+
+  const tempProbe = path.join(os.tmpdir(), `rush-id-pilot-preflight-${process.pid}-${Date.now()}.tmp`);
+  try {
+    fs.writeFileSync(tempProbe, 'rush-id-maker-pilot-preflight');
+    const ok = fs.readFileSync(tempProbe, 'utf8') === 'rush-id-maker-pilot-preflight';
+    add(results, 'temp-write', 'Local temporary storage write/read', ok, os.tmpdir());
+  } catch (error) {
+    add(results, 'temp-write', 'Local temporary storage write/read', false, error.message || String(error));
+  } finally {
+    try { fs.unlinkSync(tempProbe); } catch {}
+  }
+
+  const yunetPath = path.join(ROOT, '.face-engine', 'models', 'face_detection_yunet_2023mar.onnx');
+  const modnetPath = path.join(ROOT, '.face-engine', 'models', 'modnet-photographic.onnx');
+  const faceSeverity = requireFaceEngine ? 'required' : 'advisory';
+  if (fs.existsSync(yunetPath)) {
+    const actual = sha256File(yunetPath);
+    add(results, 'yunet-model', 'YuNet model checksum', actual === EXPECTED.yunetSha256, `${actual.slice(0, 12)}…`, faceSeverity);
+  } else {
+    add(results, 'yunet-model', 'YuNet model installed', false, 'run tools/install-face-engine.ps1', faceSeverity);
+  }
+  if (fs.existsSync(modnetPath)) {
+    const actual = sha256File(modnetPath);
+    add(results, 'modnet-model', 'MODNet model checksum', actual === EXPECTED.modnetSha256, `${actual.slice(0, 12)}…`, faceSeverity);
+  } else {
+    add(results, 'modnet-model', 'MODNet model installed', false, 'run tools/install-face-engine.ps1', faceSeverity);
+  }
+
+  const electronPackage = path.join(ROOT, 'node_modules', 'electron', 'package.json');
+  const electronSeverity = requireElectronBinary ? 'required' : 'advisory';
+  if (fs.existsSync(electronPackage)) {
+    const installedElectron = JSON.parse(fs.readFileSync(electronPackage, 'utf8')).version;
+    add(results, 'electron-installed', 'Installed Electron version', installedElectron === EXPECTED.electron, `${installedElectron} (expected ${EXPECTED.electron})`, electronSeverity);
+  } else {
+    add(results, 'electron-installed', 'Electron binary installed', false, 'run npm install and npm run electron:install', electronSeverity);
+  }
+
+  const failCount = results.filter(item => item.status === 'FAIL').length;
+  const advisoryCount = results.filter(item => item.status === 'ADVISORY').length;
+  return {
+    schemaVersion: 1,
+    release: EXPECTED.appVersion,
+    generatedAt: new Date().toISOString(),
+    platform: process.platform,
+    node: process.version,
+    status: failCount === 0 ? 'PASS' : 'FAIL',
+    failCount,
+    advisoryCount,
+    results
+  };
+}
+
+function printReport(report, asJson = false) {
+  if (asJson) {
+    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    return;
+  }
+  console.log(`Rush ID Maker v${report.release} — Pilot/LDC Preflight`);
+  console.log(`Status: ${report.status} | Required failures: ${report.failCount} | Advisories: ${report.advisoryCount}`);
+  for (const item of report.results) {
+    console.log(`${item.status.padEnd(8)} ${item.label} — ${item.detail}`);
+  }
+}
+
+if (require.main === module) {
+  const args = new Set(process.argv.slice(2));
+  const report = runPreflight({
+    requireFaceEngine: args.has('--require-face-engine') || args.has('--full'),
+    requireElectronBinary: args.has('--require-electron') || args.has('--full')
+  });
+  printReport(report, args.has('--json'));
+  if (report.status !== 'PASS') process.exitCode = 1;
+}
+
+module.exports = { runPreflight, EXPECTED };

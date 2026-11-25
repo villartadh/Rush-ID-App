@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const script = fs.readFileSync(path.join(__dirname, '..', 'tools', 'face-detector-haar.py'), 'utf8');
+assert(script.includes('haarcascade_eye.xml'));
+assert(script.includes('haarcascade_eye_tree_eyeglasses.xml'));
+assert(script.includes('equalizeHist'));
+assert(script.includes('detectorVersion'));
+assert(script.includes('eyeLineDetected'));
+console.log('PASS: v0.8.7 multi-pass detector contract');

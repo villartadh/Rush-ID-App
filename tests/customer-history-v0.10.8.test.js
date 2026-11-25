@@ -1,0 +1,14 @@
+const fs=require('fs'); const path=require('path');
+const root=path.resolve(__dirname,'..');
+const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+if(!pkg.version) throw new Error('version missing');
+const main=fs.readFileSync(path.join(root,'src','main.js'),'utf8');
+const preload=fs.readFileSync(path.join(root,'src','preload.js'),'utf8');
+const renderer=fs.readFileSync(path.join(root,'src','renderer.js'),'utf8');
+const html=fs.readFileSync(path.join(root,'src','index.html'),'utf8');
+const store=fs.readFileSync(path.join(root,'src','infrastructure','persistence','job-history-store.js'),'utf8');
+for(const token of ['history-save','history-search','history-get','history-delete','history-info']) if(!main.includes(token)||!preload.includes(token)) throw new Error(`missing ${token}`);
+for(const token of ['saveJobHistory','searchJobHistory','getJobHistory','persistJobHistory','Returning customer record selected','historySearch','historyResults']) if(!renderer.includes(token)) throw new Error(`missing renderer token ${token}`);
+for(const token of ['customerHistory','History &amp; reprint','historySearch','historyResults']) if(!html.includes(token)) throw new Error(`missing UI token ${token}`);
+for(const token of ['safeStorage','SAFE1:','atomic','renameSync','customer-history.dat']) if(!store.includes(token)) throw new Error(`missing storage security token ${token}`);
+console.log('PASS: v0.10.18 persistent customer/job history contract');

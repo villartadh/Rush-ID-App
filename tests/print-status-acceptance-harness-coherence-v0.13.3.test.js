@@ -1,0 +1,11 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+const runner=fs.readFileSync(path.join(R,'tools/ldc/automation/playwright-electron-runner.js'),'utf8');
+const gate=fs.readFileSync(path.join(R,'tools/ldc/lib/gate-runner.js'),'utf8');
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.13.3.json'),'utf8'));
+assert(runner.includes("case 'printStatusCoherenceRegression'"));
+assert(!runner.includes("statusTitle.waitFor({ state: 'visible'"),'print-status regression must not require expanded/visible App Status');
+for(const s of ['Print job submission started','Print job submitted','Print raster preparation started','Print task ready']) assert(runner.includes(s),`runner missing ${s}`);
+assert(gate.includes("historical-operator-status-dedup-v0.12.86-v0.13.2.test.js"));
+assert(!gate.includes("['v0.12.86 operator status deduplication', 'tests/operator-status-deduplication-v0.12.86.test.js']"));
+assert(plan.steps.some(x=>x.id==='AUTO-PRINTSTAT-132'&&x.action==='printStatusCoherenceRegression'));
+console.log('PASS HARNESS-133-001: print-status acceptance tests state coherence independently of collapsed visibility and v0.12.86 is archive-safe.');

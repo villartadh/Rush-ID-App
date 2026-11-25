@@ -1,0 +1,10 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path');
+const ROOT=path.resolve(__dirname,'..'); const ps=fs.readFileSync(path.join(ROOT,'tools/ldc/foreground-window.ps1'),'utf8');
+assert(!/\[uint32\]\$pid\b/i.test(ps),'foreground verifier must not declare writable $pid/$PID');
+assert(!/\[ref\]\$pid\b/i.test(ps),'foreground verifier must not pass writable $pid/$PID by reference');
+assert(ps.includes('[uint32]$windowProcessId = 0'),'foreground verifier must use a non-reserved process-id variable');
+assert(ps.includes('[ref]$windowProcessId'),'GetWindowThreadProcessId output must use the safe variable');
+assert(ps.includes('Get-Process -Id $windowProcessId'),'process lookup must use the safe variable');
+assert(ps.includes('processId = [int]$windowProcessId'),'evidence must emit the safe process id');
+assert(ps.includes("'FOREGROUND_VERIFIED'")); assert(ps.includes("'FOREGROUND_VERIFY_FAILED'"));
+console.log('PASS v0.12.89 foreground verifier PID hotfix: PowerShell automatic $PID is never overwritten; exact HWND foreground verification remains intact.');

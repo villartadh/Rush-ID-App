@@ -1,0 +1,20 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const pkg = require(path.join(root, 'package.json'));
+const main = fs.readFileSync(path.join(root, 'src', 'main.js'), 'utf8');
+const preload = fs.readFileSync(path.join(root, 'src', 'preload.js'), 'utf8');
+const renderer = fs.readFileSync(path.join(root, 'src', 'renderer.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+const privacyOps = fs.readFileSync(path.join(root, 'src', 'services', 'PrivacyOperationsService.js'), 'utf8');
+function assert(c,m){if(!c)throw new Error(m)}
+assert(!!pkg.version,'version mismatch');
+for (const token of ['admin-status','admin-setup','admin-unlock','admin-lock','admin-change-pin']) assert(main.includes(token), `main missing ${token}`);
+for (const token of ['getAdminStatus','setupAdminPin','unlockAdmin','lockAdmin','changeAdminPin']) assert(preload.includes(token), `preload missing ${token}`);
+for (const token of ['ensureAdminAccess','state.adminToken','setupAdminPin','unlockAdmin','changeAdminPin','lockAdmin']) assert(renderer.includes(token), `renderer missing ${token}`);
+for (const token of ['adminSecurityBox','adminPin','adminPinConfirm','setupAdminPin','unlockAdmin','changeAdminPin','lockAdmin']) assert(html.includes(token), `UI missing ${token}`);
+for (const token of ['history-delete','privacy-save','history-retention-cleanup','history-export']) assert(main.includes(token), `protected IPC missing ${token}`);
+assert(privacyOps.includes('requireAdmin(token)'), 'protected privacy operations must still require Administrator authorization through the service boundary');
+assert(main.includes('photo-vault-delete'), 'photo vault delete IPC missing');
+assert(preload.includes('deletePhotoVault: (jobId, adminToken)'), 'photo vault delete bridge must require admin token');
+console.log('PASS: v0.10.18 Administrator Security IPC/UI contract');

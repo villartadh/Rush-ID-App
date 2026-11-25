@@ -1,0 +1,25 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8');
+const store = require('../src/domain/CustomIDTemplateStore.js');
+
+assert(store.ALLOWED_UNITS.has('in') && store.ALLOWED_UNITS.has('cm') && store.ALLOWED_UNITS.has('mm'));
+const cm = store.normalize({ name: 'School Badge', width: 3, height: 4, unit: 'cm', category: 'School' });
+assert.strictEqual(cm.custom, true);
+assert.strictEqual(cm.unit, 'cm');
+assert(Math.abs(cm.widthIn - (3 / 2.54)) < 1e-10);
+assert(Math.abs(cm.heightIn - (4 / 2.54)) < 1e-10);
+assert.strictEqual(cm.orientation, 'portrait');
+assert.throws(() => store.normalize({ name: '', width: 2, height: 2, unit: 'in' }), /name is required/);
+assert.throws(() => store.normalize({ name: 'Bad', width: 0, height: 2, unit: 'in' }), /greater than zero/);
+assert.throws(() => store.normalize({ name: 'Bad', width: 2, height: 2, unit: 'px' }), /Unsupported/);
+assert.throws(() => store.normalize({ name: 'Bad', width: 101, height: 2, unit: 'in' }), /cannot exceed/);
+assert(source.includes('CUSTOM_ID_TEMPLATES_KEY'));
+assert(source.includes('function availableIDTemplates()'));
+assert(source.includes('function saveCustomIDTemplate()'));
+assert(source.includes('function deleteCustomIDTemplate()'));
+const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8');
+assert(html.includes('id="saveCustomTemplate"'));
+assert(html.includes('id="deleteCustomTemplate"'));
+console.log('PASS: v0.12.28 custom ID template builder contracts');

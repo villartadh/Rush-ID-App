@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "release": "0.13.4",
+  "command": "npm run test:v0.13.4",
+  "status": "PASS",
+  "passOutputCount": 26,
+  "requiredFailures": 0,
+  "keyResults": [
+    "AIQUAL-134-001 PASS",
+    "BASELINE-134-001 PASS",
+    "PKG-134-001 PASS",
+    "documentation hierarchy PASS",
+    "packaging integrity PASS"
+  ],
+  "packagingFileCount": 1512,
+  "note": "Targeted current-release engineering gate passed after source manifest generation. Windows-native gates are separate."
+}

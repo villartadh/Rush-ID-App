@@ -1,0 +1,1 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');const runner=fs.readFileSync(path.join(R,'tools/full-regression-v0.12.101.js'),'utf8');assert(runner.includes('pkg.scripts.test'));assert(runner.includes('spawnSync(command'));console.log('PASS archived v0.12.101 optimized full-regression runner preserved.');

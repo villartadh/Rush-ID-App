@@ -1,0 +1,11 @@
+const fs = require("fs");
+const path = require("path");
+const root = path.resolve(__dirname, "..");
+const renderer = fs.readFileSync(path.join(root, "src", "renderer.js"), "utf8");
+const html = fs.readFileSync(path.join(root, "src", "index.html"), "utf8");
+if (renderer.includes('workflow.completed.add(3);\n      workflow.current = 4;')) throw new Error("Step 3 must not auto-advance after processing");
+if (!renderer.includes("awaiting operator review")) throw new Error("Process review gate message missing");
+if (!renderer.includes('"RESULT READY"')) throw new Error("Result-ready state missing");
+if (!renderer.includes("renderLivePreview();")) throw new Error("Realtime preview is not refreshed after processing");
+if (!html.includes("Skip Auto-process — Use Original →")) throw new Error("Optional processing continuation missing");
+console.log("PASS: v0.10.4 process review gate");

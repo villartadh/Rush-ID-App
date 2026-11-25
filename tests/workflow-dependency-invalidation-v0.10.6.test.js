@@ -1,0 +1,13 @@
+const fs=require('fs');
+const path=require('path');
+const assert=require('assert');
+const root=path.join(__dirname,'..');
+const renderer=fs.readFileSync(path.join(root,'src','renderer.js'),'utf8');
+assert(renderer.includes('state.editor.zoom = next;') && renderer.includes('invalidateFrom(3);'), 'Zoom edits must invalidate process and downstream stages');
+assert(renderer.includes('state.editor.offsetX = Math.max(-1, Math.min(1, Number(event.target.value) || 0));'), 'Horizontal edits must invalidate process and downstream stages');
+assert(renderer.includes('state.editor.offsetY = Math.max(-1, Math.min(1, Number(event.target.value) || 0));'), 'Vertical edits must invalidate process and downstream stages');
+assert(renderer.includes('state.backgroundMode = event.target.value;\n  invalidateFrom(3);'), 'Background mode edits must invalidate process and downstream stages');
+assert(renderer.includes('state.backgroundColor = event.target.value;\n  invalidateFrom(3);'), 'Background color edits must invalidate process and downstream stages');
+assert(renderer.includes('$("targetEyeLine").addEventListener("input", () => {\n  invalidateFrom(3);'), 'Target eye line edits must invalidate process and downstream stages');
+assert(renderer.includes('$(id).addEventListener("change", () => {\n    invalidateFrom(4);'), 'Package layout controls must invalidate package/preview stage');
+console.log('PASS: v0.10.6 workflow dependency invalidation contract');

@@ -1,0 +1,23 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.join(__dirname, '..');
+const renderer = fs.readFileSync(path.join(root, 'src', 'renderer.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+const styles = fs.readFileSync(path.join(root, 'src', 'styles.css'), 'utf8');
+const pkg = require(path.join(root, 'package.json'));
+
+assert(/^0\.12\.(?:5[1-9]|[6-9]\d|\d{3,})$/.test(pkg.version), 'Package version must be v0.12.51 or newer when preserving the v0.12.51 guide behavior.');
+assert(renderer.includes('reviewGuides: false'), 'Step 2 guide visibility must default off independently.');
+assert(renderer.includes('showGuides: true'), 'Step 3 guide visibility must preserve its default-on behavior.');
+assert(renderer.includes('if (state.reviewGuides && state.faceGuide) drawReviewAIGuides(ctx, canvas);'), 'Step 2 rendering must use the Step 2 visibility state.');
+assert(!renderer.includes('state.showGuides = $("showGuides") ? $("showGuides").checked : true;'), 'Step 3 render must not overwrite state from the DOM.');
+assert(renderer.includes('setReviewGuidesVisible(event.target.checked, "step2-footer")'), 'Step 2 toggle must update only review-guide state.');
+assert(renderer.includes('setFramingGuidesVisible(event.target.checked, "step3-toolbar")'), 'Visible Step 3 toolbar toggle must update framing-guide state.');
+assert(renderer.includes('setFramingGuidesVisible(event.target.checked, "step3-advanced")'), 'Advanced Step 3 toggle must stay synchronized.');
+assert(html.includes('id="framingGuidesQuick"'), 'Step 3 must expose an always-accessible Guides toggle.');
+assert(renderer.includes('"Step 2 guide visibility changed"'), 'Step 2 guide toggle diagnostics missing.');
+assert(renderer.includes('"Step 3 guide visibility changed"'), 'Step 3 guide toggle diagnostics missing.');
+assert(renderer.includes('Math.min(w, h) * 0.0025'), 'Guide strokes were not reduced to the thin-screen profile.');
+assert(styles.includes('height:2px'), 'Guide legend swatches should be visually thinner.');
+console.log('PASS: v0.12.51 independent guide toggles, state-driven rendering, diagnostics, and thinner guide styling');

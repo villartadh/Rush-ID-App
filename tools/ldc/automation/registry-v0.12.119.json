@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.119",
+  "title": "One-Click Live Behavior Contract Version-Independence Hotfix",
+  "acceptedBaseline": "0.12.116",
+  "requiredTestIds": [
+    "HIST-001",
+    "HIST-002",
+    "HIST-003",
+    "HIST-004",
+    "RPR-001",
+    "RPR-002",
+    "RPR-003",
+    "RPR-004",
+    "RPR-005",
+    "RPR-006",
+    "RPR-007",
+    "RPR-008",
+    "RPR-009",
+    "RPR-010",
+    "RPR-011",
+    "RPR-012",
+    "RPR-013",
+    "RPR-014",
+    "RPR-015",
+    "RPR-016",
+    "RPR-017",
+    "RPR-018",
+    "RPR-019",
+    "RPR-020",
+    "RPR-021",
+    "RPR-022",
+    "LAYOUT-097-001",
+    "LAYOUT-097-002",
+    "LAYOUT-097-003",
+    "LAYOUT-097-004",
+    "LAYOUT-097-005",
+    "PRINT-BASE-001",
+    "PRINT-BASE-002",
+    "PDF-BASE-001",
+    "PDF-BASE-002",
+    "AUTOGATE-100-001",
+    "AUTOGATE-100-002",
+    "VERSION-100-001",
+    "BASELINE-101-001",
+    "PKG-102-001",
+    "PKG-102-002",
+    "PKG-102-003",
+    "SCALE-103-001",
+    "SCALE-103-002",
+    "SCALE-104-001",
+    "SCALE-105-001",
+    "SCALE-106-001",
+    "SCALE-106-002",
+    "SCALE-106-003",
+    "SCALE-107-001",
+    "SCALE-107-002",
+    "SCALE-107-003",
+    "SCALE-108-001",
+    "SCALE-108-002",
+    "SCALE-109-001",
+    "SCALE-110-001",
+    "SCALE-111-001",
+    "BOOT-112-001",
+    "PKG-113-001",
+    "SCALE-113-001",
+    "BASELINE-114-001",
+    "PKG-114-001",
+    "SCALE-114-001",
+    "REG-115-001",
+    "PKG-115-001",
+    "SETTINGS-116-001",
+    "SCALE-116-001",
+    "BASELINE-116-001",
+    "PKG-116-001",
+    "HISTORYUI-117-001",
+    "SCALE-117-001",
+    "BASELINE-117-001",
+    "PKG-117-001",
+    "REG-118-001",
+    "BASELINE-118-001",
+    "PKG-118-001",
+    "REG-119-001",
+    "BASELINE-119-001",
+    "PKG-119-001"
+  ],
+  "commands": [
+    {
+      "label": "v0.12.119 live behavior contract version-independence regression",
+      "testFile": "tests/one-click-live-behavior-version-independence-v0.12.119.test.js"
+    },
+    {
+      "label": "v0.12.118 One-Click live-baseline registry rollover regression",
+      "testFile": "tests/one-click-live-baseline-rollover-v0.12.118.test.js"
+    },
+    {
+      "label": "Current History/Reprint live behavior regression (package-version independent)",
+      "testFile": "tests/live-history-reprint-behavior.test.js"
+    },
+    {
+      "label": "v0.12.117 History/Reprint display-scaling fixture regression",
+      "testFile": "tests/display-scaling-history-reprint-fixture-v0.12.117.test.js"
+    },
+    {
+      "label": "v0.12.119 accepted v0.12.116 baseline promotion regression",
+      "testFile": "tests/baseline-promotion-sync-v0.12.119.test.js"
+    },
+    {
+      "label": "v0.12.119 Automatic Gate registry file-existence regression",
+      "testFile": "tests/acceptance-registry-file-existence-v0.12.119.test.js"
+    },
+    {
+      "label": "Current Settings/Admin live behavior regression (package-version independent)",
+      "testFile": "tests/live-settings-admin-behavior.test.js"
+    },
+    {
+      "label": "v0.12.116 Settings/Admin display-scaling fixture regression",
+      "testFile": "tests/display-scaling-settings-fixture-v0.12.116.test.js"
+    },
+    {
+      "label": "v0.12.116 Automatic Gate registry file-existence regression",
+      "testFile": "tests/acceptance-registry-file-existence-v0.12.116.test.js"
+    },
+    {
+      "label": "v0.12.115 One-Click historical baseline registry rollover regression",
+      "testFile": "tests/one-click-historical-baseline-rollover-v0.12.115.test.js"
+    },
+    {
+      "label": "v0.12.115 Automatic Gate registry file-existence regression",
+      "testFile": "tests/acceptance-registry-file-existence-v0.12.115.test.js"
+    },
+    {
+      "label": "v0.12.114 accepted v0.12.113 baseline consolidation regression",
+      "testFile": "tests/baseline-promotion-sync-v0.12.114.test.js"
+    },
+    {
+      "label": "v0.12.114 Automatic Gate registry file-existence regression",
+      "testFile": "tests/acceptance-registry-file-existence-v0.12.114.test.js"
+    },
+    {
+      "label": "current accepted v0.12.116 baseline loader + promotion regression",
+      "testFile": "tests/baseline-promotion-sync-v0.12.119.test.js"
+    },
+    {
+      "label": "v0.12.113 Automatic Gate registry file-existence regression",
+      "testFile": "tests/acceptance-registry-file-existence-v0.12.113.test.js"
+    },
+    {
+      "label": "v0.12.113 Step 4 fixture Step-3 re-entry/navigation regression",
+      "testFile": "tests/display-scaling-step4-fixture-navigation-v0.12.113.test.js"
+    },
+    {
+      "label": "v0.12.112 Windows PowerShell native stderr bootstrap regression",
+      "testFile": "tests/bootstrap-native-stderr-v0.12.112.test.js"
+    },
+    {
+      "label": "v0.12.111 Step 4 diagnostic-coherence scaling regression",
+      "testFile": "tests/display-scaling-step4-diagnostic-coherence-v0.12.111.test.js"
+    },
+    {
+      "label": "v0.12.110 Step 4 secondary scaling workflow-state regression",
+      "testFile": "tests/display-scaling-step4-secondary-fixture-v0.12.110.test.js"
+    },
+    {
+      "label": "v0.12.110 carried-forward Step 3 scaling workflow-state regression",
+      "testFile": "tests/display-scaling-step3-fixture-v0.12.109.test.js"
+    },
+    {
+      "label": "v0.12.108 WinApp WGC frame-artifact path regression",
+      "testFile": "tests/winapp-wgc-frame-path-v0.12.108.test.js"
+    },
+    {
+      "label": "v0.12.108 deterministic WGC recording evidence regression",
+      "testFile": "tests/winapp-wgc-recording-evidence-v0.12.107.test.js"
+    },
+    {
+      "label": "v0.12.106 Microsoft WinApp UI Automation + WGC scaling regression",
+      "testFile": "tests/winapp-native-scaling-v0.12.106.test.js"
+    },
+    {
+      "label": "v0.12.106 foreground verifier timeout-hardening regression",
+      "testFile": "tests/display-scaling-foreground-timeout-v0.12.105.test.js"
+    },
+    {
+      "label": "current accepted v0.12.116 baseline loader + promotion regression",
+      "testFile": "tests/baseline-promotion-sync-v0.12.119.test.js"
+    },
+    {
+      "label": "v0.12.106 display scaling Step 3 evidence regression",
+      "testFile": "tests/display-scaling-evidence-v0.12.103.test.js"
+    },
+    {
+      "label": "v0.12.106 Frame & Package hierarchy regression",
+      "testFile": "tests/frame-package-hierarchy-v0.12.102.test.js"
+    },
+    {
+      "label": "v0.12.106 accepted baseline promotion regression",
+      "testFile": "tests/baseline-promotion-sync-v0.12.101.test.js"
+    },
+    {
+      "label": "v0.12.106 History/Reprint accepted behavior regression",
+      "testFile": "tests/rush-mode-history-reprint-automation-v0.12.100.test.js"
+    },
+    {
+      "label": "v0.12.106 accepted layout/print protection regression",
+      "testFile": "tests/layout-print-protection-v0.12.98.test.js"
+    },
+    {
+      "label": "Current accepted v0.12.116 scoped production protection",
+      "testFile": "tests/scoped-production-protection-v0.12.119.test.js"
+    }
+  ],
+  "countPolicy": "Expected release-specific test count is derived from requiredTestIds; command count is derived from commands."
+}

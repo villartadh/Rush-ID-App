@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.116",
+  "status": "PASS",
+  "requiredFailures": 0,
+  "advisories": 5,
+  "host": "non-Windows engineering host",
+  "summary": "Pilot/LDC preflight passed; YuNet/MODNet/WinApp/Playwright/Electron are expected host advisories."
+}

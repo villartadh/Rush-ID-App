@@ -1,0 +1,7 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');
+const R=path.resolve(__dirname,'..');const runner=fs.readFileSync(path.join(R,'tools/ldc/automation/playwright-electron-runner.js'),'utf8');const css=fs.readFileSync(path.join(R,'src/styles.css'),'utf8');
+const start=runner.indexOf('async function runHistoryReprintRegression');const end=runner.indexOf('async function runStep',start);assert(start>=0&&end>start);const fn=runner.slice(start,end);
+for(const token of ["page.locator('#quantity')","quantityInput.waitFor({ state: 'visible', timeout: 7000 })","quantityInput.fill('1')","page.locator('#add')","addButton.waitFor({ state: 'visible', timeout: 7000 })","addButton.click()"] ) assert(fn.includes(token),`missing Rush-visible automation token ${token}`);
+console.log('PASS AUTOGATE-100-001: History/Reprint package edit uses Rush-visible Quantity + Add controls.');
+assert(!fn.includes("#packageOptions"),'History/Reprint automation must not depend on Rush-hidden #packageOptions');assert(!fn.includes("#clear"),'History/Reprint automation must not depend on Rush-hidden #clear');assert(css.includes('body[data-workflow-mode="rush"] .advancedDetails:not(.diagnosticsDetails){display:none}'),'Rush-mode hidden-advanced contract changed unexpectedly');
+console.log('PASS AUTOGATE-100-002: History/Reprint automation has no hidden Advanced-layout/Clear Package dependency.');

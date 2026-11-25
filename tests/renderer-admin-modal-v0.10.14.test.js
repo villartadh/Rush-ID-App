@@ -1,0 +1,11 @@
+const fs=require("fs"); const path=require("path");
+const renderer=fs.readFileSync(path.join(__dirname,"..","src","renderer.js"),"utf8");
+const preload=fs.readFileSync(path.join(__dirname,"..","src","preload.js"),"utf8");
+const main=fs.readFileSync(path.join(__dirname,"..","src","main.js"),"utf8");
+if(renderer.includes("window.prompt(")) throw new Error("Renderer must not use window.prompt in Electron UI.");
+if(!renderer.includes("adminPinModal")) throw new Error("Admin PIN modal integration missing.");
+const monitor=fs.readFileSync(path.join(__dirname,"..","src","diagnostics","monitor.js"),"utf8");
+if(!monitor.includes("bridge.copy(summaryText())")) throw new Error("Diagnostics must use main-process clipboard bridge for the operator summary.");
+if(!preload.includes("copyText")) throw new Error("Clipboard bridge missing from preload.");
+if(!main.includes('trustedHandle("copy-text"')) throw new Error("Main-process clipboard handler missing.");
+console.log("PASS: v0.10.18 renderer admin modal + clipboard contract");

@@ -1,0 +1,15 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8');
+const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8');
+const preload = fs.readFileSync(path.join(__dirname, '..', 'src', 'preload.js'), 'utf8');
+const renderer = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8');
+const script = fs.readFileSync(path.join(__dirname, '..', 'tools', 'background-remove.py'), 'utf8');
+for (const id of ['backgroundMode','backgroundColor','removeBackground','resetBackground','backgroundStatus']) assert(html.includes(`id="${id}"`), `missing ${id}`);
+assert(main.includes('remove-background'));
+assert(preload.includes('removeBackground'));
+assert(renderer.includes('removeBackgroundLocally'));
+assert(script.includes('grabCut'));
+assert(script.includes('data:image/png;base64'));
+console.log('PASS: background removal integration contract');

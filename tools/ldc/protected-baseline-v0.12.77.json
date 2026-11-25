@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 2,
+  "acceptedBaseline": "0.12.77",
+  "acceptedProductionBehaviorBaseline": "0.12.69",
+  "scope": "v0.12.79 Release Metadata Synchronization + Automatic Test Gate Hardening: preserve v0.12.78 Playwright isolation and authorize only release-metadata/UI wording synchronization paths; framing/layout/print/photo processing remain frozen.",
+  "fileCount": 63,
+  "files": [
+    {
+      "path": "src/README.md",
+      "sha256": "6051bea968c5cb729b19cbd16b973981da89bf1276f51963041632acda5c1a42"
+    },
+    {
+      "path": "src/admin-store.js",
+      "sha256": "a451a05e86abb2aa7b112a61b6ca85ee735d6acaf620ca82c836d3bb1a1416d1"
+    },
+    {
+      "path": "src/application/RushIdApplication.js",
+      "sha256": "c87fa6492e5667364c3b1c28afffd19825d31d18fa73a343f58b66a792ae97f3"
+    },
+    {
+      "path": "src/application.js",
+      "sha256": "db90933b00e4acd70e5fd5560fde11c50d6e837382b9dee686e6efcca417d705"
+    },
+    {
+      "path": "src/core/id-templates.js",
+      "sha256": "736dea3b02a8873619ed2254cfb46eb2c2ebe6e696de62f91ba1e25aa30595b0"
+    },
+    {
+      "path": "src/core/job-session.js",
+      "sha256": "ce83190feb0697e004ccf0ce32175daa961b38820ff8f8af6b4fd8fd57fc7408"
+    },
+    {
+      "path": "src/core/state.js",
+      "sha256": "02217c810d77e00cae4934ed26b8583d3dd5644e26bf0ce13e01f1bf71d0be4d"
+    },
+    {
+      "path": "src/core/workflow-state.js",
+      "sha256": "ee3602f12c68731a516791caa24d2d8a80509678b0f9864ff3222c021cacc6cc"
+    },
+    {
+      "path": "src/diagnostics/core.js",
+      "sha256": "9c53cdca5929587c41f7a9b985aefa7f44413ba756ef58cc30c1b583217d3f94"
+    },
+    {
+      "path": "src/diagnostics/monitor.js",
+      "sha256": "d34566338e6553e88f616a03b7f74de461ec3173860cf6a1e955f73410609f08"
+    },
+    {
+      "path": "src/diagnostics/viewport-telemetry.js",
+      "sha256": "e603ddaaee7b0abfb615a7ee3fc730e06daf4ad07e9ab8f45f6f1b1663f6e813"
+    },
+    {
+      "path": "src/domain/CustomIDTemplateStore.js",
+      "sha256": "03f3ac1ecc99b419e319bc3466a3a6ceb5a7350985f2bfc9ebb76dc38f27178a"
+    },
+    {
+      "path": "src/domain/Customer.js",
+      "sha256": "174e374bc48118dff3a46d8763d5ccce6303d38eebc5aab2122beff41cc7cdcb"
+    },
+    {
+      "path": "src/domain/IDTemplate.js",
+      "sha256": "54c7b73af1d3475d1abb4a4e9fed9e0c689d41a094f1b7e1b69e56c03741600e"
+    },
+    {
+      "path": "src/domain/IDTemplateRegistry.js",
+      "sha256": "b70da2fb735d8266140da4bded084d4e579ec903e5decf43467f72e9a47c25da"
+    },
+    {
+      "path": "src/domain/Job.js",
+      "sha256": "d4a80a8b7ed8cfdaaba579d3c04264f8bc063b3052ea60fb37156a766659c348"
+    },
+    {
+      "path": "src/domain/Package.js",
+      "sha256": "43ee8761b83e0344f59faf0b6493dbda92d3856c49ffc1ae3a57bc3d9f34200c"
+    },
+    {
+      "path": "src/domain/PackagePreset.js",
+      "sha256": "6cde2d57ba752f6da985dd478cbde9cd7a6312ecf90619a379f06f14caa7ccb4"
+    },
+    {
+      "path": "src/domain/Photo.js",
+      "sha256": "3bbc939271c113f10f2c6c64f6698595f8a59d309dfeb36ca1b06be002e63eec"
+    },
+    {
+      "path": "src/domain/PrintJob.js",
+      "sha256": "d5cc7f804d60f2373ae588e225de1782ed34ec8a01757945d75086e9e345b8d2"
+    },
+    {
+      "path": "src/engines/LayoutEngine.js",
+      "sha256": "f04f307ff9475e6927e211d1c3a5428791cb7c584de48da8348d3751c551a012"
+    },
+    {
+      "path": "src/engines/PrintEngine.js",
+      "sha256": "37af0f38e12deb00116e88bb15002e11186605dc388f4f2d6df1a76471953be6"
+    },
+    {
+      "path": "src/index.html",
+      "sha256": "7da2d1c6410ab0fd2bbb7e150489175da8e4330898ff171fdba24d180fe75efa"
+    },
+    {
+      "path": "src/infrastructure/persistence/admin-store.js",
+      "sha256": "283c53f6bc5b9018129269ee2cf151cade7d8600d22cc412fb6bc688f5b8fb1c"
+    },
+    {
+      "path": "src/infrastructure/persistence/job-history-store.js",
+      "sha256": "19199e87c00e022e8a125e50730cabf6e61c38751181ecbda4723367c75c0308"
+    },
+    {
+      "path": "src/infrastructure/persistence/photo-vault-store.js",
+      "sha256": "619f9021216290834cd7caa70cea8f86f66fcc0c0f22fc77954e6c3040a3aac9"
+    },
+    {
+      "path": "src/infrastructure/persistence/privacy-store.js",
+      "sha256": "721709eefdaaf03d672cd1e92b5c4c1e9ed49969355fe11552b8686d1883714a"
+    },
+    {
+      "path": "src/job-history-store.js",
+      "sha256": "0f466ff9a90c75192b2ac9cd9ebc904a613868de3cd720c04ab103bf6ba2cc39"
+    },
+    {
+      "path": "src/layout/layout-engine.js",
+      "sha256": "f54d220413ad4e981c7cca4a03eced0fce230d8b6bef71941cd96f451b6d6e38"
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "e71daf76c2525ff95b751c53b976744dc8c673ed6bff31ff9618c949d2441a7d"
+    },
+    {
+      "path": "src/photo/auto-frame.js",
+      "sha256": "c414745766bd4dffb5788f03969ea42c86d0255359f82830c74fde7384933be8"
+    },
+    {
+      "path": "src/photo/face-analysis.js",
+      "sha256": "2b398dbfd9968cac8db48de4eb41f1114e89efa8ace316ded50d4e4779a452a2"
+    },
+    {
+      "path": "src/photo/face-safe-crop.js",
+      "sha256": "1195778ab168a142e66066d1236f33aa8de7d04755fd004f24d500aafbe24cc8"
+    },
+    {
+      "path": "src/photo/framing-guides.js",
+      "sha256": "f1d15d94789ca028fa95171836226f90980e6c0ec8602ec71a2b6ac34f080ca1"
+    },
+    {
+      "path": "src/photo/framing-quality.js",
+      "sha256": "1fd1e7e9afdddb3182bd71215e8da114074ba6aee2a2879438d4f69d401a9535"
+    },
+    {
+      "path": "src/photo/framing-rules.js",
+      "sha256": "f6f68f57680ae29791b33c61620dea507dbd76a77a3f36860035705f68c77e8c"
+    },
+    {
+      "path": "src/photo/framing-transform.js",
+      "sha256": "49106b54fc65b813026b008b727a30c20d561123c7d74bf55182cbfff9c5ef6c"
+    },
+    {
+      "path": "src/photo/head-positioning.js",
+      "sha256": "b57d5f8c36267dcf02d05b26f791c35f3739044305ba38d08c2727f4b6efe629"
+    },
+    {
+      "path": "src/photo/photo-renderer.js",
+      "sha256": "7d7c5b740c23a6b32120718e874f579815a81e82bfc17248455e8fb97ad19cd8"
+    },
+    {
+      "path": "src/photo-vault-store.js",
+      "sha256": "6f85fff40c57997668f0797a79f4c23793e9dd747b66530b9fc0bc76cb3ff87b"
+    },
+    {
+      "path": "src/preload.js",
+      "sha256": "c6231b69c597bf8271daee949629f15d3ba1c76daa4fee5b1d95068c27ef8249"
+    },
+    {
+      "path": "src/printing/print-engine.js",
+      "sha256": "88651ace54c644c43dd3696a91c102ed975aade5b7c7b2ccce42b20c66c451dc"
+    },
+    {
+      "path": "src/printing/printer-profile-store.js",
+      "sha256": "2cf251fd86b68fbd6b1782075d57eb2c169c7ebecce0c1ae719d8d06be194c11"
+    },
+    {
+      "path": "src/printing/printer-target.js",
+      "sha256": "c49f3a14d657f4f1027f543e1cf8e763b59485383c6bc19fb66aa7daec5c8d9f"
+    },
+    {
+      "path": "src/privacy-store.js",
+      "sha256": "4edc5ad215a597189f5175d040c1d543edd018919411ee155d6b2ee6c031854e"
+    },
+    {
+      "path": "src/renderer.js",
+      "sha256": "05539a5bf950f8dc494aabf73eb58c4e366ddded3f4e0036c6f679178c192b15"
+    },
+    {
+      "path": "src/repositories/PrinterProfileRepository.js",
+      "sha256": "78be67548c3cf76440f2ab842a987ce95dc1d47840ddb7534874ca4d857767c4"
+    },
+    {
+      "path": "src/security/ipc-trust.js",
+      "sha256": "5bdf1039590ab874a43fda4a3693258a72a52dc3e504183b7dd6b8a98d810156"
+    },
+    {
+      "path": "src/services/AdminService.js",
+      "sha256": "7c7768039408f5c6d32cbc63f5ae4287ef5c67076ab1c4753a2a9e1c9400480b"
+    },
+    {
+      "path": "src/services/BackupService.js",
+      "sha256": "a8b1e58221b16ccefd7541d12256eb6070e2e72a460f995e9f72b9b5db67a650"
+    },
+    {
+      "path": "src/services/CustomerHistoryService.js",
+      "sha256": "f86b3b558bed30432166f84bb46e8ef01006eb972ae4265c752f9c48a988745e"
+    },
+    {
+      "path": "src/services/CustomerService.js",
+      "sha256": "0ef655237e4c27b6cd4b043ccf62b436822372a7d3e8facba052b35ad4e454e2"
+    },
+    {
+      "path": "src/services/JobService.js",
+      "sha256": "63bf820d2d71614e942c04ddbe52088653f9cbf17c7bfd1dbb63cc0f47d2608c"
+    },
+    {
+      "path": "src/services/LayoutService.js",
+      "sha256": "923feb5ccbb747810df052d2a6b71a2cb10151b4345b523b453c92cd3ee6b9a6"
+    },
+    {
+      "path": "src/services/PhotoProcessingService.js",
+      "sha256": "ad44f187aca606ebc5fcb170c12c4f4a98d855c9117a8978cdb06da1ced33068"
+    },
+    {
+      "path": "src/services/PhotoVaultService.js",
+      "sha256": "685dc80b47a7211818d0e9ed2b6fa3a3379eb676544b4d85ba098c494370a9cc"
+    },
+    {
+      "path": "src/services/PrintingService.js",
+      "sha256": "d62ed43c9257aae9705d41c152a30a476424d8bf1ef8e393aff2275324713f58"
+    },
+    {
+      "path": "src/services/PrivacyOperationsService.js",
+      "sha256": "d437c77450721b555660ce99f2482ee3e32ecf3c5509cddc04de1a0c697b29ee"
+    },
+    {
+      "path": "src/services/PrivacyService.js",
+      "sha256": "b822efaa0c8dce9374ddab83d7e6197dfbad2197d3771d2efffdb194029cd3f4"
+    },
+    {
+      "path": "src/services/RendererComputeService.js",
+      "sha256": "4c820148a6df38fe230bf1d016188fb3b1ca76739039f2c0f3ee7095bd287c48"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "db88008c6a3b73890d2aa52f38096da18c94f766de7d45feaca6b6b3b8b548f6"
+    },
+    {
+      "path": "src/ui/package-builder.js",
+      "sha256": "323cfd6b75ddef7a8e26107e4ba3e87d55eb236965c5623ba6c5d88b121d1dbd"
+    },
+    {
+      "path": "src/ui.css",
+      "sha256": "eb51f2cd63bc3223ab4e52fa6e35c775b6e6143eec85315ba65b9f399dfda81a"
+    }
+  ],
+  "allowedChanges": [
+    {
+      "path": "src/main.js",
+      "required": true,
+      "reason": "Retains v0.12.78 isolated automation userData and adds trusted release metadata IPC."
+    },
+    {
+      "path": "src/preload.js",
+      "required": true,
+      "reason": "Exposes narrow trusted release metadata IPC to the sandboxed renderer."
+    },
+    {
+      "path": "src/renderer.js",
+      "required": true,
+      "reason": "Consumes authoritative release metadata and removes stale restore-version wording."
+    },
+    {
+      "path": "src/index.html",
+      "required": true,
+      "reason": "Replaces stale version-specific restore notice with version-neutral wording."
+    },
+    {
+      "path": "src/services/BackupService.js",
+      "required": true,
+      "reason": "Makes validation-only restore status version-neutral so later releases cannot display stale version text."
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "release": "0.13.4",
+  "suite": "Controlled seven-case real-photo calibration rerun",
+  "generatedAt": "2026-10-09T14:16:53.748Z",
+  "note": "Non-resolution cases use normalized source dimensions so the resolution gate does not mask the intended quality variable. AI-UAT-004 uses the native low-resolution input. A synthetic valid detector face box is supplied so engine-level face-region metrics can be exercised; actual Windows Step 2/YuNet UAT remains a promotion gate.",
+  "repeatPolicy": "Each case is evaluated 10 times. PASS requires the intended classification and byte-equivalent compact engine output across all 10 runs.",
+  "passCount": 7,
+  "total": 7,
+  "status": "PASS",
+  "results": [
+    {
+      "id": "AI-UAT-000",
+      "name": "AI-UAT-000_Original-Reference.png",
+      "inputMode": "normalized-to-isolate-quality-variable",
+      "expected": "READY",
+      "status": "READY",
+      "score": 100,
+      "issues": [],
+      "checks": {
+        "resolution": "PASS",
+        "exposure": "PASS",
+        "contrast": "PASS",
+        "sharpness": "PASS",
+        "lighting": "PASS",
+        "face": "PASS",
+        "eyes": "PASS",
+        "framing": "PASS"
+      },
+      "metrics": {
+        "meanLuma": 81.75,
+        "shadowClipRatio": 0.0041,
+        "highlightClipRatio": 0,
+        "dynamicRange": 166.68,
+        "contrastStdDev": 48.61,
+        "laplacianVariance": 790.63,
+        "normalizedDetail": 4.74,
+        "face": {
+          "meanLuma": 131.09,
+          "bright235Ratio": 0,
+          "highlightClip247Ratio": 0,
+          "temperatureSideDelta": 0.153,
+          "lumaSideDelta": 5.45
+        }
+      },
+      "sourcePixels": {
+        "width": 1200,
+        "height": 1085
+      },
+      "repeatRuns": 10,
+      "repeatStable": true,
+      "pass": true
+    },
+    {
+      "id": "AI-UAT-001",
+      "name": "AI-UAT-001_Soft-Blurred.png",
+      "inputMode": "normalized-to-isolate-quality-variable",
+      "expected": "REVIEW",
+      "status": "REVIEW",
+      "score": 80,
+      "issues": [
+        "The photo may be soft or blurred; inspect eyes and facial detail at 100%."
+      ],
+      "checks": {
+        "resolution": "PASS",
+        "exposure": "PASS",
+        "contrast": "PASS",
+        "sharpness": "REVIEW",
+        "lighting": "PASS",
+        "face": "PASS",
+        "eyes": "PASS",
+        "framing": "PASS"
+      },
+      "metrics": {
+        "meanLuma": 81.25,
+        "shadowClipRatio": 0.0018,
+        "highlightClipRatio": 0,
+        "dynamicRange": 155.29,
+        "contrastStdDev": 45.82,
+        "laplacianVariance": 235.32,
+        "normalizedDetail": 1.52,
+        "face": {
+          "meanLuma": 129.13,
+          "bright235Ratio": 0,
+          "highlightClip247Ratio": 0,
+          "temperatureSideDelta": 0.105,
+          "lumaSideDelta": 13.57
+        }
+      },
+      "sourcePixels": {
+        "width": 1200,
+        "height": 1102
+      },
+      "repeatRuns": 10,
+      "repeatStable": true,
+      "pass": true
+    },
+    {
+      "id": "AI-UAT-002",
+      "name": "AI-UAT-002_Dark-Gloomy.png",
+      "inputMode": "normalized-to-isolate-quality-variable",
+      "expected": "REVIEW",
+      "status": "REVIEW",
+      "score": 70,
+      "issues": [
+        "Exposure or highlight/shadow clipping needs review.",
+        "The photo has limited tonal separation; review lighting and contrast."
+      ],
+      "checks": {
+        "resolution": "PASS",
+        "exposure": "REVIEW",
+        "contrast": "REVIEW",
+        "sharpness": "PASS",
+        "lighting": "PASS",
+        "face": "PASS",
+        "eyes": "PASS",
+        "framing": "PASS"
+      },
+      "metrics": {
+        "meanLuma": 26.77,
+        "shadowClipRatio": 0.1307,
+        "highlightClipRatio": 0,
+        "dynamicRange": 78.43,
+        "contrastStdDev": 23.57,
+        "laplacianVariance": 195.43,
+        "normalizedDetail": 2.49,
+        "face": {
+          "meanLuma": 50.53,
+          "bright235Ratio": 0,
+          "highlightClip247Ratio": 0,
+          "temperatureSideDelta": 0.057,
+          "lumaSideDelta": 27.15
+        }
+      },
+      "sourcePixels": {
+        "width": 1200,
+        "height": 1085
+      },
+      "repeatRuns": 10,
+      "repeatStable": true,
+      "pass": true
+    },
+    {
+      "id": "AI-UAT-003",
+      "name": "AI-UAT-003_Bright-Overexposed.png",
+      "inputMode": "normalized-to-isolate-quality-variable",
+      "expected": "REVIEW",
+      "status": "REVIEW",
+      "score": 80,
+      "issues": [
+        "Facial highlights appear overexposed; reduce frontal light or retake before printing."
+      ],
+      "checks": {
+        "resolution": "PASS",
+        "exposure": "REVIEW",
+        "contrast": "PASS",
+        "sharpness": "PASS",
+        "lighting": "PASS",
+        "face": "PASS",
+        "eyes": "PASS",
+        "framing": "PASS"
+      },
+      "metrics": {
+        "meanLuma": 172.17,
+        "shadowClipRatio": 0.0004,
+        "highlightClipRatio": 0.0548,
+        "dynamicRange": 185.67,
+        "contrastStdDev": 55.43,
+        "laplacianVariance": 1104.78,
+        "normalizedDetail": 5.95,
+        "face": {
+          "meanLuma": 220.6,
+          "bright235Ratio": 0.3448,
+          "highlightClip247Ratio": 0.1763,
+          "temperatureSideDelta": 0.08,
+          "lumaSideDelta": 11.69
+        }
+      },
+      "sourcePixels": {
+        "width": 1017,
+        "height": 1200
+      },
+      "repeatRuns": 10,
+      "repeatStable": true,
+      "pass": true
+    },
+    {
+      "id": "AI-UAT-004",
+      "name": "AI-UAT-004_Low-Resolution.png",
+      "inputMode": "native-low-resolution",
+      "expected": "REVIEW",
+      "status": "REVIEW",
+      "score": 80,
+      "issues": [
+        "Resolution is below the current 300-DPI template target."
+      ],
+      "checks": {
+        "resolution": "REVIEW",
+        "exposure": "PASS",
+        "contrast": "PASS",
+        "sharpness": "PASS",
+        "lighting": "PASS",
+        "face": "PASS",
+        "eyes": "PASS",
+        "framing": "PASS"
+      },
+      "metrics": {
+        "meanLuma": 97.29,
+        "shadowClipRatio": 0.0044,
+        "highlightClipRatio": 0,
+        "dynamicRange": 166.15,
+        "contrastStdDev": 50,
+        "laplacianVariance": 498.01,
+        "normalizedDetail": 3,
+        "face": {
+          "meanLuma": 152.21,
+          "bright235Ratio": 0,
+          "highlightClip247Ratio": 0,
+          "temperatureSideDelta": 0.062,
+          "lumaSideDelta": 31.17
+        }
+      },
+      "sourcePixels": {
+        "width": 374,
+        "height": 445
+      },
+      "repeatRuns": 10,
+      "repeatStable": true,
+      "pass": true
+    },
+    {
+      "id": "AI-UAT-005",
+      "name": "AI-UAT-005_Glasses.png",
+      "inputMode": "normalized-to-isolate-quality-variable",
+      "expected": "READY",
+      "status": "READY",
+      "score": 100,
+      "issues": [],
+      "checks": {
+        "resolution": "PASS",
+        "exposure": "PASS",
+        "contrast": "PASS",
+        "sharpness": "PASS",
+        "lighting": "PASS",
+        "face": "PASS",
+        "eyes": "PASS",
+        "framing": "PASS"
+      },
+      "metrics": {
+        "meanLuma": 81.29,
+        "shadowClipRatio": 0.0123,
+        "highlightClipRatio": 0,
+        "dynamicRange": 178.31,
+        "contrastStdDev": 54.93,
+        "laplacianVariance": 967.38,
+        "normalizedDetail": 5.43,
+        "face": {
+          "meanLuma": 143.44,
+          "bright235Ratio": 0,
+          "highlightClip247Ratio": 0,
+          "temperatureSideDelta": 0.065,
+          "lumaSideDelta": 31.46
+        }
+      },
+      "sourcePixels": {
+        "width": 1014,
+        "height": 1200
+      },
+      "repeatRuns": 10,
+      "repeatStable": true,
+      "pass": true
+    },
+    {
+      "id": "AI-UAT-006",
+      "name": "AI-UAT-006_Difficult-Mixed-Lighting.png",
+      "inputMode": "normalized-to-isolate-quality-variable",
+      "expected": "REVIEW",
+      "status": "REVIEW",
+      "score": 90,
+      "issues": [
+        "Warm/cool lighting is uneven across the face; use more neutral, balanced illumination or retake."
+      ],
+      "checks": {
+        "resolution": "PASS",
+        "exposure": "PASS",
+        "contrast": "PASS",
+        "sharpness": "PASS",
+        "lighting": "REVIEW",
+        "face": "PASS",
+        "eyes": "PASS",
+        "framing": "PASS"
+      },
+      "metrics": {
+        "meanLuma": 64.57,
+        "shadowClipRatio": 0.0182,
+        "highlightClipRatio": 0,
+        "dynamicRange": 148.3,
+        "contrastStdDev": 46.18,
+        "laplacianVariance": 692.67,
+        "normalizedDetail": 4.67,
+        "face": {
+          "meanLuma": 116.71,
+          "bright235Ratio": 0,
+          "highlightClip247Ratio": 0,
+          "temperatureSideDelta": 0.308,
+          "lumaSideDelta": 28.08
+        }
+      },
+      "sourcePixels": {
+        "width": 1003,
+        "height": 1200
+      },
+      "repeatRuns": 10,
+      "repeatStable": true,
+      "pass": true
+    }
+  ]
+}

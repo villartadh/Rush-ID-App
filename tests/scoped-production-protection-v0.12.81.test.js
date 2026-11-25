@@ -1,0 +1,10 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/ldc/protected-baseline-v0.12.80.json'), 'utf8'));
+assert.strictEqual(manifest.acceptedBaseline, '0.12.80');
+assert.strictEqual(manifest.fileCount, 63);
+assert.strictEqual(manifest.allowedChanges.length, 4);
+assert.deepStrictEqual(manifest.allowedChanges.map(x=>x.path).sort(), ['src/diagnostics/monitor.js','src/index.html','src/main.js','src/ui.css'].sort());
+console.log('PASS v0.12.81 historical production-protection contract: v0.12.80 baseline and four carried App Status paths remain recorded immutably; live source protection belongs to the current accepted baseline.');

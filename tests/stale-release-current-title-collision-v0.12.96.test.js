@@ -1,0 +1,17 @@
+const assert=require('assert');
+const path=require('path');
+const R=path.resolve(__dirname,'..');
+const {parseReleaseIdentity,effectiveForbiddenValues,findStaleReleaseText}=require(path.join(R,'tools/ldc/automation/stale-release-guard.js'));
+const repeated='Accepted Baseline Promotion + Release Metadata Synchronization';
+const current=`v0.12.95 — ${repeated}`;
+const values=['v0.12.91',repeated,'v0.12.94','Layout Engine Numeric Placement Hardening'];
+const id=parseReleaseIdentity(current);
+assert.strictEqual(id.versionToken,'v0.12.95'); assert.strictEqual(id.title,repeated);
+const effective=effectiveForbiddenValues(values,current);
+assert(!effective.includes(repeated),'current legitimate title must be excluded from stale checks');
+assert(effective.includes('v0.12.91') && effective.includes('v0.12.94'));
+const body=`Rush ID Maker ${current} Ready`;
+assert.strictEqual(findStaleReleaseText(body,values,current),null,'current reused title must not false-fail');
+assert.strictEqual(findStaleReleaseText(body+' v0.12.91',values,current),'v0.12.91','real stale version must still fail');
+assert.strictEqual(findStaleReleaseText(body+' Layout Engine Numeric Placement Hardening',values,current),'Layout Engine Numeric Placement Hardening','real stale old title must still fail');
+console.log('PASS v0.12.96 stale-release guard allows the exact current reused title while retaining real stale-version/title detection.');

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.116",
+  "status": "PASS",
+  "command": "npm run test:v0.12.116",
+  "contracts": [
+    "SETTINGS-116-001",
+    "SCALE-116-001",
+    "BASELINE-116-001",
+    "PKG-116-001"
+  ],
+  "sourceProtection": "PASS 60 unchanged + 3 authorized + 0 failures"
+}

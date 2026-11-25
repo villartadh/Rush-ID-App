@@ -1,0 +1,14 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');
+const R=path.resolve(__dirname,'..');
+const source=fs.readFileSync(path.join(R,'tools/ldc/automation/display-scale-smoke-runner.js'),'utf8');
+const marker='// Preserve the accepted v0.12.86 Print readiness scaling contract as a secondary fixture.';
+const secondary=source.split(marker)[1]||'';
+assert(secondary.includes("typeof window.enterWorkflowStep !== 'function'"));
+assert(secondary.includes("window.enterWorkflowStep(4, { allowLocked: true })"));
+assert(secondary.includes("document.body.dataset.workflowStep !== '4'"));
+assert(secondary.includes("SCALING_SECONDARY_STEP4_PANEL_NOT_CURRENT"));
+assert(secondary.includes("fixture-step4-body-state"));
+assert(secondary.includes("fixture-step4-panel-not-current"));
+assert(!secondary.includes("steps.forEach((step) => { step.classList.remove('current'); step.classList.add('locked'); });"));
+assert(!secondary.includes("printStep.classList.remove('locked')"));
+console.log('PASS SCALE-110-001: secondary Print-readiness scaling fixture routes through enterWorkflowStep(4, allowLocked) and verifies authoritative Step 4 state.');

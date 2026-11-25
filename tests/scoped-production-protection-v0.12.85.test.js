@@ -1,0 +1,4 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path'); const ROOT=path.resolve(__dirname,'..');
+const historical=JSON.parse(fs.readFileSync(path.join(ROOT,'SOURCE-MANIFEST-v0.12.85.json'),'utf8')); const baseline=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/ldc/protected-baseline-v0.12.84.json'),'utf8')); const accepted=new Map(baseline.files.map(x=>[x.path,x.sha256])); const src=historical.files.filter(x=>x.path.startsWith('src/'));
+assert.strictEqual(baseline.acceptedBaseline,'0.12.84'); assert.strictEqual(src.length,63,'historical v0.12.85 must record all 63 production src files'); for(const item of src) assert.strictEqual(item.sha256,accepted.get(item.path),`historical v0.12.85 production hash drift: ${item.path}`);
+console.log('PASS v0.12.85 historical production protection: its source manifest proves all 63 production files exactly matched accepted v0.12.84, independent of later authorized changes.');

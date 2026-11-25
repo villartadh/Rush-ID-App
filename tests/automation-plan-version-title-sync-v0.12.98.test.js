@@ -1,0 +1,11 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');
+const R=path.resolve(__dirname,'..');
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.12.98.json'),'utf8'));
+const registry=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/registry-v0.12.98.json'),'utf8'));
+assert.strictEqual(plan.release,'0.12.98');
+assert.strictEqual(plan.steps.find(x=>x.id==='AUTO-002').value,'v0.12.98 — History/Reprint Reliability & Separation');
+assert(plan.steps.some(x=>x.id==='AUTO-RPR-001'&&x.action==='historyReprintRegression'));
+assert.strictEqual(registry.acceptedBaseline,'0.12.97');
+assert.strictEqual(registry.requiredTestIds.length,35);
+assert(fs.existsSync(path.join(R,'docs/releases/v0.12.98/REJECTION-RECORD-v0.12.98.md')));
+console.log('PASS historical v0.12.98 automation plan/registry + rejection record preserved.');

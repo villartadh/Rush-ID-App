@@ -1,0 +1,12 @@
+const assert=require('assert'); const fs=require('fs'); const path=require('path'); const ROOT=path.resolve(__dirname,'..');
+const css=fs.readFileSync(path.join(ROOT,'src/ui.css'),'utf8'); const renderer=fs.readFileSync(path.join(ROOT,'src/renderer.js'),'utf8'); const html=fs.readFileSync(path.join(ROOT,'src/index.html'),'utf8'); const scaleRunner=fs.readFileSync(path.join(ROOT,'tools/ldc/automation/display-scale-smoke-runner.js'),'utf8');
+assert(html.includes('id="printReadinessPanel"')); assert(html.includes('class="actualSizeBadge"')); assert(html.includes('id="printValidation"'));
+assert(css.includes('#printReadinessPanel .printStatusHeader { min-width: 0; padding: 0; border: 0; background: transparent; }'),'readiness header must no longer render as a competing blue sub-card');
+assert(css.includes('#printReadinessPanel .printValidation.ok { padding: 0; border: 0;'),'ready validation must be a compact status, not a second large green card');
+assert(css.includes('justify-items: end'),'wide layout should align compact readiness metadata cleanly');
+assert(css.includes('#printReadinessPanel .printStatusBody { justify-items: start; }'),'narrow/scaled layout must stack and left-align safely');
+assert(css.includes('text-align: left'),'narrow/scaled status text must remain readable');
+assert(renderer.includes("Ready to print · ${layout.sheets.length} sheet(s)."),'ready message must be concise instead of repeating raster/DPI/scale already shown elsewhere');
+assert(renderer.includes('const dpi = 300;') && renderer.includes('width: 6 * dpi, height: 4 * dpi'),'4x6/300-DPI raster contract must remain present');
+assert(scaleRunner.includes("fixture: 'print-readiness-ready-state'") && scaleRunner.includes("'printReadinessPanel'") && scaleRunner.includes('readiness-ready-background-not-transparent'),'native scaling gate must measure and capture the revised Print readiness surface at every target');
+console.log('PASS v0.12.86 Print readiness layout: unified strip, compact ready state, responsive stacking, and unchanged 4x6/300-DPI raster contract.');

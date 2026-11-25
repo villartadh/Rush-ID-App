@@ -1,0 +1,5 @@
+const assert=require('assert');const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..');
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.12.120.json'),'utf8'));const reg=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/registry-v0.12.120.json'),'utf8'));const man=JSON.parse(fs.readFileSync(path.join(R,'SOURCE-MANIFEST-v0.12.120.json'),'utf8'));const rej=fs.readFileSync(path.join(R,'docs/releases/v0.12.120/REJECTION-RECORD-v0.12.120.md'),'utf8');
+assert.strictEqual(plan.release,'0.12.120');assert.strictEqual(reg.release,'0.12.120');assert.strictEqual(reg.acceptedBaseline,'0.12.119');assert.strictEqual(man.release,'0.12.120');
+for(const token of ['REJECTED / NOT ACCEPTED','LDC-20261005010939-B795F4','LDC-20261005011049-0F70DE','Unsupported automation action: assertHidden','102 files','954 files']) assert(rej.includes(token),`v0.12.120 rejection record missing ${token}`);
+console.log('PASS HIST-120-121: archived v0.12.120 scaling PASS and One-Click assertHidden action rejection are preserved without pinning live v0.12.121 state.');

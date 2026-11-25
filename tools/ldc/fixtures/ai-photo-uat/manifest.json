@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "rush-id-maker-ai-photo-uat-v1",
+  "releaseIntroduced": "0.13.5",
+  "purpose": "Automatic Step 2/YuNet representative-photo acceptance suite for Advanced AI Phase 1.",
+  "fixturePolicy": "Non-low-resolution portraits are resolution-normalized above the 600x600 template minimum without quality correction; AI-UAT-004 intentionally retains low native resolution.",
+  "cases": [
+    {
+      "id": "AI-UAT-000",
+      "file": "AI-UAT-000_Original-Reference.png",
+      "label": "Original / Reference",
+      "expectedStatus": "READY",
+      "expectedIssueContains": null,
+      "repeats": 2,
+      "bytes": 1059470,
+      "sha256": "cb2c8d64d596b30f578d5f4b77005a5b2bc40eee3247d3570aa5f259618a8dfc"
+    },
+    {
+      "id": "AI-UAT-001",
+      "file": "AI-UAT-001_Soft-Blurred.png",
+      "label": "Soft / Blurred",
+      "expectedStatus": "REVIEW",
+      "expectedIssueContains": "soft or blurred",
+      "repeats": 1,
+      "bytes": 544044,
+      "sha256": "0c37bde2d449116bd2031036d85e92871b04276f4d6d46746ed510b88aa3573a"
+    },
+    {
+      "id": "AI-UAT-002",
+      "file": "AI-UAT-002_Dark-Gloomy.png",
+      "label": "Dark / Gloomy",
+      "expectedStatus": "REVIEW",
+      "expectedIssueContains": "Exposure or highlight/shadow clipping",
+      "repeats": 1,
+      "bytes": 809174,
+      "sha256": "756878daa6bc91dc311a5138091f7d4db759d5082881bfeb3b652115c822fecd"
+    },
+    {
+      "id": "AI-UAT-003",
+      "file": "AI-UAT-003_Bright-Overexposed.png",
+      "label": "Bright / Overexposed",
+      "expectedStatus": "REVIEW",
+      "expectedIssueContains": "Facial highlights appear overexposed",
+      "repeats": 1,
+      "bytes": 1002197,
+      "sha256": "48ea32ecb809d5a63ce201cc58dfeaebdf46c495ae0baabfecb915c72791a3d4"
+    },
+    {
+      "id": "AI-UAT-004",
+      "file": "AI-UAT-004_Low-Resolution.png",
+      "label": "Low Resolution",
+      "expectedStatus": "REVIEW",
+      "expectedIssueContains": "Resolution is below",
+      "repeats": 1,
+      "bytes": 186670,
+      "sha256": "739dcb5ba169f99900c1d23fc9c0b759bfa437698b3cf59cb7a2fdcdf9b6bbda"
+    },
+    {
+      "id": "AI-UAT-005",
+      "file": "AI-UAT-005_Glasses.png",
+      "label": "Glasses / Clear Eyewear",
+      "expectedStatus": "READY",
+      "expectedIssueContains": null,
+      "repeats": 1,
+      "bytes": 988787,
+      "sha256": "797220c9037fece0b59250357d3e69c67fa1ca8c5b90a1e7e65f44faa605a204"
+    },
+    {
+      "id": "AI-UAT-006",
+      "file": "AI-UAT-006_Difficult-Mixed-Lighting.png",
+      "label": "Difficult / Mixed Lighting",
+      "expectedStatus": "REVIEW",
+      "expectedIssueContains": "Warm/cool lighting is uneven",
+      "repeats": 1,
+      "bytes": 1010766,
+      "sha256": "623f2fae5ffcae4f70fa0cd36f9e2638f7eae422e12fa6e4a680087a0e7db2a0"
+    }
+  ],
+  "acceptance": {
+    "allCasesMustMatchExpectedStatus": true,
+    "faceDetectionRequiredForEveryCase": true,
+    "expectedIssueTextRequiredWhenSpecified": true,
+    "originalRepeatMustBeStable": true,
+    "glassesMustNotFailSolelyForEyewear": true
+  }
+}

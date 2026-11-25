@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "release": "0.13.1",
+  "status": "PASS",
+  "command": "npm run test:v0.13.1",
+  "contracts": [
+    "AIQUAL-130-001",
+    "AIQUAL-130-002",
+    "SCALE-130-001",
+    "REG-131-001",
+    "BASELINE-131-001",
+    "PKG-131-001"
+  ],
+  "registryRequiredIds": 92,
+  "registryCommands": 41
+}

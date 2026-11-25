@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "release": "0.12.119",
+  "status": "PASS",
+  "command": "npm run test:v0.12.119",
+  "contracts": [
+    "HISTORYUI-LIVE",
+    "SETTINGS-LIVE",
+    "REG-119-001",
+    "BASELINE-119-001",
+    "PKG-119-001",
+    "SCALE-117-001",
+    "SCALE-116-001",
+    "SCALE-113-001",
+    "BOOT-112-001",
+    "SCALE-111-001",
+    "SCALE-109-001",
+    "SCALE-108-001",
+    "SCALE-108-002",
+    "SCALE-107-001",
+    "SCALE-107-002",
+    "SCALE-107-003"
+  ],
+  "productionProtection": {
+    "baseline": "0.12.116",
+    "unchanged": 60,
+    "authorized": 3,
+    "failures": 0
+  },
+  "note": "Live History/Reprint and Settings/Admin behavior contracts are package-version independent; release identity remains in dedicated v0.12.119 metadata tests."
+}

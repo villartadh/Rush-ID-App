@@ -1,0 +1,13 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const guide = fs.readFileSync(path.join(root, 'docs', 'history', 'ldc', 'LDC-v0.12.76.md'), 'utf8');
+const gate = fs.readFileSync(path.join(root, 'tools', 'ldc', 'lib', 'gate-runner.js'), 'utf8');
+assert(guide.includes('Candidate: v0.12.76'));
+assert(guide.includes('Accepted rollback baseline: v0.12.75'));
+assert(guide.includes('only the six authorized backup-readiness paths'));
+assert(gate.includes('v0.12.76 backup service regression'));
+assert(gate.includes('v0.12.76 backup UI contract'));
+assert(gate.includes('v0.12.76 scoped production protection'));
+console.log('PASS: v0.12.76 historical LDC record preserves the accepted v0.12.75 baseline and backup-readiness verification contract');

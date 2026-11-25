@@ -1,0 +1,11 @@
+const assert=require("assert");
+const {evaluateFramingQuality}=require("../src/photo/framing-quality");
+const face={x:.35,y:.22,width:.30,height:.30};
+const crop={x:0,y:0,width:1147,height:1147};
+const q=evaluateFramingQuality(1147,1371,crop,face,.39,.40,2,2,300);
+assert.ok(q.score>=0&&q.score<=100); assert.equal(q.contained,true); assert.ok(["PASS","CHECK","ADJUST"].includes(q.status));
+const bad=evaluateFramingQuality(1147,1371,{x:500,y:900,width:400,height:400},face,.39,.40,2,2,300);
+assert.equal(bad.contained,false); assert.equal(bad.status,"ADJUST"); assert.ok(bad.issues.some(x=>x.includes("outside the crop")));
+const lowRes=evaluateFramingQuality(600,600,{x:0,y:0,width:600,height:600},face,.39,.40,3,3,300);
+assert.equal(lowRes.resolutionOk,false);
+console.log("PASS: framing quality tests");

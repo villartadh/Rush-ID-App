@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "planId": "rush-id-maker-v0.12.86-operator-status-dedup-print-readiness-layout",
+  "release": "0.12.86",
+  "driver": "playwright-core/electron",
+  "purpose": "Deterministic Electron UI journey + 6x4 Print-to-PDF proof; v0.12.86 coalesces adjacent duplicate routine operator activity and refines the visible Print readiness strip without changing raster, DPI, physical dimensions or printer handoff.",
+  "privacy": {
+    "customerData": "not-used",
+    "printableKeys": "redacted",
+    "typedValues": "not-captured",
+    "clipboard": "not-captured",
+    "visualEvidence": "captured-in-isolated-test-session; operator-review-required-before-support-archive"
+  },
+  "steps": [
+    {
+      "id": "AUTO-001",
+      "name": "Application window opens",
+      "action": "assertVisible",
+      "selector": "body"
+    },
+    {
+      "id": "AUTO-002",
+      "name": "Version and release title match candidate exactly",
+      "action": "assertText",
+      "selector": "#appVersionLabel",
+      "value": "v0.12.86 — Operator Status Deduplication + Print Readiness Layout Refinement"
+    },
+    {
+      "id": "AUTO-002B",
+      "name": "Live application UI contains no stale release wording",
+      "action": "assertTextNotContainsAny",
+      "selector": "body",
+      "values": [
+        "v0.12.76",
+        "v0.12.77",
+        "Backup & Update Readiness — Safe Backup + Validation",
+        "Backup Validation Path + Evidence Metadata + Settings UI Hotfix",
+        "v0.12.79",
+        "Release Metadata Synchronization + Automatic Test Gate Hardening",
+        "v0.12.80",
+        "Automated Print-to-PDF Regression Foundation",
+        "v0.12.81",
+        "Evidence Status Reconciliation + Operator-Friendly Diagnostics",
+        "v0.12.83",
+        "Automated Windows Display Scaling Gate + Restore Guardian",
+        "v0.12.84",
+        "Windows Settings UIA Discovery + Restore Truthfulness Hotfix",
+        "v0.12.85",
+        "Accepted Baseline Promotion + Release Metadata Synchronization"
+      ]
+    },
+    {
+      "id": "AUTO-003",
+      "name": "Step 1 is visible",
+      "action": "assertText",
+      "selector": ".workflowStep.current h2",
+      "value": "Choose a photo"
+    },
+    {
+      "id": "AUTO-004",
+      "name": "Standard mode activates",
+      "action": "clickAssertAttribute",
+      "selector": "#standardMode",
+      "attribute": "aria-pressed",
+      "value": "true"
+    },
+    {
+      "id": "AUTO-005",
+      "name": "Advanced mode activates",
+      "action": "clickAssertAttribute",
+      "selector": "#advancedMode",
+      "attribute": "aria-pressed",
+      "value": "true"
+    },
+    {
+      "id": "AUTO-006",
+      "name": "Rush mode restores",
+      "action": "clickAssertAttribute",
+      "selector": "#rushMode",
+      "attribute": "aria-pressed",
+      "value": "true"
+    },
+    {
+      "id": "AUTO-007",
+      "name": "Settings opens",
+      "action": "clickAssertVisible",
+      "selector": "#settingsOpen",
+      "target": "#settingsDrawer"
+    },
+    {
+      "id": "AUTO-008",
+      "name": "Backup disclosure expands",
+      "action": "clickAssertAttribute",
+      "selector": ".backupDetails > summary",
+      "target": ".backupDetails",
+      "attribute": "open",
+      "value": ""
+    },
+    {
+      "id": "AUTO-009",
+      "name": "Backup title is structurally separate",
+      "action": "assertText",
+      "selector": ".backupDetails > summary b",
+      "value": "Backup & recovery"
+    },
+    {
+      "id": "AUTO-010",
+      "name": "Backup helper is structurally separate",
+      "action": "assertText",
+      "selector": ".backupDetails > summary small",
+      "value": "Create and verify a local update-safety backup"
+    },
+    {
+      "id": "AUTO-010B",
+      "name": "Restore notice is version-neutral",
+      "action": "assertTextContains",
+      "selector": ".backupDetails .privacyPanel .small:last-child",
+      "value": "Restore is intentionally disabled until a separately accepted restore release."
+    },
+    {
+      "id": "AUTO-011",
+      "name": "Expanded Settings screenshot",
+      "action": "screenshot",
+      "nameHint": "settings-backup-expanded"
+    },
+    {
+      "id": "AUTO-012",
+      "name": "Escape closes Settings",
+      "action": "pressAssertHidden",
+      "key": "Escape",
+      "selector": "#settingsDrawer"
+    },
+    {
+      "id": "AUTO-013",
+      "name": "Settings focus returns to opener",
+      "action": "assertFocused",
+      "selector": "#settingsOpen"
+    },
+    {
+      "id": "AUTO-014",
+      "name": "Diagnostic Monitor expands",
+      "action": "clickAssertVisible",
+      "selector": "#toggleDiagnostics",
+      "target": "#monitorBody"
+    },
+    {
+      "id": "AUTO-014A",
+      "name": "Operator status uses plain-language hierarchy",
+      "action": "assertText",
+      "selector": "#monitorBody .operatorStatusCard:nth-child(1) span",
+      "value": "Current status"
+    },
+    {
+      "id": "AUTO-014B",
+      "name": "Operator guidance explains what is happening",
+      "action": "assertText",
+      "selector": "#monitorBody .operatorStatusCard:nth-child(2) span",
+      "value": "What is happening"
+    },
+    {
+      "id": "AUTO-014C",
+      "name": "Operator guidance explains next action",
+      "action": "assertText",
+      "selector": "#monitorBody .operatorStatusCard:nth-child(3) span",
+      "value": "What you should do"
+    },
+    {
+      "id": "AUTO-014D",
+      "name": "Technical detail is reserved for archived reports",
+      "action": "assertTextContains",
+      "selector": ".monitorActivityHead span",
+      "value": "Technical details are captured automatically for archived support reports."
+    },
+    {
+      "id": "AUTO-014E",
+      "name": "Raw technical controls are hidden from normal monitor",
+      "action": "assertTextNotContainsAny",
+      "selector": "#monitorBody",
+      "values": [
+        "Open log folder",
+        "Auto-scroll",
+        "Copy All",
+        "Save / Export Log",
+        "Consolas"
+      ]
+    },
+    {
+      "id": "AUTO-015",
+      "name": "Diagnostic Monitor screenshot",
+      "action": "screenshot",
+      "nameHint": "diagnostic-monitor-expanded"
+    },
+    {
+      "id": "AUTO-016",
+      "name": "Diagnostic Monitor collapses",
+      "action": "clickAssertHidden",
+      "selector": "#toggleDiagnostics",
+      "target": "#monitorBody"
+    },
+    {
+      "id": "AUTO-017",
+      "name": "Narrow viewport remains usable",
+      "action": "resizeAssertNoOverflow",
+      "width": 1040,
+      "height": 760
+    },
+    {
+      "id": "AUTO-018",
+      "name": "Narrow viewport screenshot",
+      "action": "screenshot",
+      "nameHint": "narrow-viewport"
+    },
+    {
+      "id": "AUTO-019",
+      "name": "Primary viewport restored",
+      "action": "resize",
+      "width": 1484,
+      "height": 901
+    },
+    {
+      "id": "AUTO-PDF-001",
+      "name": "Generate and validate 4x6 Print-to-PDF proof",
+      "action": "printPdfRegression"
+    },
+    {
+      "id": "AUTO-020",
+      "name": "Final Step 1 screenshot",
+      "action": "screenshot",
+      "nameHint": "final-step1"
+    }
+  ],
+  "pendingHuman": [
+    "Run the LDC Windows Display Scaling Test: 100% -> 125% -> 150% -> restore original setting. The controller must acquire Settings through desktop-root/focused UI Automation discovery, independently verify Windows scale/DPR, and capture App Status + LDC screenshots at every target.",
+    "Review captured visual evidence locally for operator readability/private pixels before approving a support archive.",
+    "Physical Epson + USB-camera validation remains a separate higher-level hardware gate and is not implied by Print-to-PDF or scaling PASS."
+  ]
+}

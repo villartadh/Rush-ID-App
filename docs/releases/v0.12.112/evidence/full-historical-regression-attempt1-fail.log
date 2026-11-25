@@ -1,0 +1,429 @@
+RUN  [001/145] test:workflow
+Workflow state tests passed.
+PASS [001/145] test:workflow (25 ms)
+RUN  [002/145] test:workflow-ui
+PASS: guided workflow UI contract
+PASS [002/145] test:workflow-ui (24 ms)
+RUN  [003/145] test:layout
+PASS: layout engine smoke tests
+PASS [003/145] test:layout (27 ms)
+RUN  [004/145] test:crop
+PASS: face-safe crop tests
+PASS: portrait face-safe crop regression
+PASS [004/145] test:crop (25 ms)
+RUN  [005/145] test:ui
+PASS: UI/renderer element smoke test
+PASS: responsive workflow and reduced-clutter UI contract
+PASS [005/145] test:ui (51 ms)
+RUN  [006/145] test:face-renderer
+PASS: face-safe renderer integration tests
+PASS [006/145] test:face-renderer (26 ms)
+RUN  [007/145] test:detector
+PASS: local detector contract tests
+PASS [007/145] test:detector (25 ms)
+RUN  [008/145] test:head
+PASS: head positioning tests
+PASS [008/145] test:head (23 ms)
+RUN  [009/145] test:head-renderer
+PASS: head-positioning renderer integration tests
+PASS [009/145] test:head-renderer (26 ms)
+RUN  [010/145] test:detector-stability
+PASS: detector process stability test
+PASS [010/145] test:detector-stability (23 ms)
+RUN  [011/145] test:detector-0.8.7
+PASS: v0.8.7 multi-pass detector contract
+PASS [011/145] test:detector-0.8.7 (23 ms)
+RUN  [012/145] test:quality
+PASS: framing quality tests
+PASS [012/145] test:quality (27 ms)
+RUN  [013/145] test:face-analysis
+PASS: face analysis landmark contract
+PASS [013/145] test:face-analysis (27 ms)
+RUN  [014/145] test:framing-rules
+PASS: framing rules template contract
+PASS [014/145] test:framing-rules (26 ms)
+RUN  [015/145] test:intelligent-framing
+PASS: intelligent framing quality regression
+PASS [015/145] test:intelligent-framing (28 ms)
+RUN  [016/145] test:quality-renderer
+PASS: framing quality renderer integration tests
+PASS [016/145] test:quality-renderer (29 ms)
+RUN  [017/145] test:guides
+PASS: framing guide geometry tests
+PASS [017/145] test:guides (26 ms)
+RUN  [018/145] test:guides-renderer
+PASS: framing guide renderer integration tests
+PASS [018/145] test:guides-renderer (26 ms)
+RUN  [019/145] test:background
+PASS: background removal integration contract
+PASS [019/145] test:background (26 ms)
+RUN  [020/145] test:background-stability
+PASS: background removal process stability test
+PASS [020/145] test:background-stability (27 ms)
+RUN  [021/145] test:background-composite
+PASS: background compositing contract
+PASS [021/145] test:background-composite (50 ms)
+RUN  [022/145] test:background-performance
+PASS: background removal performance configuration
+PASS [022/145] test:background-performance (27 ms)
+RUN  [023/145] test:diagnostics
+PASS: diagnostics integration keeps full background capture while normal UI is operator-friendly
+PASS [023/145] test:diagnostics (27 ms)
+RUN  [024/145] test:detector-0.9.6
+PASS: v0.9.8 face clustering contract
+PASS [024/145] test:detector-0.9.6 (28 ms)
+RUN  [025/145] test:background-refinement
+PASS: v0.9.8 portrait segmentation refinement contract
+PASS [025/145] test:background-refinement (23 ms)
+RUN  [026/145] test:version-sync
+PASS: version synchronization contract
+PASS [026/145] test:version-sync (26 ms)
+RUN  [027/145] test:subject-selection
+PASS: v0.9.8 subject selection and face clustering contract
+PASS [027/145] test:subject-selection (23 ms)
+RUN  [028/145] test:segmentation-quality
+PASS: v0.9.8 segmentation quality contract
+PASS [028/145] test:segmentation-quality (23 ms)
+RUN  [029/145] test:renderer-responsive
+PASS: renderer startup + responsive UI tests
+PASS [029/145] test:renderer-responsive (25 ms)
+RUN  [030/145] test:background-renderer-regression
+PASS: background renderer quality-state regression
+PASS [030/145] test:background-renderer-regression (26 ms)
+RUN  [031/145] test:face-clustering-regression
+PASS: face clustering regression
+PASS [031/145] test:face-clustering-regression (26 ms)
+RUN  [032/145] test:face-clustering-0.9.11
+PASS: v0.9.15 face clustering contract
+PASS [032/145] test:face-clustering-0.9.11 (23 ms)
+RUN  [033/145] test:segmentation-quality-0.9.11
+PASS: v0.9.13 segmentation review/fallback contract
+PASS [033/145] test:segmentation-quality-0.9.11 (24 ms)
+RUN  [034/145] test:local-vision-terminology
+PASS: local vision terminology + segmentation review UI
+PASS [034/145] test:local-vision-terminology (24 ms)
+RUN  [035/145] test:neural-matting
+PASS: v0.9.17 neural matting integration contract
+PASS [035/145] test:neural-matting (24 ms)
+RUN  [036/145] test:renderer-neural-provider
+PASS: v0.9.13 renderer neural-provider integration
+PASS [036/145] test:renderer-neural-provider (25 ms)
+RUN  [037/145] test:face-clustering-0.9.13
+PASS: prior face duplicate suppression contract remains covered
+PASS [037/145] test:face-clustering-0.9.13 (25 ms)
+RUN  [038/145] test:background-preset-0.9.13
+PASS: v0.9.13 background preset color contract
+PASS [038/145] test:background-preset-0.9.13 (26 ms)
+RUN  [039/145] test:face-clustering-v0.9.14
+PASS: legacy v0.9.14 Haar consolidation fallback preserved
+PASS [039/145] test:face-clustering-v0.9.14 (23 ms)
+RUN  [040/145] test:yunet-detector
+PASS: v0.9.17 YuNet face detector contract
+PASS [040/145] test:yunet-detector (24 ms)
+RUN  [041/145] test:face-selection-state
+PASS: v0.9.16 face selection and new-photo state reset contract
+PASS [041/145] test:face-selection-state (25 ms)
+RUN  [042/145] test:photo-orientation
+PASS: v0.9.17 photo orientation contract
+PASS [042/145] test:photo-orientation (25 ms)
+RUN  [043/145] test:realtime-preview
+PASS: realtime preview contract
+PASS [043/145] test:realtime-preview (28 ms)
+RUN  [044/145] test:orientation-preview
+PASS: orientation preview removal contract
+PASS [044/145] test:orientation-preview (26 ms)
+RUN  [045/145] test:process-review
+PASS: v0.10.4 process review gate
+PASS [045/145] test:process-review (28 ms)
+RUN  [046/145] test:combined-package-preview
+PASS: v0.10.4 combined package + print preview workflow contract
+PASS [046/145] test:combined-package-preview (26 ms)
+RUN  [047/145] test:workflow-dependencies
+PASS: v0.10.6 workflow dependency invalidation contract
+PASS [047/145] test:workflow-dependencies (28 ms)
+RUN  [048/145] test:job-session
+PASS: v0.10.18 structured job session
+PASS [048/145] test:job-session (25 ms)
+RUN  [049/145] test:customer-history
+PASS: v0.10.18 persistent customer/job history contract
+PASS [049/145] test:customer-history (25 ms)
+RUN  [050/145] test:layout-retention
+PASS: v0.10.18 layout retention + AI guide toggle contract
+PASS [050/145] test:layout-retention (25 ms)
+RUN  [051/145] test:photo-vault
+PASS: v0.10.18 encrypted photo vault + reprint contract
+PASS [051/145] test:photo-vault (25 ms)
+RUN  [052/145] test:privacy-retention
+PASS: v0.10.18 privacy, retention, deletion, and export contract
+PASS [052/145] test:privacy-retention (25 ms)
+RUN  [053/145] test:renderer-history-handlers
+PASS: v0.10.18 renderer history handler scope contract
+PASS [053/145] test:renderer-history-handlers (25 ms)
+RUN  [054/145] test:admin-security
+PASS: v0.10.18 Administrator PIN security contract
+PASS [054/145] test:admin-security (183 ms)
+RUN  [055/145] test:admin-security-ui
+PASS: v0.10.18 Administrator Security IPC/UI contract
+PASS [055/145] test:admin-security-ui (27 ms)
+RUN  [056/145] test:renderer-admin-modal
+PASS: v0.10.18 renderer admin modal + clipboard contract
+PASS [056/145] test:renderer-admin-modal (24 ms)
+RUN  [057/145] test:renderer-admin-pin-input
+PASS: v0.10.18 Admin PIN input + responsive UI contract
+PASS [057/145] test:renderer-admin-pin-input (25 ms)
+RUN  [058/145] test:admin-lock-unlock-lifecycle
+PASS: v0.10.18 Admin lock/unlock lifecycle
+PASS [058/145] test:admin-lock-unlock-lifecycle (183 ms)
+RUN  [059/145] test:admin-ui-hide
+PASS: v0.10.18 admin PIN fields are hidden by state, not merely disabled
+PASS [059/145] test:admin-ui-hide (26 ms)
+RUN  [060/145] test:printing
+PASS: v0.11.2 printing engine contracts
+PASS: printer profile persistence contract
+PASS: printing loads large photo documents from a temporary file and cleans up
+PASS: v0.12.22 print preview/status workspace contract
+PASS: v0.12.23 print orientation contract
+PASS [060/145] test:printing (262 ms)
+RUN  [061/145] test:oop
+PASS: v0.12.0 OOP migration contracts
+PASS [061/145] test:oop (35 ms)
+RUN  [062/145] test:package-presets
+PASS: v0.12.24 package preset contracts
+PASS [062/145] test:package-presets (27 ms)
+RUN  [063/145] test:id-template-registry
+PASS: v0.12.26 data-driven ID template registry contracts
+PASS [063/145] test:id-template-registry (28 ms)
+RUN  [064/145] test:custom-id-template-builder
+PASS: v0.12.28 custom ID template builder contracts
+PASS [064/145] test:custom-id-template-builder (27 ms)
+RUN  [065/145] test:custom-id-template-selection
+PASS: v0.12.28 custom template selection regression contract
+PASS [065/145] test:custom-id-template-selection (26 ms)
+RUN  [066/145] test:custom-id-template-persistence
+PASS: v0.12.29 custom template persistence round-trip contract
+PASS [066/145] test:custom-id-template-persistence (25 ms)
+RUN  [067/145] test:reprint-fidelity
+PASS: v0.12.25 reprint source/processed fidelity contract
+PASS [067/145] test:reprint-fidelity (26 ms)
+RUN  [068/145] test:custom-id-template-flow
+PASS: v0.12.32 custom template flow, progressive preview, and Package synchronization contract
+PASS [068/145] test:custom-id-template-flow (25 ms)
+RUN  [069/145] test:custom-id-template-flow-regression
+PASS: v0.12.31 custom template state-flow regression contract
+PASS [069/145] test:custom-id-template-flow-regression (25 ms)
+RUN  [070/145] test:workflow-4-step
+PASS: v0.12.32 four-step workflow contract
+PASS [070/145] test:workflow-4-step (28 ms)
+RUN  [071/145] test:continuous-session-log
+PASS: v0.12.32 continuous session logging contract
+PASS [071/145] test:continuous-session-log (25 ms)
+RUN  [072/145] test:custom-template-preview-sync
+PASS: v0.12.33 built-in template selection and framing workspace synchronization contract
+PASS [072/145] test:custom-template-preview-sync (24 ms)
+RUN  [073/145] test:review-package-preview-sync
+PASS: v0.12.38 single Step 2 photo preview contract
+PASS [073/145] test:review-package-preview-sync (24 ms)
+RUN  [074/145] test:continuous-session-log-new-job
+PASS: v0.12.35 diagnostic log persists across Start New Job
+PASS [074/145] test:continuous-session-log-new-job (26 ms)
+RUN  [075/145] test:step2-preview-zoom-pan
+PASS: v0.12.38 Package Framing Workspace contract
+PASS: current framing pan direction, sensitivity, and two-axis drag contract
+PASS: framing transform and 1:1 pan mapping contract
+PASS [075/145] test:step2-preview-zoom-pan (75 ms)
+RUN  [076/145] test:framing-workflow-fixes
+PASS: v0.12.43 framing workflow fixes contract
+PASS [076/145] test:framing-workflow-fixes (26 ms)
+RUN  [077/145] test:framing-constraints
+PASS: v0.12.44 framing constraint enforcement
+PASS [077/145] test:framing-constraints (28 ms)
+RUN  [078/145] test:native-photo-picker
+PASS native photo picker contract v0.12.45
+PASS [078/145] test:native-photo-picker (33 ms)
+RUN  [079/145] test:monitor
+PASS v0.12.46+ monitor contract: background diagnostics remain captured/redacted while the operator view exposes only plain-language status and summary export.
+PASS [079/145] test:monitor (52 ms)
+RUN  [080/145] test:v0.12.47
+PASS: v0.12.47 framing stability, eye-roll, reprint routing and Step 4 preview contracts
+PASS [080/145] test:v0.12.47 (28 ms)
+RUN  [081/145] test:v0.12.48
+PASS: v0.12.48 fixed Step 3 viewport and reprint review guard
+PASS [081/145] test:v0.12.48 (28 ms)
+RUN  [082/145] test:v0.12.49
+PASS: v0.12.49 security boundaries and diagnostic viewport deduplication
+PASS [082/145] test:v0.12.49 (28 ms)
+RUN  [083/145] test:v0.12.50
+PASS: v0.12.50 CSP permits required in-memory data/blob fetches while external network remains blocked
+PASS [083/145] test:v0.12.50 (28 ms)
+RUN  [084/145] test:v0.12.51
+PASS: v0.12.51 independent guide toggles, state-driven rendering, diagnostics, and thinner guide styling
+PASS [084/145] test:v0.12.51 (29 ms)
+RUN  [085/145] test:v0.12.52
+PASS: v0.12.52 clean 4×6 sheet preview keeps guides only in Photo Framing & Adjustments
+PASS [085/145] test:v0.12.52 (28 ms)
+RUN  [086/145] test:v0.12.53
+PASS: v0.12.53 output-only 4×6 preview removes per-photo annotations while preserving cut guides and editor metadata
+PASS [086/145] test:v0.12.53 (32 ms)
+RUN  [087/145] test:v0.12.54
+PASS: v0.12.54 preload local-module isolation and trusted renderer compute IPC preparation
+PASS [087/145] test:v0.12.54 (33 ms)
+RUN  [088/145] test:v0.12.55
+PASS: v0.12.55 Electron renderer sandbox enabled with isolated preload and trusted compute IPC
+PASS [088/145] test:v0.12.55 (25 ms)
+RUN  [089/145] test:v0.12.56
+PASS: v0.12.56 customer/job persistence is debounced, metadata-only, and Photo Vault writes are content-state coalesced
+PASS [089/145] test:v0.12.56 (26 ms)
+RUN  [090/145] test:v0.12.57
+PASS: v0.12.57 runtime workflow regression harness
+  six-up-2x2-single-sheet: 6 photos -> 1 sheet(s) -> 1 print page(s)
+  nine-up-2x2-two-sheets: 9 photos -> 2 sheet(s) -> 2 print page(s)
+  mixed-package-single-sheet: 6 photos -> 1 sheet(s) -> 1 print page(s)
+  reprint: Step 3 review gate -> 1 print page(s) -> complete
+  invalidation: package mutation clears Step 3/4 completion
+PASS [090/145] test:v0.12.57 (35 ms)
+RUN  [091/145] test:v0.12.58
+node:assert:801
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: one-click bootstrap must run the runtime compatibility preflight
+    at Object.<anonymous> (/mnt/data/rim112_work/src/tests/electron44-compatibility-v0.12.58.test.js:41:8)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: "$ErrorActionPreference = 'Stop'\n" +
+    '$Root = Split-Path -Parent $PSScriptRoot\n' +
+    "$LdcRoot = Join-Path $Root '.ldc'\n" +
+    "$BootstrapDir = Join-Path $LdcRoot 'bootstrap'\n" +
+    'New-Item -ItemType Directory -Force -Path $BootstrapDir | Out-Null\n' +
+    "$Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'\n" +
+    '$LogPath = Join-Path $BootstrapDir "bootstrap-$Stamp.log"\n' +
+    '\n' +
+    'function Write-BootstrapLog([string]$Message) {\n' +
+    `    $line = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] $Message"\n` +
+    '    Add-Content -Path $LogPath -Value $line -Encoding UTF8\n' +
+    '    Write-Host $line\n' +
+    '}\n' +
+    '\n' +
+    'function Require-Command([string]$Name, [string]$Help) {\n' +
+    '    $cmd = Get-Command $Name -ErrorAction SilentlyContinue\n' +
+    '    if (-not $cmd) { throw "$Name is required. $Help" }\n' +
+    '    return $cmd\n' +
+    '}\n' +
+    '\n' +
+    'function Invoke-NativeLogged([string]$FilePath, [string[]]$Arguments = @()) {\n' +
+    '    # Windows PowerShell 5.1 can promote redirected native stderr records to\n' +
+    '    # terminating errors when the caller uses ErrorActionPreference=Stop.\n' +
+    '    # Native tools such as npm legitimately write notices/warnings to stderr\n' +
+    '    # even when they exit 0. Log both streams, then trust the native exit code.\n' +
+    '    $previousErrorActionPreference = $ErrorActionPreference\n' +
+    '    $nativeExitCode = $null\n' +
+    '    try {\n' +
+    "        $ErrorActionPreference = 'Continue'\n" +
+    '        & $FilePath @Arguments 2>&1 | ForEach-Object { Write-BootstrapLog ([string]$_) }\n' +
+    '        $nativeExitCode = $LASTEXITCODE\n' +
+    '    } finally {\n' +
+    '        $ErrorActionPreference = $previousErrorActionPreference\n' +
+    '    }\n' +
+    '    if ($null -eq $nativeExitCode) { return 0 }\n' +
+    '    return [int]$nativeExitCode\n' +
+    '}\n' +
+    '\n' +
+    'try {\n' +
+    '    Set-Location $Root\n' +
+    '    Write-BootstrapLog "Rush ID Maker one-click bootstrap starting from $Root"\n' +
+    '\n' +
+    "    $node = Require-Command 'node.exe' 'Install Node.js 22.12 or newer, then run this launcher again.'\n" +
+    "    $npm = Require-Command 'npm.cmd' 'Install Node.js/npm, then run this launcher again.'\n" +
+    '    Write-BootstrapLog "Node: $($node.Source)"\n' +
+    '    Write-BootstrapLog "npm: $($npm.Source)"\n' +
+    '\n' +
+    '    # v0.12.106: Microsoft WinApp CLI is the Windows-native UI Automation/WGC\n' +
+    '    # provider for display-scaling evidence. Install the pinned public-preview\n' +
+    '    # build only when it is missing; do not silently upgrade an existing install.\n' +
+    "    $winapp = Get-Command 'winapp.exe' -ErrorAction SilentlyContinue\n" +
+    '    if (-not $winapp) {\n' +
+    "        $winget = Get-Command 'winget.exe' -ErrorAction SilentlyContinue\n" +
+    '        if (-not $winget) {\n' +
+    "            throw 'Microsoft WinApp CLI 0.7.0 is required for Windows display-scaling evidence. Install it with: winget install Microsoft.winappcli --version 0.7.0 --source winget'\n" +
+    '        }\n' +
+    "        Write-BootstrapLog 'Microsoft WinApp CLI is missing. Installing pinned Microsoft.winappcli 0.7.0 for UI Automation/WGC evidence.'\n" +
+    "        $exitCode = Invoke-NativeLogged $winget.Source @('install','Microsoft.winappcli','--version','0.7.0','--source','winget','--accept-source-agreements','--accept-package-agreements','--silent')\n" +
+    '        if ($exitCode -ne 0) { throw "Microsoft WinApp CLI installation failed with exit code $exitCode" }\n' +
+    "        $winapp = Get-Command 'winapp.exe' -ErrorAction SilentlyContinue\n" +
+    '    }\n' +
+    "    if (-not $winapp) { throw 'Microsoft WinApp CLI was not found after setup.' }\n" +
+    '    Write-BootstrapLog "WinApp CLI: $($winapp.Source)"\n' +
+    '\n' +
+    "    $pkg = Get-Content (Join-Path $Root 'package.json') -Raw | ConvertFrom-Json\n" +
+    '    Write-BootstrapLog "Candidate version: v$($pkg.version)"\n' +
+    '\n' +
+    "    $electronCmd = Join-Path $Root 'node_modules\\.bin\\electron.cmd'\n" +
+    "    $electronExe = Join-Path $Root 'node_modules\\electron\\dist\\electron.exe'\n" +
+    "    $playwrightPackage = Join-Path $Root 'node_modules\\playwright-core\\package.json'\n" +
+    '    $needsDependencies = -not (Test-Path $electronCmd) -or -not (Test-Path $playwrightPackage)\n' +
+    '    if (-not $needsDependencies -and (Test-Path $playwrightPackage)) {\n' +
+    '        try {\n' +
+    '            $playwrightInfo = Get-Content $playwrightPackage -Raw | ConvertFrom-Json\n' +
+    "            if ($playwrightInfo.version -ne '1.63.0') { $needsDependencies = $true }\n" +
+    '        } catch { $needsDependencies = $true }\n' +
+    '    }\n' +
+    '    if ($needsDependencies) {\n' +
+    "        Write-BootstrapLog 'Dependencies or the Playwright automation runtime are missing/outdated. Running npm install (first-run setup).'\n" +
+    "        $exitCode = Invoke-NativeLogged $npm.Source @('install')\n" +
+    '        if ($exitCode -ne 0) { throw "npm install failed with exit code $exitCode" }\n' +
+    '    } else {\n' +
+    "        Write-BootstrapLog 'Electron + Playwright dependencies already installed; npm install skipped.'\n" +
+    '    }\n' +
+    "    if (-not (Test-Path $playwrightPackage)) { throw 'playwright-core is missing after dependency setup.' }\n" +
+    '    $playwrightInfo = Get-Content $playwrightPackage -Raw | ConvertFrom-Json\n' +
+    `    if ($playwrightInfo.version -ne '1.63.0') { throw "playwright-core 1.63.0 is required; found $($playwrightInfo.version)." }\n` +
+    '    Write-BootstrapLog "Playwright core: $($playwrightInfo.version)"\n' +
+    '\n' +
+    "    Write-BootstrapLog 'Checking Electron runtime compatibility.'\n" +
+    "    $exitCode = Invoke-NativeLogged $npm.Source @('run','check:runtime')\n" +
+    '    if ($exitCode -ne 0) { throw "Runtime compatibility check failed with exit code $exitCode" }\n' +
+    '\n' +
+    '    if (-not (Test-Path $electronExe)) {\n' +
+    "        Write-BootstrapLog 'Electron binary is not ready. Running explicit Electron install.'\n" +
+    "        $exitCode = Invoke-NativeLogged $npm.Source @('run','electron:install')\n" +
+    '        if ($exitCode -ne 0) { throw "Electron install failed with exit code $exitCode" }\n' +
+    '    }\n' +
+    '\n' +
+    "    $facePython = Join-Path $Root '.face-engine\\Scripts\\python.exe'\n" +
+    '    if (-not (Test-Path $facePython)) {\n' +
+    "        Write-BootstrapLog 'Local face engine is not installed. Running safe first-run face-engine setup.'\n" +
+    "        $exitCode = Invoke-NativeLogged 'powershell.exe' @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $Root 'tools\\install-face-engine.ps1'))\n" +
+    '        if ($exitCode -ne 0) { throw "Face-engine setup failed with exit code $exitCode" }\n' +
+    '    } else {\n' +
+    "        Write-BootstrapLog 'Local face engine already present; setup skipped.'\n" +
+    '    }\n' +
+    '\n' +
+    "    Write-BootstrapLog 'Running protected-source/preflight verification.'\n" +
+    "    $exitCode = Invoke-NativeLogged $npm.Source @('run','pilot:preflight')\n" +
+    '    if ($exitCode -ne 0) { throw "Preflight failed with exit code $exitCode" }\n' +
+    '\n' +
+    "    $env:RUSH_ID_AUTO_LAUNCH_APP = '1'\n" +
+    '    $env:RUSH_ID_NODE_EXE = $node.Source\n' +
+    "    Write-BootstrapLog 'Launching LDC and Rush ID Maker.'\n" +
+    "    Start-Process -FilePath $npm.Source -ArgumentList @('run','ldc') -WorkingDirectory $Root -WindowStyle Hidden | Out-Null\n" +
+    '    Write-BootstrapLog "Startup request completed. Bootstrap log: $LogPath"\n' +
+    '    exit 0\n' +
+    '} catch {\n' +
+    '    Write-BootstrapLog "ERROR: $($_.Exception.Message)"\n' +
+    '    Write-BootstrapLog "Startup stopped safely. Bootstrap log: $LogPath"\n' +
+    '    exit 1\n' +
+    '}\n',
+  expected: /run check:runtime/,
+  operator: 'match'
+}
+
+Node.js v22.16.0
+FAIL [091/145] test:v0.12.58 (30 ms)

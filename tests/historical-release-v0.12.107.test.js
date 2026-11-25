@@ -1,0 +1,17 @@
+const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
+const R=path.resolve(__dirname,'..');
+const plan=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/plan-v0.12.107.json'),'utf8'));
+const reg=JSON.parse(fs.readFileSync(path.join(R,'tools/ldc/automation/registry-v0.12.107.json'),'utf8'));
+const dossier=fs.readFileSync(path.join(R,'docs/releases/v0.12.107/RELEASE-DOSSIER-v0.12.107.md'),'utf8');
+const rejection=fs.readFileSync(path.join(R,'docs/releases/v0.12.107/REJECTION-RECORD-v0.12.107.md'),'utf8');
+assert.strictEqual(plan.release,'0.12.107');
+assert.strictEqual(reg.release,'0.12.107');
+assert(reg.requiredTestIds.includes('SCALE-107-003'));
+assert(/LDC-20261002034846-260B60/.test(rejection));
+assert(/LDC-20261002034942-08101D/.test(rejection));
+assert(/CAPTURE_FRAME_MISSING/.test(rejection));
+assert(/mp4\.frames/.test(rejection));
+assert(/deterministic wgc recording evidence hotfix/i.test(dossier));
+console.log('PASS v0.12.107 historical release/rejection evidence remains archived without constraining the live release.');

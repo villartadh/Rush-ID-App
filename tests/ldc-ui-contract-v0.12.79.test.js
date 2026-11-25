@@ -1,0 +1,17 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(ROOT, 'tools/ldc/index.html'), 'utf8');
+const renderer = fs.readFileSync(path.join(ROOT, 'tools/ldc/renderer.js'), 'utf8');
+const preload = fs.readFileSync(path.join(ROOT, 'tools/ldc/preload.cjs'), 'utf8');
+const main = fs.readFileSync(path.join(ROOT, 'tools/ldc/main.cjs'), 'utf8');
+const acceptance = fs.readFileSync(path.join(ROOT, 'docs/acceptance/ACCEPTANCE-RECORD-v0.12.79.md'), 'utf8');
+assert(html.includes('Run One-Click Automatic Test'));
+assert(renderer.includes('runGate(false, true)'));
+assert(renderer.includes('AUTOMATION_EVENT'));
+assert(preload.includes('ldc:review-visuals'));
+assert(main.includes('candidateName: pkg.releaseTitle'));
+assert(acceptance.includes('ACCEPTED'));
+assert(acceptance.includes('LDC-20260928083350-BA932A'));
+console.log('PASS v0.12.79 historical LDC UI contract: one-click automation remains available and the accepted Windows evidence record is preserved.');
