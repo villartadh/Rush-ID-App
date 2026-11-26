@@ -1,0 +1,50 @@
+PASS AIQUAL-130-001: local advisory Photo Quality Inspector evaluates resolution/exposure/contrast/sharpness/face-eye/framing signals deterministically and never edits photos.
+ 
+PASS node tests/photo-quality-inspector-v0.13.0.test.js
+PASS AIQUAL-134-001: real-photo UAT hardening prevents false READY for blur, facial overexposure, and mixed lighting while preserving reference, low-resolution, dark, and clear-eyewear behavior.
+ 
+PASS node tests/photo-quality-real-photo-hardening-v0.13.4.test.js
+PASS AIQUAL-130-002: Step 2 exposes an operator-readable local advisory quality panel; inspection is wired to load/face/process events and no automatic correction control is introduced.
+ 
+PASS node tests/photo-quality-inspector-ui-v0.13.0.test.js
+PASS SCALE-130-001: native 100/125/150 scaling gate includes a sixth advisory AI Photo Quality Inspector WGC fixture and fails on clipping/overflow/waiting/default-expanded regressions.
+ 
+PASS node tests/display-scaling-ai-quality-fixture-v0.13.0.test.js
+PASS PRINTSTAT-132-001: raster telemetry cannot overwrite authoritative print Ready state; explicit print attempts transition Preparing -> Ready and Windows automation verifies the sequence.
+ 
+PASS node tests/print-operator-status-coherence-v0.13.2.test.js
+PASS HARNESS-133-001: print-status acceptance tests state coherence independently of collapsed visibility and v0.12.86 is archive-safe.
+ 
+PASS node tests/print-status-acceptance-harness-coherence-v0.13.3.test.js
+PASS HIST-134-135: v0.13.4 local-engineering candidate evidence is preserved without pinning the live v0.13.5 package identity.
+ 
+PASS node tests/historical-release-v0.13.4-v0.13.5.test.js
+PASS AIUAT-135-001: seven representative photo fixtures are bundled with integrity metadata and a dedicated automatic Step 2/YuNet UAT button, focused gate, per-case evidence, repeatability check, and support-archive-compatible reporting.
+ 
+PASS node tests/ai-photo-uat-automation-v0.13.5.test.js
+PASS BASELINE-135-001: accepted v0.12.121 remains authoritative; v0.13.5 changes only LDC/test assets around the existing seven-path Advanced AI authorization surface.
+ 
+PASS node tests/baseline-promotion-sync-v0.13.5.test.js
+PASS PKG-135-001: all 52 v0.13.5 registry command files exist.
+ 
+PASS node tests/acceptance-registry-file-existence-v0.13.5.test.js
+PASS v0.13.5 version/title + standard/focused automation plans + 104-ID / 52-command registry sync.
+ 
+PASS node tests/automation-plan-version-title-sync-v0.13.5.test.js
+PASS v0.13.5 bootstrap/preflight sync.
+ 
+PASS node tests/bootstrap-preflight-version-sync-v0.13.5.test.js
+PASS LDC-135-001: separate seven-photo AI UAT button is wired while all six exact-HWND/WGC scaling fixtures remain preserved.
+ 
+PASS node tests/ldc-ui-contract-v0.13.5.test.js
+PASS AUTOGATE-135-001: standard One-Click regressions remain intact and the focused seven-photo Step 2/YuNet regression is independently callable.
+ 
+PASS node tests/playwright-automatic-gate-v0.13.5.test.js
+PASS DOC-135-001: v0.13.5 release dossier documents the automated seven-photo gate and preserves release hierarchy.
+ 
+PASS node tests/documentation-hierarchy-v0.13.5.test.js
+PASS REG-135-001: v0.13.5 full-regression runner and LDC gate execute the current package registry directly.
+ 
+PASS node tests/full-regression-runner-v0.13.5.test.js
+DEFERRED: immutable v0.13.5 release manifest is not regenerated for a development branch
+{ pass: 16, fail: 0 }

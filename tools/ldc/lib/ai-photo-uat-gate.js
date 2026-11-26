@@ -81,7 +81,7 @@ async function runAiPhotoUatGate(options = {}) {
           store.setSource('printPdf', { status: 'not applicable', reason: 'Focused seven-photo AI UAT does not exercise printing.' });
         }
         if (!canceled) {
-          const liveOk = live.status === 'PASS' && automationReport?.status === 'PASS' && automationReport?.artifacts?.aiPhotoUat?.status === 'PASS' && Number(automationReport?.artifacts?.aiPhotoUat?.uniqueCaseCount) === 7;
+          const liveOk = live.status === 'PASS' && automationReport?.status === 'PASS' && automationReport?.artifacts?.aiPhotoUat?.status === 'PASS' && Number(automationReport?.artifacts?.aiPhotoUat?.uniqueCaseCount) === 7 && Number(automationReport?.artifacts?.aiPhotoUat?.runCount) === 8 && automationReport?.artifacts?.aiPhotoUat?.originalStable === true;
           phase('AI_PHOTO_UAT', liveOk ? 'PASS' : 'FAIL', liveOk
             ? `All seven representative Step 2/YuNet photo cases passed automatically; ${automationReport.artifacts.aiPhotoUat.runCount} total run(s) including the repeated reference case.`
             : 'One or more representative Step 2/YuNet AI photo cases failed, the report was incomplete, or the expected seven unique cases were not executed.');

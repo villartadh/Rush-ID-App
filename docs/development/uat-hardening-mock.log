@@ -1,0 +1,11 @@
+PASS all cases pass (mocked execution; 8 rows; report saved)
+PASS first reference timeout (mocked execution; 8 rows; report saved)
+PASS mid-suite timeout (mocked execution; 8 rows; report saved)
+PASS screenshot error (mocked execution; 8 rows; report saved)
+PASS reference score unstable (mocked execution; 8 rows; report saved)
+PASS missing repeat (mocked execution; 7 rows; report saved)
+PASS false READY mixed lighting (mocked execution; 8 rows; report saved)
+PASS face detector failure (mocked execution; 8 rows; report saved)
+PASS gate report exact eight stable
+PASS gate report seven only
+PASS gate report unstable

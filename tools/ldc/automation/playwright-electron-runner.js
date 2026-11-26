@@ -435,12 +435,35 @@ async function main() {
 
       for (const testCase of manifest.cases || []) {
         const repeats = Math.max(1, Number(testCase.repeats) || 1);
-        for (let runNumber = 1; runNumber <= repeats; runNumber += 1) await runCase(testCase, runNumber);
+        for (let runNumber = 1; runNumber <= repeats; runNumber += 1) {
+          try {
+            await runCase(testCase, runNumber);
+          } catch (error) {
+            // Do not expose raw browser exceptions or capture potentially stale pixels.
+            // A run that cannot complete is a failed case, never a skipped case.
+            if (!results.some(item => item.id === testCase.id && item.run === runNumber)) {
+              results.push({
+                id: testCase.id, label: testCase.label, run: runNumber,
+                fixture: testCase.file, fixtureSha256: null,
+                expectedStatus: String(testCase.expectedStatus || '').toUpperCase(),
+                expectedIssueContains: testCase.expectedIssueContains || null,
+                observed: null, checks: { statusOk: false, faceOk: false, issueOk: false },
+                status: 'FAIL', screenshot: null, failureReason: 'CASE_EXECUTION_ERROR'
+              });
+            } else {
+              const row = results.find(item => item.id === testCase.id && item.run === runNumber);
+              row.status = 'FAIL';
+              row.failureReason = 'CASE_EXECUTION_ERROR';
+            }
+            record({ type: 'ai-photo-uat-case-error', stepId: step.id, testId: testCase.id, run: runNumber, result: 'FAIL' });
+            emit({ type: 'ai-photo-uat-case', id: testCase.id, name: testCase.label, run: runNumber, status: 'FAIL' });
+          }
+        }
       }
 
       const originalRuns = results.filter(item => item.id === 'AI-UAT-000');
-      const originalStable = originalRuns.length < 2 || originalRuns.every(item => item.observed.status === originalRuns[0].observed.status && item.observed.badge === originalRuns[0].observed.badge);
-      if (!originalStable) throw new Error('AI-UAT-000 repeatability check failed: repeated original/reference results were not stable.');
+      const originalStable = originalRuns.length === 2 && originalRuns.every(item => item.status === 'PASS' && item.observed && item.observed.status === originalRuns[0].observed?.status && item.observed.badge === originalRuns[0].observed?.badge);
+      const complete = results.length === 8 && new Set(results.map(item => item.id)).size === 7;
 
       const uatReport = {
         schemaVersion: 1,
@@ -448,7 +471,7 @@ async function main() {
         release: CURRENT_RELEASE,
         sessionId: report.sessionId,
         generatedAt: now(),
-        status: results.every(item => item.status === 'PASS') && originalStable ? 'PASS' : 'FAIL',
+        status: complete && results.every(item => item.status === 'PASS') && originalStable ? 'PASS' : 'FAIL',
         uniqueCaseCount: new Set(results.map(item => item.id)).size,
         runCount: results.length,
         originalStable,

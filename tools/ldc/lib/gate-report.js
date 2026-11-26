@@ -15,7 +15,7 @@ function visualReviewRecord(sessionDir) {
 function buildAiPhotoUatAcceptanceChecks(report, sessionDir) {
   const uatStatus = phaseStatus(report, 'AI_PHOTO_UAT');
   const uat = report.automation?.artifacts?.aiPhotoUat || null;
-  const sevenCasesPassed = uatStatus === 'PASS' && uat?.status === 'PASS' && Number(uat?.uniqueCaseCount) === 7;
+  const sevenCasesPassed = uatStatus === 'PASS' && uat?.status === 'PASS' && Number(uat?.uniqueCaseCount) === 7 && Number(uat?.runCount) === 8 && uat?.originalStable === true;
   const capturedVisuals = Boolean(report.automation?.artifacts?.screenshots?.length || report.automation?.artifacts?.trace?.path);
   const visualReview = visualReviewRecord(sessionDir);
   const visualApproved = capturedVisuals && visualReview?.status === 'APPROVED_FOR_SUPPORT_ARCHIVE';
