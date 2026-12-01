@@ -1,0 +1,54 @@
+name: Exact v0.13.6 hosted LDC verification
+on:
+  push:
+    branches: ['verification/native-v0.13.6']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  hosted-ldc:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rush-id-maker-v0.13.6-source-candidate
+          run-id: 46557873234
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/rush-artifact
+      - name: Verify and extract exact source candidate
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'rush-artifact/rush-id-maker-v0.13.6-source-candidate.zip'
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'd4494afe0b27a6c2b76d548dc7b2048917ebb0ac9ccbb309a3f8f5d84f84bbdb') { throw 'Candidate SHA mismatch' }
+          $dest = Join-Path $env:RUNNER_TEMP 'rush-candidate'
+          Expand-Archive $zip $dest
+          Push-Location $dest
+          node tests/release-packaging-integrity-v0.13.6.test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate integrity failed' }
+          npm ci
+          if ($LASTEXITCODE -ne 0) { throw 'Locked dependencies failed' }
+          npm run electron:install
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned Electron install failed' }
+          Pop-Location
+      - name: Actual LDC One-Click Automatic Test
+        shell: pwsh
+        run: node verification/hosted-native.cjs "$env:RUNNER_TEMP/rush-candidate" one-click
+      - name: Probe and provision pinned WinApp CLI if available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command winapp.exe -ErrorAction SilentlyContinue)) {
+            if (Get-Command winget.exe -ErrorAction SilentlyContinue) {
+              winget install Microsoft.winappcli --version 0.7.0 --source winget --accept-source-agreements --accept-package-agreements --silent
+              if ($LASTEXITCODE -ne 0) { Write-Host 'WinApp installation unavailable on this hosted runner; native capability probe will classify.' }
+            } else { Write-Host 'Winget unavailable on this hosted runner.' }
+          }
+      - name: Native display scaling capability and gate
+        shell: pwsh
+        run: node verification/hosted-native.cjs "$env:RUNNER_TEMP/rush-candidate" scaling
