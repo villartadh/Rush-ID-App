@@ -19,7 +19,7 @@ async function scenario(name, opts={}) {
   const report={sessionId:'MOCK-ONLY',artifacts:{screenshots:[]}};
   const customManifest=structuredClone(manifest);
   if(opts.missingRepeat) customManifest.cases[0].repeats=1;
-  const fsProxy={...fs,readFileSync(p,...args){if(String(p).endsWith('ai-photo-uat/manifest.json'))return JSON.stringify(customManifest);return fs.readFileSync(p,...args)}};
+  const fsProxy={...fs,readFileSync(p,...args){if(path.resolve(String(p))===path.join(root,'tools','ldc','fixtures','ai-photo-uat','manifest.json'))return JSON.stringify(customManifest);return fs.readFileSync(p,...args)}};
   const page={async reload(){call++; if(opts.timeout===call)throw Error('Simulated timeout: private/path');},locator(){return {async setInputFiles(p){loaded=path.basename(p);attempted.push(loaded)},async click(){},async evaluate(){}}},async waitForFunction(){},async waitForTimeout(){},async evaluate(){const c=manifest.cases.find(x=>x.file===loaded);const status=opts.wrong===call?'READY':c.expectedStatus;return {status,badge:status+(opts.unstable===call?' 99':' 100'),issues:c.expectedIssueContains||'',faceDetected:opts.noFace!==call}},async screenshot({path:p}){if(opts.screenshotFail===call)throw Error('Simulated screenshot failure');fs.writeFileSync(p,'MOCK SCREENSHOT ONLY')}};
   const sandbox={fs:fsProxy,path,ROOT:root,automationDir,sessionDir,report,page,ensureDir:p=>{fs.mkdirSync(p,{recursive:true});return p},sha256:hash,relative:(p,r)=>path.relative(r,p).replace(/\\/g,'/'),record(){},emit(){},now:()=>new Date().toISOString(),CURRENT_RELEASE:'0.13.5',writeJson:(p,x)=>fs.writeFileSync(p,JSON.stringify(x))};
   const run=vm.runInNewContext(source.slice(start,end)+'\nrunAiPhotoUatRegression',sandbox);
