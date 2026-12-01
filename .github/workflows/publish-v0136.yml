@@ -1,0 +1,37 @@
+name: Publish accepted v0.13.6 exact archive
+on:
+  push:
+    branches: ['release/v0.13.6']
+    paths: ['.github/workflows/publish-v0136.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rush-id-maker-v0.13.6-source-candidate
+          run-id: 46557873234
+          github-token: ${{ github.token }}
+          path: release
+      - name: Verify exact archive and publish without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release
+          echo 'd4494afe0b27a6c2b76d548dc7b2048917ebb0ac9ccbb309a3f8f5d84f84bbdb  rush-id-maker-v0.13.6-source-candidate.zip' | sha256sum -c -
+          sha256sum rush-id-maker-v0.13.6-source-candidate.zip > rush-id-maker-v0.13.6-source-candidate.zip.sha256
+          if gh release view v0.13.6 >/dev/null 2>&1; then
+            echo 'Existing release; refusing to overwrite.'
+            exit 1
+          fi
+          gh release create v0.13.6 --target aa83823d538a0181d9f05f205c6d2f6f6c5f8968 --title 'Rush ID Maker v0.13.6 — Accepted baseline' --notes 'Owner approved 2026-12-01. Advanced AI Phase 1 mixed-lighting quality repair. Exact source archive, not a rebuilt installer. Automated engineering and native Windows scaling passed; human visual review, seven-photo review and physical 4x6 print confirmed by owner attestation. See issue #1 and Actions runs 46557873234, 46558740453 and 46581930948. Prior baseline v0.12.121 preserved. Extract and follow FRESH-INSTALL-GUIDE.md; back up data before upgrade.' rush-id-maker-v0.13.6-source-candidate.zip rush-id-maker-v0.13.6-source-candidate.zip.sha256
+          mkdir verified
+          gh release download v0.13.6 --pattern rush-id-maker-v0.13.6-source-candidate.zip --dir verified
+          (cd verified && echo 'd4494afe0b27a6c2b76d548dc7b2048917ebb0ac9ccbb309a3f8f5d84f84bbdb  rush-id-maker-v0.13.6-source-candidate.zip' | sha256sum -c -)
