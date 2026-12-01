@@ -1,0 +1,9 @@
+'use strict';
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('RushBusiness',Object.freeze({
+ status:()=>ipcRenderer.invoke('business:status'),
+ setup:(pin,confirm)=>ipcRenderer.invoke('business:setup',pin,confirm),
+ unlock:pin=>ipcRenderer.invoke('business:unlock',pin),
+ lock:token=>ipcRenderer.invoke('business:lock',token),
+ action:(operation,token,payload)=>ipcRenderer.invoke('business:action',operation,token,payload)
+}));

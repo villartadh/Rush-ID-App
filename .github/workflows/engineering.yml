@@ -112,4 +112,21 @@ jobs:
         run: |
           git diff --exit-code aa83823d538a0181d9f05f205c6d2f6f6c5f8968 HEAD -- . ':!business/**' ':!AGENTS.md' ':!HANDOFF-INSTRUCTIONS.md' ':!.github/workflows/engineering.yml'
       - name: Business pricing, catalog, order, transaction, reporting, refund and backup tests
-        run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs business/report.test.cjs business/refund.test.cjs business/backup.test.cjs
+        run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs business/report.test.cjs business/refund.test.cjs business/backup.test.cjs business/desktop-service.test.cjs
+  business-desktop:
+    if: github.ref_name == 'development/business-layer'
+    name: Windows Business desktop pilot
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run electron:install
+      - name: Hosted isolated Electron business workflow
+        run: node business/desktop-electron-gate.cjs

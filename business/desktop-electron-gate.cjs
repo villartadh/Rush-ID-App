@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {_electron}=require('playwright-core');
+const electron=require('electron');
+async function main(){
+  assert.equal(process.platform,'win32');assert.equal(process.env.GITHUB_ACTIONS,'true');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rush-desktop-gate-'));
+  let app,stage='launch';
+  try{
+    app=await _electron.launch({executablePath:electron,args:[path.join(__dirname,'desktop-main.cjs'),'--business-pilot-sandbox='+dir],timeout:30000});
+    const page=await app.firstWindow({timeout:30000});
+    const $=id=>page.locator('#'+id);
+    await page.waitForFunction(()=>!document.getElementById('unlock').disabled);
+    stage='renderer security';assert(await page.evaluate(()=>typeof require==='undefined'&&typeof process==='undefined'));
+    assert(await app.evaluate(({BrowserWindow})=>{const p=BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences();return p.sandbox&&p.contextIsolation&&!p.nodeIntegration;}));
+    assert.equal(await app.evaluate(({app})=>app.getPath('userData')),dir);
+    assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog',null,{})).code),'ADMIN_REQUIRED');
+    stage='PIN setup and unlock';await $('pin').fill('123456');await $('confirm').fill('123456');await $('unlock').click();await page.waitForFunction(()=>document.getElementById('status').textContent.includes('PIN configured.'));
+    await $('pin').fill('123456');await $('unlock').click();await page.waitForFunction(()=>document.getElementById('status').textContent.includes('workspace unlocked'));
+    stage='service catalog';await $('serviceId').fill('synthetic-id');await $('serviceName').fill('Synthetic ID');await $('price').fill('100.00');await $('saveService').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Service saved.');
+    stage='order and payment';await $('orderId').fill('synthetic-order');await $('service').selectOption('synthetic-id');await $('createOrder').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Order created.');
+    await $('paymentId').fill('synthetic-payment');await $('amount').fill('100.00');await $('payment').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Payment recorded locally.');
+    stage='order progression';for(const [id,state] of [['start','in_progress'],['ready','ready'],['complete','completed']]){await $(id).click();await page.waitForFunction(s=>document.getElementById('orderSummary').textContent.startsWith(s),state);}
+    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');
+    stage='cleanup';await app.close();app=null;assert(fs.existsSync(path.join(dir,'business.sqlite')));assert(fs.readFileSync(path.join(dir,'data','admin-security.dat'),'utf8').startsWith('SAFE1:'));
+    console.log('PASS: sandbox, real Windows PIN, protected catalog, order, local payment, completion, lock, encrypted credential.');
+  }catch{throw Error('Business desktop gate failed at stage: '+stage);}
+  finally{if(app)await app.close();fs.rmSync(dir,{recursive:true,force:true});}
+}
+main().catch(e=>{console.error(e.message);process.exitCode=1;});
