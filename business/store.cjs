@@ -3,6 +3,7 @@ const {DatabaseSync}=require('node:sqlite');
 const {createCatalog,upsertService}=require('./catalog.cjs');
 const {createOrder,transitionOrder}=require('./order.cjs');
 const {paymentReceipt,salesReport}=require('./report.cjs');
+const {backupDatabase}=require('./backup.cjs');
 
 function validateId(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(s))throw new TypeError('Invalid ID');return s;}
 function validateTime(s){if(typeof s!=='string'||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$/.test(s)||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)throw new TypeError('Invalid UTC timestamp');return s;}
@@ -82,6 +83,7 @@ function openBusinessStore(filename){
       const orders=db.prepare("SELECT snapshot FROM orders WHERE json_extract(snapshot,'$.status')='completed' AND json_extract(snapshot,'$.updatedAt')>=? AND json_extract(snapshot,'$.updatedAt')<? ORDER BY id").all(from,to).map(r=>JSON.parse(r.snapshot));
       return salesReport({from,to,payments,refunds,orders});
     }),
+    createBackup:destination=>backupDatabase(db,destination),
     close:()=>db.close()
   });
 }
