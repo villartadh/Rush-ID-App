@@ -53,11 +53,12 @@ function openBusinessStore(filename){
       db.prepare('INSERT INTO payments VALUES(?,?,?,?,?)').run(paymentId,orderId,amountCentavos,method,at);
       return {duplicate:false,...summary(orderId)};
     }),
-    recordRefund:({refundId,paymentId,amountCentavos,reason,at})=>tx(()=>{
+    recordRefund:({refundId,paymentId,amountCentavos,reason,at,expectedOrderId})=>tx(()=>{
       validateId(refundId);validateId(paymentId);validateTime(at);
       if(!Number.isSafeInteger(amountCentavos)||amountCentavos<=0||!['cancelled_job','payment_error'].includes(reason))throw new TypeError('Invalid refund');
       const payment=db.prepare('SELECT * FROM payments WHERE id=?').get(paymentId);
       if(!payment)throw new Error('Payment not found');
+      if(expectedOrderId!==undefined&&payment.order_id!==validateId(expectedOrderId))throw new Error('Payment belongs to another order');
       const existing=db.prepare('SELECT * FROM refunds WHERE id=?').get(refundId);
       if(existing){if(existing.payment_id!==paymentId||existing.amount!==amountCentavos||existing.reason!==reason||existing.at!==at)throw new Error('Refund identity conflict');return {duplicate:true,...summary(payment.order_id)};}
       const current=summary(payment.order_id);

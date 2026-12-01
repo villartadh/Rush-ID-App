@@ -21,9 +21,16 @@ async function main(){
     stage='order and payment';await $('orderId').fill('synthetic-order');await $('service').selectOption('synthetic-id');await $('createOrder').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Order created.');
     await $('paymentId').fill('synthetic-payment');await $('amount').fill('100.00');await $('payment').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Payment recorded locally.');
     stage='order progression';for(const [id,state] of [['start','in_progress'],['ready','ready'],['complete','completed']]){await $(id).click();await page.waitForFunction(s=>document.getElementById('orderSummary').textContent.startsWith(s),state);}
-    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');
+    stage='acknowledgment';await $('receipt').click();await page.waitForFunction(()=>document.getElementById('receiptView').textContent.includes('NOT A TAX INVOICE'));
+    stage='refund and cancellation';await $('orderId').fill('synthetic-cancel');await $('createOrder').click();await page.waitForFunction(()=>document.getElementById('ledgerOrder').textContent==='Order synthetic-cancel');
+    await $('paymentId').fill('synthetic-refund-payment');await $('amount').fill('100.00');await $('payment').click();await page.waitForFunction(()=>document.getElementById('ledger').textContent.includes('synthetic-refund-payment'));
+    await $('refundId').fill('synthetic-refund');await $('refundAmount').fill('100.00');await $('refundConfirm').check();await $('refund').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Refund recorded locally.');
+    await $('cancelConfirm').check();await $('cancel').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Order cancelled.');
+    stage='daily report';await $('report').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Daily report displayed.');
+    assert((await $('reportView').textContent()).includes('Net collections:'));
+    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');assert.equal(await $('reportView').textContent(),'');assert.equal(await $('ledger').textContent(),'');
     stage='cleanup';await app.close();app=null;assert(fs.existsSync(path.join(dir,'business.sqlite')));assert(fs.readFileSync(path.join(dir,'data','admin-security.dat'),'utf8').startsWith('SAFE1:'));
-    console.log('PASS: sandbox, real Windows PIN, protected catalog, order, local payment, completion, lock, encrypted credential.');
+    console.log('PASS: sandbox, real Windows PIN, protected catalog, order, local payment, completion, acknowledgment, cancellation refund, daily report, lock, encrypted credential.');
   }catch{throw Error('Business desktop gate failed at stage: '+stage);}
   finally{if(app)await app.close();fs.rmSync(dir,{recursive:true,force:true});}
 }
