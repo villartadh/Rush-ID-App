@@ -111,5 +111,5 @@ jobs:
         shell: bash
         run: |
           git diff --exit-code aa83823d538a0181d9f05f205c6d2f6f6c5f8968 HEAD -- . ':!business/**' ':!AGENTS.md' ':!HANDOFF-INSTRUCTIONS.md' ':!.github/workflows/engineering.yml'
-      - name: Business pricing, catalog and order domain tests
-        run: node --test business/quote.test.cjs business/catalog-order.test.cjs
+      - name: Business pricing, catalog, order and transaction tests
+        run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs

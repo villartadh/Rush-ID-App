@@ -1,0 +1,53 @@
+'use strict';
+const {DatabaseSync}=require('node:sqlite');
+const {createCatalog,upsertService}=require('./catalog.cjs');
+const {createOrder,transitionOrder}=require('./order.cjs');
+
+function validateId(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(s))throw new TypeError('Invalid ID');return s;}
+function validateTime(s){if(typeof s!=='string'||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$/.test(s)||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)throw new TypeError('Invalid UTC timestamp');return s;}
+function openBusinessStore(filename){
+  if(typeof filename!=='string'||!filename)throw new TypeError('Database path required');
+  const db=new DatabaseSync(filename);
+  const tx=fn=>{db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}};
+  try{
+    db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL;');
+    tx(()=>{
+      const version=db.prepare('PRAGMA user_version').get().user_version;
+      const appId=db.prepare('PRAGMA application_id').get().application_id;
+      if(version===0){
+        if(appId!==0||db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n!==0)throw new Error('Not an empty business database');
+        db.exec(`CREATE TABLE catalog(id INTEGER PRIMARY KEY CHECK(id=1), snapshot TEXT NOT NULL) STRICT;
+        CREATE TABLE orders(id TEXT PRIMARY KEY, snapshot TEXT NOT NULL) STRICT;
+        CREATE TABLE payments(id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), amount INTEGER NOT NULL CHECK(amount>0), method TEXT NOT NULL CHECK(method IN ('cash','ewallet','bank_transfer')), at TEXT NOT NULL) STRICT;
+        CREATE INDEX payments_order ON payments(order_id);
+        PRAGMA application_id=1380533316; PRAGMA user_version=1;`);
+        db.prepare('INSERT INTO catalog VALUES(1,?)').run(JSON.stringify(createCatalog()));
+      }else if(version!==1||appId!==1380533316)throw new Error('Unsupported business database schema');
+    });
+  }catch(e){db.close();throw e;}
+  const readCatalog=()=>JSON.parse(db.prepare('SELECT snapshot FROM catalog WHERE id=1').get().snapshot);
+  const readOrder=id=>{validateId(id);const row=db.prepare('SELECT snapshot FROM orders WHERE id=?').get(id);if(!row)throw new Error('Order not found');return JSON.parse(row.snapshot);};
+  const paid=id=>db.prepare('SELECT COALESCE(SUM(amount),0) AS total FROM payments WHERE order_id=?').get(id).total;
+  const summary=id=>{const order=readOrder(id),paidCentavos=paid(id);return {order,paidCentavos,balanceCentavos:order.quote.totalCentavos-paidCentavos};};
+  return Object.freeze({
+    getCatalog:()=>readCatalog(),
+    saveService:(service,expectedRevision)=>tx(()=>{const next=upsertService(readCatalog(),service,expectedRevision);db.prepare('UPDATE catalog SET snapshot=? WHERE id=1').run(JSON.stringify(next));return next;}),
+    createOrder:({orderId,selections,at,expectedCatalogRevision})=>tx(()=>{const catalog=readCatalog();if(catalog.revision!==expectedCatalogRevision)throw new Error('Stale catalog revision');const order=createOrder({orderId,catalog,selections,at});db.prepare('INSERT INTO orders VALUES(?,?)').run(order.orderId,JSON.stringify(order));return order;}),
+    getOrder:id=>tx(()=>summary(id)),
+    transitionOrder:(id,request)=>tx(()=>{const current=summary(id);if(request.status==='cancelled'&&current.paidCentavos!==0)throw new Error('Paid order requires refund workflow');if(request.status==='completed'&&current.balanceCentavos!==0)throw new Error('Outstanding balance');const next=transitionOrder(current.order,request);db.prepare('UPDATE orders SET snapshot=? WHERE id=?').run(JSON.stringify(next),id);return next;}),
+    recordPayment:({paymentId,orderId,amountCentavos,method,at})=>tx(()=>{
+      validateId(paymentId);validateId(orderId);validateTime(at);
+      if(!Number.isSafeInteger(amountCentavos)||amountCentavos<=0||!['cash','ewallet','bank_transfer'].includes(method))throw new TypeError('Invalid payment');
+      const existing=db.prepare('SELECT * FROM payments WHERE id=?').get(paymentId);
+      if(existing){if(existing.order_id!==orderId||existing.amount!==amountCentavos||existing.method!==method||existing.at!==at)throw new Error('Payment identity conflict');return {duplicate:true,...summary(orderId)};}
+      const current=summary(orderId);
+      if(['cancelled','completed'].includes(current.order.status)||at<current.order.createdAt)throw new Error('Closed order or invalid payment time');
+      if(amountCentavos>current.balanceCentavos)throw new Error('Payment exceeds balance');
+      db.prepare('INSERT INTO payments VALUES(?,?,?,?,?)').run(paymentId,orderId,amountCentavos,method,at);
+      return {duplicate:false,...summary(orderId)};
+    }),
+    listPayments:id=>{readOrder(id);return db.prepare('SELECT id AS paymentId,order_id AS orderId,amount AS amountCentavos,method,at FROM payments WHERE order_id=? ORDER BY at,id').all(id).map(row=>({...row}));},
+    close:()=>db.close()
+  });
+}
+module.exports={openBusinessStore};
