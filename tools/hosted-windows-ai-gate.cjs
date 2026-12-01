@@ -23,8 +23,8 @@ try {
   // Emit case IDs, status booleans, and bounded lighting-check values from the pinned synthetic fixtures only.
   // These are non-identifying quality measurements, not face geometry, photos or raw logs.
   function lightingDiagnostic(row) {
-    const m = /Warm\/cool side delta (\d+\.\d{2}) · brightness side delta (\d+)/.exec(row.observed?.checks || '');
-    return m ? {temperatureSideDelta:Number(m[1]),brightnessSideDelta:Number(m[2])} : null;
+    const m = /Warm\/cool side delta (\d+\.\d{2}) · brightness side delta (\d+) · opposing rim coverage (\d+\.\d{2})/.exec(row.observed?.checks || '');
+    return m ? {temperatureSideDelta:Number(m[1]),brightnessSideDelta:Number(m[2]),opposingRimCoverage:Number(m[3])} : null;
   }
   const summary = {release:uat.release,status:uat.status,uniqueCases:uat.uniqueCaseCount,runs:uat.runCount,yuNet:uat.yuNetRunCount,referenceStable:uat.originalStable,cleanup:report.cleanup?.status,rows:uat.results.map(x=>({id:x.id,run:x.run,status:x.status,expected:x.expectedStatus,observed:x.observed?.status||null,checks:x.checks,lighting:lightingDiagnostic(x),failureReason:x.failureReason||null}))};
   console.log(JSON.stringify(summary,null,2));

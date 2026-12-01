@@ -91,6 +91,33 @@ assert(mixedResult.metrics.face.temperatureSideDelta > mixedResult.rules.maxLigh
 assert(mixedResult.metrics.face.lumaSideDelta > mixedResult.rules.minLightingLumaDelta);
 assert(mixedResult.issues.some(x => /Warm\/cool lighting is uneven/i.test(x)));
 
+// Rim lighting: strong opposing peripheral colors can be diluted by normal
+// central facial tones; a single warm rim or ordinary luminance shadow is not
+// sufficient. The original threshold stays intact.
+function rimSample(mode) {
+  return rgbaSample(64, 64, (x, y) => {
+    const t = (x + y) % 2 ? 14 : -14;
+    const neutral = [135 + t, 120 + t, 105 + t];
+    const warm = [225 + t, 140 + t, 55 + t];
+    const cool = [65 + t, 105 + t, 185 + t];
+    if (x >= 8 && x < 16) return mode === 'reverse' ? cool : mode === 'shadow' ? [75+t,65+t,55+t] : warm;
+    if (x >= 48 && x < 56) return mode === 'reverse' ? warm : mode === 'paired' ? cool : neutral;
+    return neutral;
+  });
+}
+for (const mode of ['paired', 'reverse']) {
+  const q = analyzePhotoQuality({ ...common, sample: rimSample(mode) });
+  assert(q.metrics.face.temperatureSideDelta < q.rules.maxLightingTemperatureDelta, 'whole-face average misses edge-only signal');
+  assert(q.metrics.face.rimOpposition >= q.rules.minOpposingRimCoverage);
+  assert.strictEqual(q.checks.find(c => c.id === 'lighting').status, 'REVIEW');
+  assert(q.issues.some(x => /Warm\/cool lighting is uneven/i.test(x)));
+}
+for (const mode of ['single', 'shadow']) {
+  const q = analyzePhotoQuality({ ...common, sample: rimSample(mode) });
+  assert.strictEqual(q.checks.find(c => c.id === 'lighting').status, 'PASS');
+}
+assert.strictEqual(analyzeFaceRegion(rimSample('paired'), null, 1200, 1200).rimOppositionAvailable, false);
+
 // Face-region mapping accepts the detector's normalized-coordinate contract.
 const faceStats = analyzeFaceRegion(good, face, 1200, 1200);
 assert.strictEqual(faceStats.available, true);

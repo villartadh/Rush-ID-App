@@ -94,6 +94,38 @@ function analyzeFaceRegion(sample = {}, face = null, sourceWidth = 0, sourceHeig
     }
   }
 
+  // Opposing rim lights can be diluted by the whole-face mean. Sample paired
+  // peripheral bands at the detector box boundary, without changing exposure
+  // sampling. A strong warm/cool pair is required, not just a darker cheek.
+  const edge = [{ count: 0, warm: 0, cool: 0 }, { count: 0, warm: 0, cool: 0 }];
+  if (region.available) {
+    const span = x1 - x0;
+    const margin = Math.ceil(span * 0.18);
+    const outerLeft = Math.max(0, x0 - margin), outerRight = Math.min(width, x1 + margin);
+    const band = Math.max(1, Math.ceil((outerRight - outerLeft) * 0.24));
+    for (let y = y0; y < y1; y++) {
+      for (let side = 0; side < 2; side++) {
+        const start = side === 0 ? outerLeft : Math.max(mid, outerRight - band);
+        const end = side === 0 ? Math.min(mid, outerLeft + band) : outerRight;
+        for (let x = start; x < end; x++) {
+          const i = (y * width + x) * 4;
+          const r = finite(data[i]), g = finite(data[i + 1]), b = finite(data[i + 2]);
+          const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          if (luma < 55 || luma > 235) continue;
+          const chroma = (r - b) / (r + b + 1);
+          edge[side].count++;
+          if (chroma > 0.35) edge[side].warm++;
+          if (chroma < -0.15) edge[side].cool++;
+        }
+      }
+    }
+  }
+  const rimAvailable = edge.every(side => side.count >= 8);
+  const rimOpposition = rimAvailable ? Math.max(
+    Math.min(edge[0].warm / edge[0].count, edge[1].cool / edge[1].count),
+    Math.min(edge[1].warm / edge[1].count, edge[0].cool / edge[0].count)
+  ) : 0;
+
   const left = halves[0], right = halves[1];
   const balanceAvailable = left.count >= 8 && right.count >= 8;
   const leftLuma = left.count ? left.luma / left.count : 0;
@@ -108,6 +140,8 @@ function analyzeFaceRegion(sample = {}, face = null, sourceWidth = 0, sourceHeig
     bright235Ratio: count ? bright235 / count : 0,
     highlightClip247Ratio: count ? clip247 / count : 0,
     lightingBalanceAvailable: balanceAvailable,
+    rimOppositionAvailable: rimAvailable,
+    rimOpposition,
     leftMeanLuma: leftLuma,
     rightMeanLuma: rightLuma,
     lumaSideDelta: balanceAvailable ? Math.abs(leftLuma - rightLuma) : 0,
@@ -186,6 +220,7 @@ function analyzePhotoQuality(input = {}, options = {}) {
     minNormalizedDetail: finite(options.minNormalizedDetail, 2.0),
     maxLightingTemperatureDelta: finite(options.maxLightingTemperatureDelta, 0.22),
     minLightingLumaDelta: finite(options.minLightingLumaDelta, 15),
+    minOpposingRimCoverage: finite(options.minOpposingRimCoverage, 0.20),
     minFaceConfidence: finite(options.minFaceConfidence, 0.65)
   };
 
@@ -195,7 +230,9 @@ function analyzePhotoQuality(input = {}, options = {}) {
   const exposureOk = globalExposureOk && faceExposureOk;
   const contrastOk = stats.available && stats.contrastStdDev >= rules.minContrast && stats.dynamicRange >= rules.minDynamicRange;
   const sharpnessOk = stats.available && stats.laplacianVariance >= rules.minSharpness && stats.normalizedDetail >= rules.minNormalizedDetail;
-  const lightingOk = !faceStats.available || !faceStats.lightingBalanceAvailable || !(faceStats.temperatureSideDelta > rules.maxLightingTemperatureDelta && faceStats.lumaSideDelta > rules.minLightingLumaDelta);
+  const wholeFaceMixed = faceStats.lightingBalanceAvailable && faceStats.temperatureSideDelta > rules.maxLightingTemperatureDelta && faceStats.lumaSideDelta > rules.minLightingLumaDelta;
+  const opposingRimMixed = faceStats.rimOppositionAvailable && faceStats.rimOpposition >= rules.minOpposingRimCoverage;
+  const lightingOk = !faceStats.available || !(wholeFaceMixed || opposingRimMixed);
   const faceDetected = face?.available === true;
   const faceConfidence = Number.isFinite(Number(face?.score)) ? Number(face.score) : null;
   const faceConfidenceOk = faceDetected && (faceConfidence == null || faceConfidence >= rules.minFaceConfidence);
@@ -217,7 +254,7 @@ function analyzePhotoQuality(input = {}, options = {}) {
     { id: 'exposure', label: 'Exposure', status: exposureOk ? 'PASS' : 'REVIEW', detail: stats.available ? (faceStats.available ? `Brightness ${stats.meanLuma.toFixed(0)}/255 · face ${faceStats.meanLuma.toFixed(0)}/255` : `Brightness ${stats.meanLuma.toFixed(0)}/255`) : 'Pixel sample unavailable' },
     { id: 'contrast', label: 'Contrast', status: contrastOk ? 'PASS' : 'REVIEW', detail: stats.available ? `Tonal range ${stats.dynamicRange.toFixed(0)}` : 'Pixel sample unavailable' },
     { id: 'sharpness', label: 'Sharpness', status: sharpnessOk ? 'PASS' : 'REVIEW', detail: stats.available ? `Local detail ${stats.laplacianVariance.toFixed(0)} · normalized ${stats.normalizedDetail.toFixed(2)}` : 'Pixel sample unavailable' },
-    { id: 'lighting', label: 'Lighting balance', status: lightingOk ? 'PASS' : 'REVIEW', detail: faceStats.lightingBalanceAvailable ? `Warm/cool side delta ${faceStats.temperatureSideDelta.toFixed(2)} · brightness side delta ${faceStats.lumaSideDelta.toFixed(0)}` : 'Lighting balance awaiting usable facial tones' },
+    { id: 'lighting', label: 'Lighting balance', status: lightingOk ? 'PASS' : 'REVIEW', detail: faceStats.lightingBalanceAvailable ? `Warm/cool side delta ${faceStats.temperatureSideDelta.toFixed(2)} · brightness side delta ${faceStats.lumaSideDelta.toFixed(0)} · opposing rim coverage ${faceStats.rimOpposition.toFixed(2)}` : 'Lighting balance awaiting usable facial tones' },
     { id: 'face', label: 'Face', status: faceConfidenceOk ? 'PASS' : faceDetected ? 'REVIEW' : 'WAIT', detail: faceDetected ? (faceConfidence == null ? 'Face detected locally' : `Local confidence ${(faceConfidence * 100).toFixed(0)}%`) : 'Run local face detection' },
     { id: 'eyes', label: 'Eyes / landmarks', status: eyesAvailable ? 'PASS' : faceDetected ? 'REVIEW' : 'WAIT', detail: eyesAvailable ? 'Eye line available' : faceDetected ? 'Eye landmarks need review' : 'Waiting for face detection' }
   ];

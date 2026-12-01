@@ -18,7 +18,14 @@ const groups = [...pkg.scripts.test.matchAll(/npm\s+run\s+([^\s&]+)/g)].map(m=>m
 assert(groups.length && new Set(groups).size===groups.length);
 assert.equal(pkg.version,'0.13.5','Update development gate for the next versioned candidate');
 assert.equal(git('merge-base',candidate,'HEAD'),candidate,'Original candidate must be an ancestor');
-assert.equal(git('diff',candidate,'--','src','SOURCE-MANIFEST-v0.13.5.json','package-lock.json'),'','Protected production, release manifest and lockfile differ');
+// AI-LIGHT-006 permits exactly the existing authorized advisory inspector
+// to differ from the immutable imported candidate. All other production paths,
+// including additions/deletions, and release/lock bytes must remain identical.
+const authorizedDevPath = 'src/photo/photo-quality-inspector.js';
+const productionChanges = git('diff','--name-status','--no-renames',candidate,'--','src','SOURCE-MANIFEST-v0.13.5.json','package-lock.json');
+assert([ '', 'M\t'+authorizedDevPath ].includes(productionChanges), 'Unexpected production or release/lock changes: '+productionChanges);
+const protectedResult = require('./ldc/lib/protected-contracts').verifyProtectedSource();
+assert.equal(protectedResult.status,'PASS','Accepted baseline protection');
 const worktree = fs.mkdtempSync(path.join(os.tmpdir(),'rush-immutable-candidate-'));
 let attached = false;
 try {
