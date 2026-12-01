@@ -13,7 +13,7 @@ function paymentReceipt(order,payment){
     items:order.quote.items.map(item=>({...item}))
   };
 }
-function salesReport({from,to,payments,orders}){
+function salesReport({from,to,payments,refunds=[],orders}){
   const collectionsByMethod={cash:0,ewallet:0,bank_transfer:0};
   let collectionsCentavos=0,completedSalesCentavos=0;
   const services=new Map();
@@ -21,6 +21,13 @@ function salesReport({from,to,payments,orders}){
     if(!Object.hasOwn(collectionsByMethod,p.method))throw new Error('Unknown payment method');
     collectionsByMethod[p.method]=add(collectionsByMethod[p.method],p.amountCentavos);
     collectionsCentavos=add(collectionsCentavos,p.amountCentavos);
+  }
+  const refundsByMethod={cash:0,ewallet:0,bank_transfer:0};
+  let refundsCentavos=0;
+  for(const r of refunds){
+    if(!Object.hasOwn(refundsByMethod,r.method))throw new Error('Unknown refund method');
+    refundsByMethod[r.method]=add(refundsByMethod[r.method],r.amountCentavos);
+    refundsCentavos=add(refundsCentavos,r.amountCentavos);
   }
   for(const o of orders){
     completedSalesCentavos=add(completedSalesCentavos,o.quote.totalCentavos);
@@ -34,6 +41,7 @@ function salesReport({from,to,payments,orders}){
     }
   }
   return {from,to,currency:'PHP',collectionsCentavos,collectionsByMethod,paymentCount:payments.length,
+    refundsCentavos,refundsByMethod,refundCount:refunds.length,netCollectionsCentavos:collectionsCentavos-refundsCentavos,
     completedSalesCentavos,completedOrderCount:orders.length,services:[...services.values()]};
 }
 module.exports={paymentReceipt,salesReport};
