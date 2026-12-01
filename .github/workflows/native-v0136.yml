@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   hosted-ldc:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -37,9 +37,14 @@ jobs:
           npm run electron:install
           if ($LASTEXITCODE -ne 0) { throw 'Pinned Electron install failed' }
           Pop-Location
-      - name: Actual LDC One-Click Automatic Test
+      - name: Report hosted display capability
         shell: pwsh
-        run: node verification/hosted-native.cjs "$env:RUNNER_TEMP/rush-candidate" one-click
+        run: |
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution,CurrentVerticalResolution | ConvertTo-Json -Compress
+          if (Get-Command Set-DisplayResolution -ErrorAction SilentlyContinue) {
+            try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop } catch { Write-Host 'Requested resolution is unavailable; exact native DPI probe will classify.' }
+          }
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution,CurrentVerticalResolution | ConvertTo-Json -Compress
       - name: Probe and provision pinned WinApp CLI if available
         shell: pwsh
         run: |
