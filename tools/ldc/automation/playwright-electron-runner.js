@@ -379,6 +379,8 @@ async function main() {
 
         // Face detection is part of this acceptance suite. Trigger the production control
         // without opening the advanced details panel; the same production click handler runs.
+        const priorFaceEventIds = await page.evaluate(async () => (await window.RushDiagnostics.snapshot())
+          .filter(e => e.category === 'FACE' && e.message === 'Local detection response received').map(e => e.id));
         await page.locator('#detectFace').evaluate(el => el.click());
         await page.waitForFunction(() => {
           const b = document.querySelector('#detectFace');
@@ -386,7 +388,18 @@ async function main() {
         }, null, { timeout: 45000 });
         await page.waitForTimeout(250);
 
-        const observed = await page.evaluate(() => {
+        const observed = await page.evaluate(async priorIds => {
+          let fresh = [];
+          for (let attempt = 0; attempt < 20; attempt++) {
+            fresh = (await window.RushDiagnostics.snapshot()).filter(e => e.category === 'FACE' &&
+              e.message === 'Local detection response received' && !priorIds.includes(e.id));
+            if (fresh.length) break;
+            await new Promise(resolve => setTimeout(resolve, 100));
+          }
+          let detection = null;
+          if (fresh.length === 1) {
+            try { detection = JSON.parse(fresh[0].details); } catch {}
+          }
           const panel = document.querySelector('#aiQualityInspector');
           const faceStatus = (document.querySelector('#faceDetectStatus')?.textContent || '').trim();
           const aiStatus = (document.querySelector('#aiStatus')?.textContent || '').trim();
@@ -398,16 +411,18 @@ async function main() {
             issues: (document.querySelector('#aiQualityIssues')?.textContent || '').replace(/\\s+/g, ' ').trim(),
             faceStatus,
             aiStatus,
-            faceDetected: /face detected|face and eye line detected/i.test(faceStatus) || /face detected|face \\+ eye line detected/i.test(aiStatus)
+            detectorVersion: detection?.detector || null,
+            faceDetected: detection?.found === true && /^(Face detected locally|Face and eye line detected locally)/i.test(faceStatus)
           };
-        });
+        }, priorFaceEventIds);
 
         const expectedStatus = String(testCase.expectedStatus || '').toUpperCase();
         const statusOk = observed.status === expectedStatus;
-        const faceOk = testCase.requireFaceDetection === false ? true : observed.faceDetected;
+        const faceOk = observed.faceDetected === true;
+        const providerOk = observed.detectorVersion === 'yunet-local-0.9.17';
         const issueNeedle = String(testCase.expectedIssueContains || '').trim();
         const issueOk = !issueNeedle || observed.issues.toLowerCase().includes(issueNeedle.toLowerCase());
-        const pass = statusOk && faceOk && issueOk;
+        const pass = statusOk && faceOk && issueOk && providerOk;
 
         const shotPath = path.join(uatDir, `${testCase.id}-run${runNumber}.png`);
         await page.screenshot({ path: shotPath, fullPage: false });
@@ -422,7 +437,7 @@ async function main() {
           expectedStatus,
           expectedIssueContains: testCase.expectedIssueContains || null,
           observed,
-          checks: { statusOk, faceOk, issueOk },
+          checks: { statusOk, faceOk, issueOk, providerOk },
           status: pass ? 'PASS' : 'FAIL',
           screenshot: relative(shotPath, sessionDir)
         };
@@ -447,7 +462,7 @@ async function main() {
                 fixture: testCase.file, fixtureSha256: null,
                 expectedStatus: String(testCase.expectedStatus || '').toUpperCase(),
                 expectedIssueContains: testCase.expectedIssueContains || null,
-                observed: null, checks: { statusOk: false, faceOk: false, issueOk: false },
+                observed: null, checks: { statusOk: false, faceOk: false, issueOk: false, providerOk: false },
                 status: 'FAIL', screenshot: null, failureReason: 'CASE_EXECUTION_ERROR'
               });
             } else {
@@ -475,6 +490,7 @@ async function main() {
         uniqueCaseCount: new Set(results.map(item => item.id)).size,
         runCount: results.length,
         originalStable,
+        yuNetRunCount: results.filter(item => item.checks.providerOk && item.checks.faceOk).length,
         results
       };
       const resultPath = path.join(uatDir, 'ai-photo-uat-report.json');
@@ -484,6 +500,7 @@ async function main() {
         report: { path: relative(resultPath, sessionDir), sha256: sha256(resultPath) },
         uniqueCaseCount: uatReport.uniqueCaseCount,
         runCount: uatReport.runCount,
+        yuNetRunCount: uatReport.yuNetRunCount,
         originalStable
       };
       if (uatReport.status !== 'PASS') {
