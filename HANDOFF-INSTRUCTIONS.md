@@ -1,3 +1,17 @@
+# Current handoff — development / USDM v1.2
+
+- Canonical repository: https://github.com/villartadh/Rush-ID-App; public by owner authorization.
+- Governing framework: [USDM v1.2, Library version 2](https://chatgpt.com/library?file_id=libfile_7ba15f0307b081918904eeb08a3cf872&account_id=personal); project contracts in AGENTS.md.
+- Accepted baseline: v0.12.121 (protected production manifest in tools/ldc/protected-baseline-v0.12.121.json; accepted source archive is separate; no baseline Git SHA asserted).
+- Immutable imported candidate: v0.13.5, 2f03a341a6eae8b529749cd6c7f3da1bfd9449f3, NOT PROMOTED. Development parent a4812b2d98d830ca1221d90006f99b3a71be8759 adds UAT failure reporting, production source unchanged.
+- Active branch: development/uat-hardening. Main is reserved; no release promotion. Original release manifest intentionally unchanged in development.
+- Current milestone: bootstrap hosted engineering CI on this branch, preserving historical regression and mocked failure-path checks. GitHub Actions is authoritative for exact run evidence; no previous hosted runs were observed.
+- Development identity gap: standard release regression failed only at the final packaging integrity assertion on changed harness bytes (159/160 groups passed). The original candidate packaging test passed 1544/1544 in its immutable checkout. Development-only gate executes all behavior checks against development and the unmodified packaging test against the exact original candidate. Exact new release packaging remains pending; no release gate is weakened.
+- Next: observe the first hosted engineering run; repair actual failures under USDM retry limits. Then validate locked native runtime and exact Windows/AI acceptance, including real seven-photo inference and applicable scaling/print proof, separately from mocked checks. Do not advance dependent product work while engineering readiness is unverified.
+- Main branch protection endpoint reported not protected; no settings changed. No physical UAT or release acceptance claimed.
+
+## Historical handoff records
+
 # Handoff Instructions - v0.12.121
 
 Treat v0.12.119 as the accepted/protected baseline and v0.12.120 as rejected immutable evidence. Continue only from the v0.12.121 Source Candidate. Do not redesign the proven App Status UI; this candidate repairs only hidden-state automation action support.

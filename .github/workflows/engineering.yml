@@ -1,0 +1,36 @@
+name: Rush ID engineering
+on:
+  push:
+    branches: ['development/**', 'develop', 'candidate/**']
+  pull_request:
+    branches: ['development/**', 'develop', 'main']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rush-engineering-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  engineering-linux:
+    name: Linux engineering regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Locked dependencies
+        run: npm ci
+      - name: Source-tree preflight (not native acceptance)
+        run: node tools/pilot-preflight-v0.13.5.js
+      - name: Protected source
+        run: node -e 'const r=require("./tools/ldc/lib/protected-contracts").verifyProtectedSource(); console.log(JSON.stringify({baseline:r.baseline,status:r.status,unchanged:r.unchangedFileCount,authorized:r.authorizedChangeCount,failures:r.failureCount})); if(r.status!=="PASS")process.exit(1)'
+      - name: UAT harness mocked failure paths
+        run: node tests/ai-photo-uat-failure-paths.dev.cjs .
+      - name: Development regression and immutable candidate integrity
+        run: node tools/development-engineering-gate.cjs
