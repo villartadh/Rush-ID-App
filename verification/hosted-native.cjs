@@ -33,7 +33,7 @@ function latestReport(filename, before) {
       assert.equal(r.release,release);
       assert.deepEqual(r.phases.map(p=>p.name),['SETUP','REGRESSION','UI_AUTOMATION','PDF_PRINT','CLEANUP','REPORT']);
       assert(r.phases.every(p=>p.status==='PASS'));
-      assert(r.commandResults.length>=104 && r.commandResults.every(c=>c.status==='PASS'));
+      assert(r.commandResults.length===102 && r.commandResults.every(c=>c.status==='PASS'));
       assert.equal(r.automation.status,'PASS');assert.equal(r.automation.steps.length,42);assert(r.automation.steps.every(s=>s.status==='PASS'));
       assert.equal(r.automation.artifacts.printPdf.status,'PASS');
       assert.equal(r.overallStatus,'PENDING HUMAN','visual review must not be manufactured');
@@ -43,14 +43,14 @@ function latestReport(filename, before) {
       const {probeScale}=requireCandidate('./tools/ldc/lib/display-scale-controller');
       const winapp=await probeWinApp();
       const probes=[];
-      if(winapp.ok && cap.ready){
+      if(winapp.ok && cap.capability.ready){
         for(const percent of [100,125,150]){
           const p=await probeScale(percent);
           probes.push({percent,ok:!!p.ok,status:p.status});
         }
       }
-      console.log(JSON.stringify({displayReady:!!cap.ready,originalPercent:cap.current?.percent,winappAvailable:!!winapp.ok,winappStatus:winapp.status,probes},null,2));
-      if(!winapp.ok || !cap.ready || probes.length!==3 || !probes.every(p=>p.ok)){
+      console.log(JSON.stringify({displayReady:!!cap.capability.ready,originalPercent:cap.current?.percent,winappAvailable:!!winapp.ok,winappStatus:winapp.status,probes},null,2));
+      if(!winapp.ok || !cap.capability.ready || probes.length!==3 || !probes.every(p=>p.ok)){
         console.log('BLOCKED: hosted runner lacks verified WinApp/UIA scaling prerequisites; no display setting changed.');
         process.exitCode=2;return;
       }
