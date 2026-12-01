@@ -34,3 +34,34 @@ jobs:
         run: node tests/ai-photo-uat-failure-paths.dev.cjs .
       - name: Development regression and immutable candidate integrity
         run: node tools/development-engineering-gate.cjs
+  engineering-windows:
+    name: Windows engineering and Electron runtime
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Preserve manifest bytes on Windows
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Locked dependencies
+        run: npm ci
+      - name: Runtime compatibility
+        run: npm run check:runtime
+      - name: Install pinned Electron binary
+        run: npm run electron:install
+      - name: Protected source
+        run: node -e 'const r=require("./tools/ldc/lib/protected-contracts").verifyProtectedSource(); console.log(JSON.stringify({baseline:r.baseline,status:r.status,unchanged:r.unchangedFileCount,authorized:r.authorizedChangeCount,failures:r.failureCount})); if(r.status!=="PASS")process.exit(1)'
+      - name: UAT harness mocked failure paths
+        run: node tests/ai-photo-uat-failure-paths.dev.cjs .
+      - name: Development regression and immutable candidate integrity
+        run: node tools/development-engineering-gate.cjs
+      - name: Hosted Windows Electron workflow and PDF proof
+        run: node tools/hosted-windows-runtime-gate.cjs
