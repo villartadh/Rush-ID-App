@@ -10,7 +10,7 @@ function createQuote(lines) {
   if (!Array.isArray(lines) || !lines.length || lines.length > 100) throw new RangeError('quote requires 1–100 lines');
   const ids = new Set();
   let totalCentavos = 0;
-  const items = lines.map(line => {
+  const items = Array.from(lines, line => {
     if (!line || typeof line !== 'object') throw new TypeError('invalid line');
     const { serviceId, name } = line;
     if (typeof serviceId !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(serviceId) || ids.has(serviceId)) throw new TypeError('invalid or duplicate service ID');
