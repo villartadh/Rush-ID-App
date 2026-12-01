@@ -5,6 +5,7 @@ const {pathToFileURL}=require('node:url');
 const {createAdminStore}=require('../src/infrastructure/persistence/admin-store.js');
 const {openBusinessStore}=require('./store.cjs');
 const {createDesktopService}=require('./desktop-service.cjs');
+const {createDesktopBackup}=require('./desktop-backup.cjs');
 // Standalone development pilot; never open the existing photo/history database.
 let root=path.join(app.getPath('appData'),'Rush-ID-Business-Pilot');
 // Hosted tests use a newly created, empty temporary directory only.
@@ -25,7 +26,7 @@ function handle(name,fn){ipcMain.handle(name,(event,...args)=>{if(!trusted(event
 if(locked)app.whenReady().then(()=>{
   const admin=createAdminStore({app,safeStorage,log:()=>{}});
   store=openBusinessStore(path.join(root,'business.sqlite'));
-  const action=createDesktopService({store,admin});
+  const action=createDesktopService({store,admin,backup:createDesktopBackup({root,store})});
   handle('business:status',()=>admin.getStatus());
   handle('business:setup',(pin,confirm)=>fs.existsSync(admin.file)?{ok:false,error:'Existing credential cannot be replaced here.'}:admin.setup(pin,confirm));
   handle('business:unlock',pin=>admin.unlock(pin));

@@ -28,9 +28,16 @@ async function main(){
     await $('cancelConfirm').check();await $('cancel').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Order cancelled.');
     stage='daily report';await $('report').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Daily report displayed.');
     assert((await $('reportView').textContent()).includes('Net collections:'));
-    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');assert.equal(await $('reportView').textContent(),'');assert.equal(await $('ledger').textContent(),'');
+    stage='managed backup';await $('backupCreate').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Backup created.');
+    const backupId=await $('backupSelect').inputValue();assert(backupId);
+    await $('backupVerify').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Backup verified.');
+    await $('recoveryConfirm').check();await $('backupRecover').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Recovery copy created.');
+    assert((await $('backupView').textContent()).includes('Live database unchanged.'));
+    assert(fs.existsSync(path.join(dir,'business-backups',backupId,'manifest.json')));
+    assert.equal(fs.readdirSync(path.join(dir,'business-recoveries')).length,1);
+    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');assert.equal(await $('reportView').textContent(),'');assert.equal(await $('ledger').textContent(),'');assert.equal(await $('backupView').textContent(),'');assert.equal(await $('backupSelect').count(),1);assert.equal(await $('backupSelect').locator('option').count(),0);
     stage='cleanup';await app.close();app=null;assert(fs.existsSync(path.join(dir,'business.sqlite')));assert(fs.readFileSync(path.join(dir,'data','admin-security.dat'),'utf8').startsWith('SAFE1:'));
-    console.log('PASS: sandbox, real Windows PIN, protected catalog, order, local payment, completion, acknowledgment, cancellation refund, daily report, lock, encrypted credential.');
+    console.log('PASS: sandbox, real Windows PIN, protected catalog, order, local payment, completion, acknowledgment, cancellation refund, daily report, verified backup and isolated recovery, lock, encrypted credential.');
   }catch{throw Error('Business desktop gate failed at stage: '+stage);}
   finally{if(app)await app.close();fs.rmSync(dir,{recursive:true,force:true});}
 }

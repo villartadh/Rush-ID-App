@@ -8,7 +8,7 @@ function dayWindow(day){
   return {from,to};
 }
 // Trusted main-process boundary. No renderer-supplied paths, SQL, or arbitrary methods.
-function createDesktopService({store,admin}){
+function createDesktopService({store,admin,backup}){
   const routes=new Map([
     ['catalog',()=>store.getCatalog()],
     ['saveService',p=>store.saveService(p.service,p.expectedRevision)],
@@ -21,6 +21,7 @@ function createDesktopService({store,admin}){
     ['refund',p=>{if(typeof p.orderId!=='string')throw Error('Order required');return store.recordRefund({...p,expectedOrderId:p.orderId});}],
     ['report',p=>store.getSalesReport(dayWindow(p.day))]
   ]);
+  if(backup){routes.set('backupList',()=>backup.list());routes.set('backupCreate',()=>backup.create());routes.set('backupVerify',p=>backup.verify(p.backupId));routes.set('backupRecover',p=>{if(p.confirm!==true)throw Error('Recovery confirmation required');return backup.recover(p.backupId);});}
   return (operation,token,payload={})=>{
     if(!admin.requireAdmin(token).ok)return {ok:false,code:'ADMIN_REQUIRED',error:'Unlock the administrator session first.'};
     if(!routes.has(operation)||!payload||typeof payload!=='object'||Array.isArray(payload))return {ok:false,code:'INVALID_REQUEST',error:'Invalid business request.'};
