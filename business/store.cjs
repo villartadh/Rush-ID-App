@@ -2,6 +2,7 @@
 const {DatabaseSync}=require('node:sqlite');
 const {createCatalog,upsertService}=require('./catalog.cjs');
 const {createOrder,transitionOrder}=require('./order.cjs');
+const {paymentReceipt,salesReport}=require('./report.cjs');
 
 function validateId(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(s))throw new TypeError('Invalid ID');return s;}
 function validateTime(s){if(typeof s!=='string'||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$/.test(s)||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)throw new TypeError('Invalid UTC timestamp');return s;}
@@ -34,7 +35,7 @@ function openBusinessStore(filename){
     saveService:(service,expectedRevision)=>tx(()=>{const next=upsertService(readCatalog(),service,expectedRevision);db.prepare('UPDATE catalog SET snapshot=? WHERE id=1').run(JSON.stringify(next));return next;}),
     createOrder:({orderId,selections,at,expectedCatalogRevision})=>tx(()=>{const catalog=readCatalog();if(catalog.revision!==expectedCatalogRevision)throw new Error('Stale catalog revision');const order=createOrder({orderId,catalog,selections,at});db.prepare('INSERT INTO orders VALUES(?,?)').run(order.orderId,JSON.stringify(order));return order;}),
     getOrder:id=>tx(()=>summary(id)),
-    transitionOrder:(id,request)=>tx(()=>{const current=summary(id);if(request.status==='cancelled'&&current.paidCentavos!==0)throw new Error('Paid order requires refund workflow');if(request.status==='completed'&&current.balanceCentavos!==0)throw new Error('Outstanding balance');const next=transitionOrder(current.order,request);db.prepare('UPDATE orders SET snapshot=? WHERE id=?').run(JSON.stringify(next),id);return next;}),
+    transitionOrder:(id,request)=>tx(()=>{const current=summary(id);if(request.status==='cancelled'&&current.paidCentavos!==0)throw new Error('Paid order requires refund workflow');if(request.status==='completed'){if(current.balanceCentavos!==0)throw new Error('Outstanding balance');const latest=db.prepare('SELECT MAX(at) AS at FROM payments WHERE order_id=?').get(id).at;if(latest&&request.at<latest)throw new Error('Completion precedes payment');}const next=transitionOrder(current.order,request);db.prepare('UPDATE orders SET snapshot=? WHERE id=?').run(JSON.stringify(next),id);return next;}),
     recordPayment:({paymentId,orderId,amountCentavos,method,at})=>tx(()=>{
       validateId(paymentId);validateId(orderId);validateTime(at);
       if(!Number.isSafeInteger(amountCentavos)||amountCentavos<=0||!['cash','ewallet','bank_transfer'].includes(method))throw new TypeError('Invalid payment');
@@ -47,6 +48,18 @@ function openBusinessStore(filename){
       return {duplicate:false,...summary(orderId)};
     }),
     listPayments:id=>{readOrder(id);return db.prepare('SELECT id AS paymentId,order_id AS orderId,amount AS amountCentavos,method,at FROM payments WHERE order_id=? ORDER BY at,id').all(id).map(row=>({...row}));},
+    getPaymentReceipt:paymentId=>tx(()=>{
+      validateId(paymentId);
+      const row=db.prepare('SELECT id AS paymentId,order_id AS orderId,amount AS amountCentavos,method,at FROM payments WHERE id=?').get(paymentId);
+      if(!row)throw new Error('Payment not found');
+      return paymentReceipt(readOrder(row.orderId),row);
+    }),
+    getSalesReport:({from,to})=>tx(()=>{
+      validateTime(from);validateTime(to);if(from>=to)throw new RangeError('Invalid report interval');
+      const payments=db.prepare('SELECT id AS paymentId,order_id AS orderId,amount AS amountCentavos,method,at FROM payments WHERE at>=? AND at<? ORDER BY at,id').all(from,to);
+      const orders=db.prepare("SELECT snapshot FROM orders WHERE json_extract(snapshot,'$.status')='completed' AND json_extract(snapshot,'$.updatedAt')>=? AND json_extract(snapshot,'$.updatedAt')<? ORDER BY id").all(from,to).map(r=>JSON.parse(r.snapshot));
+      return salesReport({from,to,payments,orders});
+    }),
     close:()=>db.close()
   });
 }
