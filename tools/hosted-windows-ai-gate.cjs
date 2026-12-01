@@ -20,8 +20,13 @@ try {
   const r = spawnSync(process.execPath,[path.join(root,'tools/ldc/automation/playwright-electron-runner.js'),'--session-dir',session,'--plan',planPath],{cwd:root,encoding:'utf8',timeout:10*60*1000,maxBuffer:8*1024*1024});
   const report = JSON.parse(fs.readFileSync(path.join(session,'automation-report.json'),'utf8'));
   const uat = JSON.parse(fs.readFileSync(path.join(session,'automation/ai-photo-uat/ai-photo-uat-report.json'),'utf8'));
-  // Only emit case IDs and status booleans; no photos, biometrics, trace, raw logs, or screenshot.
-  const summary = {release:uat.release,status:uat.status,uniqueCases:uat.uniqueCaseCount,runs:uat.runCount,yuNet:uat.yuNetRunCount,referenceStable:uat.originalStable,cleanup:report.cleanup?.status,rows:uat.results.map(x=>({id:x.id,run:x.run,status:x.status,expected:x.expectedStatus,observed:x.observed?.status||null,checks:x.checks,failureReason:x.failureReason||null}))};
+  // Emit case IDs, status booleans, and bounded lighting-check values from the pinned synthetic fixtures only.
+  // These are non-identifying quality measurements, not face geometry, photos or raw logs.
+  function lightingDiagnostic(row) {
+    const m = /Warm\/cool side delta (\d+\.\d{2}) · brightness side delta (\d+)/.exec(row.observed?.checks || '');
+    return m ? {temperatureSideDelta:Number(m[1]),brightnessSideDelta:Number(m[2])} : null;
+  }
+  const summary = {release:uat.release,status:uat.status,uniqueCases:uat.uniqueCaseCount,runs:uat.runCount,yuNet:uat.yuNetRunCount,referenceStable:uat.originalStable,cleanup:report.cleanup?.status,rows:uat.results.map(x=>({id:x.id,run:x.run,status:x.status,expected:x.expectedStatus,observed:x.observed?.status||null,checks:x.checks,lighting:lightingDiagnostic(x),failureReason:x.failureReason||null}))};
   console.log(JSON.stringify(summary,null,2));
   assert.equal(r.error,undefined);
   assert.equal(r.status,0);
