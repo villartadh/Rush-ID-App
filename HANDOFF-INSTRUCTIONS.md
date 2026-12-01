@@ -1,3 +1,11 @@
+# Current handoff — Business Layer / USDM v1.2
+
+- Accepted v0.13.6: aa83823d538a0181d9f05f205c6d2f6f6c5f8968; [release and immutable source tag](https://github.com/villartadh/Rush-ID-App/releases/tag/v0.13.6), accepted/v0.13.6. Archive SHA256 d4494afe0b27a6c2b76d548dc7b2048917ebb0ac9ccbb309a3f8f5d84f84bbdb. Owner attested all three human gates and authorized promotion; [acceptance](https://github.com/villartadh/Rush-ID-App/issues/1), [publication verification](https://github.com/villartadh/Rush-ID-App/actions/runs/46588878325). v0.12.121 rollback preserved; main unrelated history, unchanged.
+- Active development: development/business-layer. First slice: standalone PHP-centavo quote calculation, immutable price snapshots, invalid input and overflow rejection; no payment, persistence, printing or UI integration. Run node --test business/quote.test.cjs; exact accepted app diff guard on both OS. Full prior app engineering evidence remains applicable to the unchanged accepted app; new application candidate requires full gates. Next after verified pricing core: authorized service catalog and order lifecycle design, then isolated integration with regression and UAT.
+- Canonical USDM: see AGENTS.md. No customer data in public GitHub, no promotion without exact package evidence and authorization.
+
+## Previous handoff (historical)
+
 # Current handoff — development / USDM v1.2
 
 - Canonical repository: https://github.com/villartadh/Rush-ID-App; public by owner authorization.

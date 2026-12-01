@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   engineering-linux:
+    if: github.ref_name != 'development/business-layer'
     name: Linux engineering regression
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -42,6 +43,7 @@ jobs:
           path: /tmp/rush-id-maker-v0.13.6-source-candidate.zip*
           if-no-files-found: error
   engineering-windows:
+    if: github.ref_name != 'development/business-layer'
     name: Windows engineering and Electron runtime
     runs-on: windows-latest
     timeout-minutes: 25
@@ -90,3 +92,24 @@ jobs:
           if ((Get-FileHash -Algorithm SHA256 $model).Hash.ToLowerInvariant() -ne '8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4') { throw 'YuNet model checksum mismatch' }
       - name: Real seven-photo Step 2 YuNet engineering gate
         run: node tools/hosted-windows-ai-gate.cjs
+  business-foundation:
+    if: github.ref_name == 'development/business-layer'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact accepted application remains unchanged
+        shell: bash
+        run: |
+          git diff --exit-code aa83823d538a0181d9f05f205c6d2f6f6c5f8968 HEAD -- . ':!business/**' ':!AGENTS.md' ':!HANDOFF-INSTRUCTIONS.md' ':!.github/workflows/engineering.yml'
+      - name: Business pricing domain tests
+        run: node --test business/quote.test.cjs
