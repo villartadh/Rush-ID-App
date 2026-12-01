@@ -1,15 +1,15 @@
 {
-  "schemaVersion": 57,
+  "schemaVersion": 58,
   "project": "rush-id-maker",
-  "version": "0.13.5",
-  "releaseName": "advanced-ai-phase1-automated-seven-photo-uat-gate",
-  "releaseArchive": "rush-id-maker-v0.13.5-source-candidate-advanced-ai-phase1-automated-seven-photo-uat-gate.zip",
-  "handoffArchive": "rush-id-maker-handoff-v0.13.5.zip",
+  "version": "0.13.6",
+  "releaseName": "advanced-ai-phase1-mixed-lighting-quality-repair",
+  "releaseArchive": "rush-id-maker-v0.13.6-source-candidate.zip",
+  "handoffArchive": null,
   "supportArchive": null,
   "acceptedEngineeringBaseline": "v0.12.121",
   "acceptedProductionBehaviorBaseline": "v0.12.121 accepted core-operator baseline",
   "rollbackBaseline": "v0.12.119",
-  "candidateStatus": "LOCAL ENGINEERING PASS / NOT PROMOTED - separate seven-photo Step 2/YuNet UAT automation is implemented and locally contract-verified; actual Windows focused UAT, One-Click, and exact-HWND/WGC scaling remain mandatory.",
+  "candidateStatus": "VERSIONED CANDIDATE / NOT PROMOTED / exact candidate verification pending",
   "protectedProductionSource": {
     "baseline": "0.12.121",
     "behaviorBaseline": "0.12.121",
@@ -27,7 +27,7 @@
     "failureCount": 0
   },
   "automaticTestGate": {
-    "plan": "tools/ldc/automation/plan-v0.13.5.json",
+    "plan": "tools/ldc/automation/plan-v0.13.6.json",
     "driver": "playwright-core",
     "driverVersion": "1.63.0",
     "electronVersion": "44.2.0",
@@ -37,11 +37,11 @@
     "printToPdfAutomatedOnWindows": true,
     "visualReviewRequiredBeforeSupportArchive": true,
     "physicalPrintAutomated": false,
-    "releaseRegistry": "tools/ldc/automation/registry-v0.13.5.json",
+    "releaseRegistry": "tools/ldc/automation/registry-v0.13.6.json",
     "requiredRegistryIds": 104,
     "focusedAiPhotoUat": {
       "button": "Run 7-Photo AI UAT",
-      "plan": "tools/ldc/automation/plan-ai-uat-v0.13.5.json",
+      "plan": "tools/ldc/automation/plan-ai-uat-v0.13.6.json",
       "fixtureManifest": "tools/ldc/fixtures/ai-photo-uat/manifest.json",
       "caseCount": 7,
       "liveWindowsResult": "PENDING"
@@ -50,7 +50,7 @@
   "displayScalingAcceptance": {
     "acceptedRelease": "v0.12.121",
     "result": "REQUIRED",
-    "reason": "v0.13.5 changes LDC acceptance tooling and must prove the exact candidate remains coherent at 100/125/150%; production Step 2 behavior is inherited from v0.13.4.",
+    "reason": "Exact v0.13.6 candidate native acceptance required.",
     "primaryNativeProvider": "Microsoft WinApp CLI 0.7.0",
     "windowIdentity": "exact HWND through Windows UI Automation",
     "captureMode": "WinApp ui record mode=wgc with frame artifacts",
@@ -65,12 +65,13 @@
     "repeatRequiredForV0.13.1": true,
     "repeatRequiredForV0.13.2": true,
     "repeatRequiredForV0.13.4": true,
-    "repeatRequiredForV0.13.5": true
+    "repeatRequiredForV0.13.5": true,
+    "repeatRequiredForV0.13.6": true
   },
   "physicalPrintAcceptance": {
     "acceptedReference": "v0.12.121",
-    "status": "NOT REQUIRED",
-    "reason": "Layout/raster/PrintEngine/printer-handoff source files are unchanged.",
+    "status": "PENDING APPLICABILITY / HUMAN ACCEPTANCE",
+    "reason": "Layout/raster/PrintEngine/printer handoff unchanged; no new physical proof claimed. Confirm applicable physical review before promotion.",
     "requiredForV0.13.0": false,
     "requiredForV0.13.1": false,
     "requiredForV0.13.2": false,
@@ -79,7 +80,7 @@
   },
   "documentationContract": {
     "releaseIndex": "docs/releases/README.md",
-    "currentDossier": "docs/releases/v0.13.5/RELEASE-DOSSIER-v0.13.5.md",
+    "currentDossier": "docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md",
     "acceptanceRecord": "docs/acceptance/ACCEPTANCE-RECORD-v0.12.121.md",
     "historicalRecords": "docs/releases/<version>/"
   },
@@ -94,63 +95,33 @@
     "separateSourceHandoffSupportArtifacts": true
   },
   "sourceIntegrity": {
-    "manifest": "SOURCE-MANIFEST-v0.13.5.json",
+    "manifest": "SOURCE-MANIFEST-v0.13.6.json",
     "sha256List": "SOURCE-SHA256.txt",
-    "fileCount": 1544
+    "fileCount": 1571
   },
   "pilotPreflight": {
-    "result": "PASS",
-    "requiredFailures": 0,
-    "advisories": 5,
-    "host": "non-Windows engineering host",
-    "evidence": "docs/releases/v0.13.5/evidence/pilot-preflight.json"
+    "status": "PENDING EXACT CANDIDATE VERIFICATION"
   },
   "engineeringTargetedGate": {
-    "sessionId": "LDC-20261021091347-29B3D7",
-    "result": "LOCAL CONTRACT PASS / WINDOWS AI UAT NOT APPLICABLE",
-    "commandResults": "v0.13.5 current-release contract suite PASS",
-    "phaseSummary": "SETUP PASS / AI_UAT_CONTRACT PASS / AI_PHOTO_UAT NOT APPLICABLE / CLEANUP PASS / REPORT PASS",
-    "evidence": "docs/releases/v0.13.5/evidence/LOCAL-ENGINEERING-DECISION.md"
+    "status": "PENDING EXACT CANDIDATE VERIFICATION"
   },
   "engineeringFullGate": {
-    "sessionId": null,
-    "result": "LOCAL PASS (SEGMENTED) / WINDOWS PENDING",
-    "commandResults": "160/160 package test groups verified across segmented execution",
-    "fullRegression": "PASS (segmented due host tool timeout after 136/160; remaining 24/24 independently PASS)",
-    "windowsAcceptance": "PENDING",
-    "evidence": "docs/releases/v0.13.5/evidence/LOCAL-ENGINEERING-DECISION.md"
+    "status": "PENDING EXACT CANDIDATE VERIFICATION"
   },
-  "releaseTitle": "Advanced AI Phase 1: Automated Seven-Photo UAT Gate",
+  "releaseTitle": "Advanced AI Phase 1: Mixed Lighting Quality Repair",
   "historicalRegression": {
-    "runner": "tools/full-regression-v0.13.5.js",
-    "status": "PASS (SEGMENTED LOCAL VERIFICATION)",
-    "groupCount": 160,
-    "passed": 160,
-    "failed": 0,
-    "evidence": "docs/releases/v0.13.5/evidence/LOCAL-ENGINEERING-DECISION.md"
+    "status": "PENDING EXACT CANDIDATE VERIFICATION",
+    "runner": "tools/full-regression-v0.13.6.js"
   },
   "acceptedBaseline": "0.12.121",
-  "status": "LOCAL ENGINEERING CANDIDATE / WINDOWS SEVEN-PHOTO UAT + STANDARD WINDOWS ACCEPTANCE PENDING",
-  "fileCount": 1544,
+  "status": "CANDIDATE / NOT PROMOTED",
+  "fileCount": 1571,
   "advancedAiPhase1": {
-    "controlledRealPhotoCalibration": "PASS",
-    "controlledCases": "7/7",
-    "repeatability": "10/10 stable runs per case",
-    "evidence": "docs/releases/v0.13.4/evidence/real-photo-uat-calibration.json",
-    "windowsStep2YuNetRerun": "PENDING",
-    "automatedSevenPhotoUat": {
-      "status": "LOCAL CONTRACT PASS / WINDOWS LIVE RUN PENDING",
-      "button": "Run 7-Photo AI UAT",
-      "cases": "AI-UAT-000 through AI-UAT-006",
-      "expectedSequence": [
-        "READY",
-        "REVIEW",
-        "REVIEW",
-        "REVIEW",
-        "REVIEW",
-        "READY",
-        "REVIEW"
-      ]
-    }
+    "status": "PENDING EXACT CANDIDATE VERIFICATION"
+  },
+  "developmentEvidence": {
+    "sha": "d92b6540f1dcf92d4dac88cc486bbe3939f0e00f",
+    "ci": "https://github.com/villartadh/Rush-ID-App/actions/runs/46556716438",
+    "result": "PASS on development SHA only"
   }
 }

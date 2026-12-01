@@ -1,3 +1,6 @@
+## Current v0.13.6 candidate
+Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
+
 ## v0.13.5 pending validation
 The seven-photo automation harness is locally contract-tested, but actual Windows Step 2/YuNet results remain pending. The Difficult/Mixed Lighting case may expose a remaining threshold/calibration issue; if it returns READY, treat it as a real UAT failure rather than weakening the expected result.
 

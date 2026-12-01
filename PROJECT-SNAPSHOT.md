@@ -1,3 +1,6 @@
+## Current v0.13.6 candidate
+Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
+
 ## v0.13.5 snapshot
 - Scope: LDC/test-harness automation only; production `src` unchanged from v0.13.4.
 - New operator action: **Run 7-Photo AI UAT**.

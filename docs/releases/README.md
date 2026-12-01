@@ -1,3 +1,5 @@
+## Current candidate: [v0.13.6](v0.13.6/RELEASE-DOSSIER-v0.13.6.md) — NOT PROMOTED
+
 - **v0.13.5 — Advanced AI Phase 1: Automated Seven-Photo UAT Gate** — candidate; separate LDC button automatically runs AI-UAT-000…006 through Step 2/YuNet with per-case evidence. Windows acceptance pending.
 # Current release candidate
 

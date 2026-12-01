@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "planId": "rush-id-maker-v0.13.6-seven-photo-ai-uat-only",
+  "release": "0.13.6",
+  "driver": "playwright-core/electron",
+  "purpose": "Focused automatic Advanced AI Phase 1 representative-photo UAT using seven bundled fixtures and production Step 2/YuNet behavior.",
+  "privacy": {
+    "customerData": "not-used",
+    "printableKeys": "redacted",
+    "typedValues": "not-captured",
+    "clipboard": "not-captured",
+    "visualEvidence": "captured-in-isolated-test-session; operator-review-required-before-support-archive"
+  },
+  "steps": [
+    {
+      "id": "AI-AUTO-001",
+      "name": "Application window opens",
+      "action": "assertVisible",
+      "selector": "body"
+    },
+    {
+      "id": "AI-AUTO-002",
+      "name": "Version and release title match candidate exactly",
+      "action": "assertText",
+      "selector": "#appVersionLabel",
+      "value": "v0.13.6 \u2014 Advanced AI Phase 1: Mixed Lighting Quality Repair"
+    },
+    {
+      "id": "AI-AUTO-003",
+      "name": "Run seven representative Step 2/YuNet AI photo cases",
+      "action": "aiPhotoUatRegression"
+    }
+  ],
+  "pendingHuman": [
+    "Review the seven captured UAT screenshots before creating an upload-ready support archive."
+  ],
+  "postconditions": [
+    "Seven unique AI-UAT cases must match expected READY/REVIEW states.",
+    "YuNet face detection must complete for every case.",
+    "AI-UAT-000 Original / Reference is repeated and must remain stable.",
+    "Clear eyeglasses alone must not cause a false rejection."
+  ],
+  "title": "Advanced AI Phase 1: Mixed Lighting Quality Repair"
+}

@@ -7,7 +7,7 @@ const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const root = path.resolve(__dirname,'..');
 assert.equal(process.platform,'win32','Windows runtime gate requires Windows');
-const planPath = path.join(root,'tools/ldc/automation/plan-v0.13.5.json');
+const planPath = path.join(root,'tools/ldc/automation/plan-v0.13.6.json');
 const plan = JSON.parse(fs.readFileSync(planPath,'utf8'));
 const session = fs.mkdtempSync(path.join(os.tmpdir(),'rush-hosted-windows-'));
 try {

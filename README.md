@@ -1,3 +1,6 @@
+## Current v0.13.6 candidate
+Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
+
 ## Current candidate — v0.13.5
 The LDC includes a separate **Run 7-Photo AI UAT** control that automatically exercises the seven Advanced AI Phase 1 representative portraits through Step 2 and production YuNet face detection, captures evidence, and fails on classification mismatch. Accepted protected baseline remains v0.12.121. v0.13.5 is not promoted until Windows acceptance passes.
 

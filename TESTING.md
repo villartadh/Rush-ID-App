@@ -1,3 +1,6 @@
+## Current v0.13.6 candidate
+Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
+
 ## v0.13.5 Seven-Photo AI UAT
 Run the LDC and select **Run 7-Photo AI UAT**. The focused gate verifies fixture integrity and automatically runs AI-UAT-000…006 through the real Step 2 workflow and production YuNet detector. Expected sequence: READY, REVIEW, REVIEW, REVIEW, REVIEW, READY, REVIEW; the original is repeated for stability. Inspect per-case screenshots before creating the support archive.
 

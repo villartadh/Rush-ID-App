@@ -1,3 +1,6 @@
+## Current v0.13.6 candidate
+Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
+
 ## v0.13.5 immediate gate
 Validate the new focused seven-photo UAT on Windows, then complete standard One-Click and 100%/125%/150% exact-HWND/WGC acceptance. Do not begin Business Layer work until Advanced AI Phase 1 is accepted/frozen.
 

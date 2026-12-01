@@ -44,7 +44,7 @@ async function runAiPhotoUatGate(options = {}) {
   let canceled = signal?.aborted === true;
   let automationReport = null;
   if (setupOk && !canceled) {
-    const contractFile = path.join(ROOT, 'tests', 'ai-photo-uat-automation-v0.13.5.test.js');
+    const contractFile = path.join(ROOT, 'tests', 'ai-photo-uat-automation-v0.13.6.test.js');
     const contract = await executeLogged(store, 1, `v${release} seven-photo AI UAT automation contract`, nodeExecutable, [contractFile], onEvent, runner, { signal, timeoutMs: 2 * 60 * 1000 });
     commandResults.push(contract);
     canceled = contract.status === 'CANCELED' || signal?.aborted === true;

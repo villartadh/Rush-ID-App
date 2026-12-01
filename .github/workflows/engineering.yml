@@ -27,13 +27,20 @@ jobs:
       - name: Locked dependencies
         run: npm ci
       - name: Source-tree preflight (not native acceptance)
-        run: node tools/pilot-preflight-v0.13.5.js
+        run: node tools/pilot-preflight-v0.13.6.js
       - name: Protected source
         run: node -e 'const r=require("./tools/ldc/lib/protected-contracts").verifyProtectedSource(); console.log(JSON.stringify({baseline:r.baseline,status:r.status,unchanged:r.unchangedFileCount,authorized:r.authorizedChangeCount,failures:r.failureCount})); if(r.status!=="PASS")process.exit(1)'
       - name: UAT harness mocked failure paths
         run: node tests/ai-photo-uat-failure-paths.dev.cjs .
-      - name: Development regression and immutable candidate integrity
-        run: node tools/development-engineering-gate.cjs
+      - name: Exact candidate regression and source integrity
+        run: node tools/full-regression-v0.13.6.js
+      - name: Build and verify source candidate archive
+        run: python3 tools/package-source-v0.13.6.py /tmp/rush-id-maker-v0.13.6-source-candidate.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rush-id-maker-v0.13.6-source-candidate
+          path: /tmp/rush-id-maker-v0.13.6-source-candidate.zip*
+          if-no-files-found: error
   engineering-windows:
     name: Windows engineering and Electron runtime
     runs-on: windows-latest
@@ -61,8 +68,8 @@ jobs:
         run: node -e 'const r=require("./tools/ldc/lib/protected-contracts").verifyProtectedSource(); console.log(JSON.stringify({baseline:r.baseline,status:r.status,unchanged:r.unchangedFileCount,authorized:r.authorizedChangeCount,failures:r.failureCount})); if(r.status!=="PASS")process.exit(1)'
       - name: UAT harness mocked failure paths
         run: node tests/ai-photo-uat-failure-paths.dev.cjs .
-      - name: Development regression and immutable candidate integrity
-        run: node tools/development-engineering-gate.cjs
+      - name: Exact candidate regression and source integrity
+        run: node tools/full-regression-v0.13.6.js
       - name: Hosted Windows Electron workflow and PDF proof
         run: node tools/hosted-windows-runtime-gate.cjs
       - uses: actions/setup-python@v5

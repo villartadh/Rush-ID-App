@@ -1,16 +1,18 @@
 f2b655ba945ddd5df009530ae84f2d12477aee72de51129edf29413cbeadece8  .env.example
+c5f78ada77fd078cf957b82992e3120a0ac71f886c9a3b46671bd392f62fc4a7  .github/workflows/engineering.yml
+243eba53d8a72837c537c18ff11515cd6b7659679ce3cd0f3586ad2f1aa34efd  AGENTS.md
 d0c92412024f473e01fbfbd15bc5d08ba2022f81d4e713565c475210eab23f6d  ARCHITECTURE.md
-32ac834b4ba69e05a0404d7cb7d029cc798be9c4bcafcfa5c1add7d1efcb366b  CHANGELOG.md
+9b32562ec443279245e42f0c68a3399379f03494adc9d05cde9e80df1877a302  CHANGELOG.md
 9b76f95c46a905b5be4a8fd578569722c79f6fdb6011760cada42dcef1e37027  FRESH-INSTALL-GUIDE.md
-40139e493df15bc43895421117a13f29658d42ed9611a6689b8e1dbd7617e579  HANDOFF-INSTRUCTIONS.md
+9e60eb479875de57d1e4da84931ae2907bd2d21d12cee2fc643dae336eb5eca7  HANDOFF-INSTRUCTIONS.md
 bb655426701cbbe3897c80c5b13ce28dd829d9c34651dab69695b41e3876ed58  HANDOFF_SNAPSHOT.md
-0660bdd002aaa9d187e6ebd052b5bf337840598e507cde634484cf89b2fd8edb  KNOWN-ISSUES.md
-06271c7665aa00ff48af45855d8417c7e6b1fe56f369869c05a87034b9b588d1  MANIFEST.json
+d4c11473a87dc4f9e1883b4b8956f19d94665e7353b09323ce8a52dc4b1a332c  KNOWN-ISSUES.md
+1ac97e1dd9c562a3eaaec36310777e14fe0811e93a27d1c5904039de84f6e25a  MANIFEST.json
 f1335952855a8271382b802f796497d8dc50c7e405ac6691f5f544e71e411e42  PILOT-ACCEPTANCE-CHECKLIST.md
 44a9ba7e8f3122bb424428754c76a55195171da82985ae3013c5df27085efa3d  PILOT-RECOVERY-RUNBOOK.md
-8c14a8440fb354250f0e637d0b034c5d832b3dae4cb956c4aedcf9fb7ae9c069  PROJECT-SNAPSHOT.md
-de050e258e103c9c950cc7b07ff7b3a12a71c97d4cc6bdb8370b3d835212aa7f  README.md
-5b370c4a5d4b0d5df7e7f24e8d799c2f725505daa262b3a2df4fa19ead328151  ROADMAP.md
+227cf3135c0d46c904ca45c7d64a230ce11ba4453e5f787657490712b6fc3841  PROJECT-SNAPSHOT.md
+aed81ca594501ea3160980bedb157c2daa64b05761452ee0b9b50672587b3fbb  README.md
+5d7855c94a49e3a9a3ac4b8bc8a6c79a4530592ad030fc80ab7e794b3098a154  ROADMAP.md
 d537db1e09df8d6aefda4515d91f4d38e8ab1a00503ab75cbad804157769f066  SOURCE-MANIFEST-v0.12.100.json
 c3ea91060be4dd3026fd11d170fef76e07f29d7b33f6d53a7b0105b88ae90672  SOURCE-MANIFEST-v0.12.101.json
 1129bf823b23807a126ad1efbaed1ac51307a376a9c691a9fbf9d3601b257386  SOURCE-MANIFEST-v0.12.102.json
@@ -61,8 +63,9 @@ cfd7b14a43332bed1b728385503e005d3b6eec98807d2ce68bd5a142b5b3fa44  SOURCE-MANIFES
 df8100f77e3b502ee18afd81dbd2ec9b1b4503b5aec92b88e19eed6973dddf17  SOURCE-MANIFEST-v0.13.2.json
 f231b8fca214256e18046b8fed022e41bc4175540fa34d6626b6920c5a8cadfa  SOURCE-MANIFEST-v0.13.3.json
 69960766fdf7866dffa4ace23608ae4b9785449eb36074fe8fac4a1a7f283451  SOURCE-MANIFEST-v0.13.4.json
+fbbb108ad93de4bf2c7553ff79baeff291621858afb7bf7cd0c7267733637b8b  SOURCE-MANIFEST-v0.13.5.json
 4798b5286b8e2afb8abc693b3a705388e174cbd14aa10b06b641a604a08a0b16  START-RUSH-ID-MAKER.bat
-29f4dc20d2a35022096719de1fc97c63b840e70f5e736c997b7a3d54e4f56a60  TESTING.md
+484be7b00bbfc65b7cee47d8f12d566d41ffcfd292a8893ca4a9f55513c2889d  TESTING.md
 f8013f4b233a07103a9f72a019abf6983787649ccbe44ec98832aea1685a7dc8  THIRD_PARTY_NOTICES.md
 9f117524555febf5c86d0a333834ccdcb80d33ca555e836bc6ebd098bf7692fe  TRACEABILITY_MATRIX.md
 03aba07a19ad1fc23b2641932f98b23cfb8dcb6a0cc6683bd4eb482f28945bb5  docs/ARCHITECTURE.md
@@ -98,6 +101,9 @@ e35fdafba0d4b8e54952110bbb15eacf58df7f5588d6b91e328fa770926a2750  docs/architect
 85d7a315f021c5d9d96fe596967b2bc6931f2193fffabd58207fc4a211dbc80e  docs/architecture/PRINTING.md
 ab6b4227c362536a2f9c108ff74a4b329d14c63666f1f065ce9e96a8da65f245  docs/architecture/REPOSITORY-STRUCTURE-v0.12.74.md
 9edd59c1071a123778066eb3fc5791d860cce91d8891b07cd907b74ff8f83def  docs/archive/LEGACY-PROJECT-ROADMAP-v0.12.40.md
+d6f5794289b38d63499436dd5ea598555e96b3bcab7879c0a4320faa8f419158  docs/development/UAT-HARNESS-HARDENING.md
+6e23a9d362a6edcfc96fd857a93c2882c81594c11a4c53957ced846df1c23374  docs/development/uat-hardening-mock.log
+e92fd76a0e05b211b5864d595001ed0605689a8d2c7b05fbeea02dcf850f9161  docs/development/uat-hardening-targeted.log
 5bd0b3a608674b9f4c077f5a204f9178115afe6b70fb208d56c3af3a31ece0b4  docs/history/acceptance-checklists/UI-ACCEPTANCE-CHECKLIST-v0.12.61.md
 cc4731e4b99e2845436b6d7d0e609bb40d2571cd0644fb179873d90b947f8e17  docs/history/acceptance-checklists/UI-ACCEPTANCE-CHECKLIST-v0.12.62.md
 c367d71c7371d97f409ad0640b2f61dba9a2efeeb849272c6426daf5d10c4df8  docs/history/acceptance-checklists/UI-ACCEPTANCE-CHECKLIST-v0.12.63.md
@@ -274,7 +280,7 @@ e66cb1dc64545740976a88e94f961c1c22ad955c05019ca0ee3412c55cb5392e  docs/history/u
 34c9913b90098d1da1cce36253d0f42515d83ea21bbe06c44b71e6c984852d30  docs/manuals/USER-MANUAL-v0.12.75.pdf
 be8bfb94f8c53b9735ca3cfe3c7414e16fb197e61a52ebfebac012dbc079dde0  docs/pdf/Rush-ID-Maker-v0.12.70-IMRAD-Technical-Report.pdf
 853d2e16cd29296158ee2f84d89caca5b08d021a417ddd82811e061f63637934  docs/pdf/Rush-ID-Maker-v0.12.70-User-Manual.pdf
-ce9ef41f043282d09a141405dfaf4414f8b75c5db92ef39dd45f9dd497827da0  docs/releases/README.md
+b9781ebe202b924a48adfe25aa3ff72fa5f504508f645ffb8ec13bd105093f93  docs/releases/README.md
 7e49c986b34f5f1f10ea86e820c394f00dd1b3940b66a77ba373e50f314e55e5  docs/releases/RELEASE-NOTES-v0.12.75.md
 f1ac77614cef721211d65baef1ab479a71e5e8a5448388b40013fa1182c41761  docs/releases/v0.12.100/RELEASE-DOSSIER-v0.12.100.md
 ad6bac7a4d0a4f8abf6239ea1f5be64cc7ebbf9cdee67b906856c15b23884047  docs/releases/v0.12.100/RELEASE-DOSSIER-v0.12.100.pdf
@@ -604,6 +610,7 @@ d602e1a9392dfef0ed7736fef44728f87a098e90aec7b005c4e654a15e21d2fa  docs/releases/
 df8bfe4badf1c2dc9fe2ef6d4f33eb8d2ac5e38a1de0495a4cfbbf753dcd603c  docs/releases/v0.13.5/evidence/LOCAL-ENGINEERING-DECISION.md
 d43ffb877da166dc8bd9f4858fadcb3e9a879f0d7633988c59c85aef0df38615  docs/releases/v0.13.5/evidence/full-regression-first-136.log
 6171f8042ba106116687c21c4c6832a5221a5f8001f58ab37d7d5733f195efbe  docs/releases/v0.13.5/evidence/pilot-preflight.json
+1568d838e707b5a8b8d4371dd365a0889b690bbf615a78b3d925fc50b31d377e  docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md
 cb943336935d73db3db86b40ce0fc15c5496f60e86032a97d431b280fdd20b2b  docs/reports/IMRAD-TECHNICAL-REPORT-v0.12.74.md
 815da05794025b1b724d8fe368e3c39021da5adfb4539dc64f0a354ab382390c  docs/reports/IMRAD-TECHNICAL-REPORT-v0.12.74.pdf
 e95d5f758680ae3ffb9aaec115cf3d9b3af734f37f7cb1a2a704479bd5cf8bf8  docs/reports/IMRAD-TECHNICAL-REPORT-v0.12.75.md
@@ -612,8 +619,8 @@ e95d5f758680ae3ffb9aaec115cf3d9b3af734f37f7cb1a2a704479bd5cf8bf8  docs/reports/I
 dec68ebcb635d0dc06755f1755cb7a610a3ff7137497757ed3b73ccb439c7c01  docs/research/WINAPP-V0.7.0-CAPTURE-CONTRACT-v0.12.107.md
 f00cef3f425ec3dfd7a048cf1e6ef3e3189057d71f00c4b9e996f38516380340  docs/research/WINAPP-V0.7.0-FRAME-ARTIFACT-CONTRACT-v0.12.108.md
 52bdcdbc6eb55b1cd52b4172f878b0f5ed46e7a9bcc620635eb919d144cefe96  docs/research/WINDOWS-SCALING-AUTOMATION-RESEARCH-v0.12.106.md
-f2b64facda79a33368352cbd11229c937f52838a63396075b2ad90a7f2a78d9d  package-lock.json
-abe9be7927bb1bdff4a844fa66c8fd7b6241f7fa78ea44769a3a44f7a3bb9aa6  package.json
+3498240683d0fde7ee03fbc62da88ee09580a7e32e85b10c0fe211b9d5bda283  package-lock.json
+68edf182822f3c6ace4f5166987e2fdaa65b5158a95d1341c805517bb7c903b6  package.json
 6051bea968c5cb729b19cbd16b973981da89bf1276f51963041632acda5c1a42  src/README.md
 a451a05e86abb2aa7b112a61b6ca85ee735d6acaf620ca82c836d3bb1a1416d1  src/admin-store.js
 db90933b00e4acd70e5fd5560fde11c50d6e837382b9dee686e6efcca417d705  src/application.js
@@ -653,7 +660,7 @@ f1d15d94789ca028fa95171836226f90980e6c0ec8602ec71a2b6ac34f080ca1  src/photo/fram
 f6f68f57680ae29791b33c61620dea507dbd76a77a3f36860035705f68c77e8c  src/photo/framing-rules.js
 49106b54fc65b813026b008b727a30c20d561123c7d74bf55182cbfff9c5ef6c  src/photo/framing-transform.js
 b57d5f8c36267dcf02d05b26f791c35f3739044305ba38d08c2727f4b6efe629  src/photo/head-positioning.js
-96da89e44c1bbc72d3474ad98e257636b8f3b1c6a8ee4d754b80489256538ed3  src/photo/photo-quality-inspector.js
+ae9da0216c5f25e6073c89ea32ccca063695bf716b08f3293ebd1753162cd4be  src/photo/photo-quality-inspector.js
 7d7c5b740c23a6b32120718e874f579815a81e82bfc17248455e8fb97ad19cd8  src/photo/photo-renderer.js
 7005d2d9ddcb5619bc206303ed9c53cba54075e3106f721a93610b728f8462a8  src/preload.js
 88651ace54c644c43dd3696a91c102ed975aade5b7c7b2ccce42b20c66c451dc  src/printing/print-engine.js
@@ -697,6 +704,7 @@ d331cc492242e2007a27b2cf60f98509fa8ed94e95b37fe345420006ecf07a6f  tests/acceptan
 ebd4b87c6f478624916e8194cec3c327016369f7b5c8d1982d18e97ff7f66f11  tests/acceptance-registry-file-existence-v0.13.3.test.js
 9ac351a6bc94216e7e206d1e00e40dbafc69e8c5a22ae8a96674794f33bb5689  tests/acceptance-registry-file-existence-v0.13.4.test.js
 30f577cb2d4753a5fe189c09b22665f339e8ec8dfc84c83501831249d195262e  tests/acceptance-registry-file-existence-v0.13.5.test.js
+258fce1a3f6bba072863a7f184a521ebc9cb6ecd4cb5337c617a8598307ec1eb  tests/acceptance-registry-file-existence-v0.13.6.test.js
 4744b8b8bc6f1fc0eb7246a8e0f878f3d21769e25c4c47cf692fc68529dd56e8  tests/admin-auth-ui-v0.10.17.test.js
 39b33a5e8ca9da93e05d935b993365743420ca3c2c2fb584e17e491f0aec22d6  tests/admin-lock-unlock-lifecycle-v0.10.16.test.js
 39b33a5e8ca9da93e05d935b993365743420ca3c2c2fb584e17e491f0aec22d6  tests/admin-lock-unlock-lifecycle-v0.10.17.test.js
@@ -705,6 +713,8 @@ ebd4b87c6f478624916e8194cec3c327016369f7b5c8d1982d18e97ff7f66f11  tests/acceptan
 0b6714ec6d5198a85c25b6e9dfbda45ebf6f163aabfbb6bb4af8257c052a1f7d  tests/admin-security-v0.10.14.test.js
 35d63352c0b428c714e45924d8ea2d114037062aed7d7a0bade34e7d6d02bcfb  tests/admin-ui-hide-v0.10.18.test.js
 828178397632f40ab8dac5b498dfef333f666ff5a93b568af18432dbc0792d53  tests/ai-photo-uat-automation-v0.13.5.test.js
+90b84f2e838802907f4a199291bd73029c58b9233a8189c23721bbf7a829c852  tests/ai-photo-uat-automation-v0.13.6.test.js
+0b27c4e02839614ef785d92c2fbeef1c5a126adf1168f5fe3bb11bd19fd61cbb  tests/ai-photo-uat-failure-paths.dev.cjs
 51965df895e150c178a215ee5a95035a7ea13bb11c03098b96e9a472c3caabfc  tests/app-launch-focus-recovery-v0.12.73.test.js
 b5a5b0f1cb5ee7d8a0c9ee31aac504da7939b4544686f985a2632a547d8c4bbc  tests/auto-frame-joint-optimization-v0.12.59.test.js
 54fa96a3654efc5ff723efbd9a820f23ca2679dd5c36c03de1a5a6545e0a3d74  tests/automation-plan-version-title-sync-v0.12.100.test.js
@@ -741,6 +751,7 @@ f2246145096482648e79700adf871bf032c57a141c3707fe42f320d6e2960927  tests/automati
 605009aa098d2aedfc9ad199e7a387e716f9ec0377a8a6c121eafd63274d4a48  tests/automation-plan-version-title-sync-v0.13.3.test.js
 fff10bc972ce0349d2a11b977c73558a5e80714dcc2c371d6f54356cb67c764e  tests/automation-plan-version-title-sync-v0.13.4.test.js
 c8c1c719ec7426f9e53f6bf8692919f862ad21487248fe224377ea0ba00c00bd  tests/automation-plan-version-title-sync-v0.13.5.test.js
+474902d9ad0447ad9bd7ea8efedb8b25903e5a133b4ef9a51fdd855cf1d674cc  tests/automation-plan-version-title-sync-v0.13.6.test.js
 d75e93a70933ad5db28a7e18f3c04746ecfd7ed69f3b0344e6619296a7dc595d  tests/background-composite.test.js
 82a1a2e793e025238ec058d585bab7ab5cdaec6b4f2f28dc3062aa5b7c320d8b  tests/background-performance.test.js
 c05ae129b4e8d35275e3125f3e78ec9adccf8056f5b9fae2ce777192a1dbca63  tests/background-preset-v0.9.13.test.js
@@ -765,6 +776,7 @@ d4eac0cef29886e925a4716d046652ccbf1636d8e160067474246f54db632d87  tests/baseline
 3c0b0b4a6d4c1c5e040ea05d4e486fbe148e19f3ffd037f2c539664d818b6bb3  tests/baseline-promotion-sync-v0.13.3.test.js
 2596fb94508ab277676fac0976afa1c09865a8eab100ce658f0844ee825aca24  tests/baseline-promotion-sync-v0.13.4.test.js
 9f04ab890971f1115f0d2d156596ede73bc5f48e150b744390879aa88d0baf34  tests/baseline-promotion-sync-v0.13.5.test.js
+76c418373e3b818bb81e8c7780979b9077d69bced8b97944ab5342c83b12ae86  tests/baseline-promotion-sync-v0.13.6.test.js
 240d660df5535fdbb0d041191f00aa23d7281715ef05a40e2acd3948bba2b140  tests/bootstrap-native-stderr-v0.12.112.test.js
 72c47d3572845752556dc8cc635a686250a6597f69823d878e427b3633631577  tests/bootstrap-preflight-version-sync-v0.12.100.test.js
 acd37c2d54005003fe58269e0cbe2c14c76726edd374f38261cc336d14842c2f  tests/bootstrap-preflight-version-sync-v0.12.101.test.js
@@ -806,6 +818,7 @@ c9f62f658d9bfd4888c9458ba59252063bcf16565138e560aea6f3575628d689  tests/bootstra
 3799d0da189a91d30058a3220095f59b3e1d95ff7cc6ba9b7d8be356657d8d77  tests/bootstrap-preflight-version-sync-v0.13.3.test.js
 a4f20dd807a8fd15dd566dc04ac73430d6987143de5da8f280f66a9af8ebd9ca  tests/bootstrap-preflight-version-sync-v0.13.4.test.js
 b4bdcda9df38d76f258561e9d28b184791c6f02cb2a97103fc9040dbd1523da2  tests/bootstrap-preflight-version-sync-v0.13.5.test.js
+757433a06742f97728aab4677e3bb66d092476749b039f94fdb2acd76ddf64af  tests/bootstrap-preflight-version-sync-v0.13.6.test.js
 fa48e675313a9df4892b2e4f6b7484a2d3449a68b9c04dac1c9c25eba58b65ab  tests/clean-output-preview-v0.12.53.test.js
 84971564c3142e00b10a9171f98b75fda24f7afb633e9b2b54c8b6f76705c7f3  tests/clean-sheet-preview-v0.12.52.test.js
 d389c660cb666ddd289fd922d1647600a48a71780135436e9ef9169a135d0701  tests/combined-package-preview-v0.10.4.test.js
@@ -890,6 +903,7 @@ e18b296666457db7614269539ff92c26935cb2cea99e66381a0781e3b3c6bee8  tests/document
 f0508872e3d20ac60b203f20e4d34f41b1b4e2c621bdf1d6e32ea39b35cd9218  tests/documentation-hierarchy-v0.13.3.test.js
 07d1b9b5c3da7efd0a13006a43677401165e3e92e74488fdb884a1f4b9ebfbea  tests/documentation-hierarchy-v0.13.4.test.js
 e540b60e9f2fc546c1ad11e1294a7161629056327b141c6900f73ccf0633e7a1  tests/documentation-hierarchy-v0.13.5.test.js
+433576762c52aa9a1bba718f6f6d9f77e108300b29d24eba592ddabef627e8d7  tests/documentation-hierarchy-v0.13.6.test.js
 0a0fcb23bb3f7fd1bd906957270015521343134920f108b93a421ebed2ad04be  tests/electron44-compatibility-v0.12.58.test.js
 29e216aade53295012a7137c2d17f403bf1134e4c5f19eb95c9a6f314faf55ed  tests/evidence-baseline-v0.12.77.test.js
 e86f12e62216b1659609d79c9115c6028c77bd5722f3f0b3aa0e587a21e6f436  tests/evidence-status-reconciliation-v0.12.81.test.js
@@ -948,6 +962,7 @@ fbba966f93a0718647bc5a57f5d8b3464198bcbdce1e5d2b206f33104bbacefb  tests/full-reg
 dd78793eb2fbf6a9c67c55e2a73de3cf5a553876faef89e3c75ef7ff090cf58a  tests/full-regression-runner-v0.13.3.test.js
 f5bff448de46f290463f0ca4e00459e8c1aa2b2fcaf2c9e0789aac25d1e5b306  tests/full-regression-runner-v0.13.4.test.js
 b34d3d08cc61af0dbaa0f84788e492d4711b3b8379c692a14475cb466495d8d0  tests/full-regression-runner-v0.13.5.test.js
+38234ed5227a07cc35387e5f1be4c86f2e3db876971c01de781ac7f85e463033  tests/full-regression-runner-v0.13.6.test.js
 6121789f0da830ef37c346c602acb59aade3803958c10e8324b4e96f11c7b3a2  tests/guide-toggle-visual-refinement-v0.12.51.test.js
 86604728212b47da6489bc6f7b3f075529d70f129560599837329727398c093c  tests/guided-workflow-ui.test.js
 003ae6ba1e68e8598af3f788578ff5061a45eda3e2834052dd25c66dcc0e6672  tests/head-positioning.test.js
@@ -1071,6 +1086,7 @@ e31a724b34204ded8e7021f481fb12c4c467ed02301597edf23dc05e43f80a31  tests/ldc-ui-c
 9c68b5ecc988627ca443dfe5f9487191143aa458f1ee7d58fbdc61c597075e55  tests/ldc-ui-contract-v0.13.3.test.js
 acf7762b8fa863c0217279e10ae3b8aeb9c8d062ebf969cd9eac2fad04d9b625  tests/ldc-ui-contract-v0.13.4.test.js
 684db8b3721f655ff7b2e3b5dce75b0e83ba5737db1fe50f96cee3094327de95  tests/ldc-ui-contract-v0.13.5.test.js
+684db8b3721f655ff7b2e3b5dce75b0e83ba5737db1fe50f96cee3094327de95  tests/ldc-ui-contract-v0.13.6.test.js
 20e5929424a33da29b8bfb181abb90e57f4019521cff16c67f44e7ab3a24f8fc  tests/ldc-windows-runner-v0.12.71.test.js
 24d0024a63a45b4377018ea44d40659eb67c0956c0985372eacfc528fd441d20  tests/live-history-reprint-behavior.test.js
 df2c61a6642b6e027c6356dcfad83d94e5c5c6081e70855bac578ea2ae74d18a  tests/live-settings-admin-behavior.test.js
@@ -1093,7 +1109,7 @@ e189c8b228fe652e91243b93590fd08f3b1818d266fce78f26c974dfd055add5  tests/persiste
 cc70dbddcbb2ea50ac00ec9d75bd34619c0665289bcf277f839f66f43c2ab3e0  tests/photo-orientation-v0.9.17.test.js
 ffea794305da89cebf0c1ed2c818990f08e29fc75b98657d07a2a0ded8bcdf51  tests/photo-quality-inspector-ui-v0.13.0.test.js
 ac92c0a3a6485287224722f23115b88528412da7aea73437f96d3f949e266b43  tests/photo-quality-inspector-v0.13.0.test.js
-652e1d6c72e0d8b07b6815bc8a27fa5c292fbd36408e43ff593fa077269efa24  tests/photo-quality-real-photo-hardening-v0.13.4.test.js
+61f5c63edca84d1f9fa660e697d847e4c9dec97a72d53be52f4cdf61a32c4506  tests/photo-quality-real-photo-hardening-v0.13.4.test.js
 227df1f920884ae59381e2c83786cc7542a9b8d1182752dfde1d0f28b001962a  tests/photo-vault-v0.10.9.test.js
 d2e4f58ee1f59506bc100d6266738b62fc1f7935253db22471dd5c1c38c95622  tests/pilot-readiness-v0.12.60.test.js
 ae447387d9432da1d86e4473493ae31b3e5c5a28ec33111a50ec541cb5491a58  tests/playwright-assert-hidden-action-v0.12.121.test.js
@@ -1132,6 +1148,7 @@ a9de8aef32fd89c61b017fe9940ac99e443cd89a6b882caa1351acb7b780fd68  tests/playwrig
 898081fd6b9d9d8336999ee80f99f7e70a266b47081e0a0e820f274d278d3376  tests/playwright-automatic-gate-v0.13.3.test.js
 dfeef998a0d01cf8f3b50bbc180ff1416fe738e2aa82796a7cb238521ca002a1  tests/playwright-automatic-gate-v0.13.4.test.js
 6a0dd49f9c07b264fd7a7e694a1d7155eb26396f837db9f155b4a61ec2b89536  tests/playwright-automatic-gate-v0.13.5.test.js
+3ec4a348c2d7ff8767457ac3b6facc005148d427933992cf4be7291df4c479af  tests/playwright-automatic-gate-v0.13.6.test.js
 c0853cc4a661183cf77066b29f8c980c515ab215d182c0d11ed95e048a153775  tests/print-operator-status-coherence-v0.13.2.test.js
 e340795c6bde4bb90ef8162a65f31de3ffe931ecbc6921d22644e487276b2c0d  tests/print-operator-status-coherence-v0.13.3.test.js
 05004ff65c2fba6ac08ed50f982bc587d1f35391dda3c541a525501210a5fc25  tests/print-pdf-proof-v0.12.80.test.js
@@ -1199,6 +1216,7 @@ ecba7b7c3ea7c9473034cd78cb1d1953adc723269ce9ecc5d0a44a2b5cbd1eed  tests/release-
 6ba1c2bc43866405d5d6541f825842d2c512ffa1810041dbbe4cf0a5d067345a  tests/release-packaging-integrity-v0.13.3.test.js
 01cbdca755e620ee7e26c11b753985dff95449d98faffc4806ba327d53ec07b6  tests/release-packaging-integrity-v0.13.4.test.js
 1963f1080269219a70da368f166aba4354078a0d96e6342f9419351ab05cf16f  tests/release-packaging-integrity-v0.13.5.test.js
+e4975cd1cf856859cbfbc434ff1901809bdf3592b5556041e2f7bd16702e97ce  tests/release-packaging-integrity-v0.13.6.test.js
 1c9869195511a28450e65afe2ac6882f0d8e0e6a4eaa99b69d69cc91eabe9870  tests/renderer-admin-modal-v0.10.14.test.js
 791f53aa49142fe17e6fea57f95035aa5eea5961031f13128afccac1cba36169  tests/renderer-admin-pin-input-v0.10.15.test.js
 791f53aa49142fe17e6fea57f95035aa5eea5961031f13128afccac1cba36169  tests/renderer-admin-pin-input-v0.10.16.test.js
@@ -1300,6 +1318,7 @@ b4636d0f49becbb978dae94b640bc3c699b18f7f2de00d84ef4d1125004bf4c7  tools/backgrou
 cc61ee9d1c30ef7b91f65898fb5da6e7f918e5e58c385b0e3d117e6731990d0e  tools/bootstrap-launch.ps1
 97d96ab1a1e5b77a47dab237a50fdf01953e1dc48362a48ea8aa19e471b0c327  tools/check-runtime-compatibility-v0.12.58.js
 fcd7654f72831373a18cee97bff5e2ce71400a876bf04f9bb42c75dcdf1188bc  tools/detect-face.js
+73612940d22a22e2d17be76b2d137f4da121ac61a964a4354103cb655e7f6d94  tools/development-engineering-gate.cjs
 28a619e67d23a3fa28fe6742d5feb3551f93275fd5e98b83480a4d1b8b292e5a  tools/face-detector-haar.py
 c0108dae0b19b2355600f4f0e75e8130b5753853058c0d7a924ea6a415b70b37  tools/face-detector-requirements.txt
 b4c2038423873692de57070d32afd2504bbb1688c2187042d446d997ae0106a1  tools/face-detector.py
@@ -1333,9 +1352,13 @@ d338ec017c34df436a8f6fdae59cb19eb6dd3e7e23f606134d21f0cda0762231  tools/full-reg
 d338ec017c34df436a8f6fdae59cb19eb6dd3e7e23f606134d21f0cda0762231  tools/full-regression-v0.13.3.js
 d338ec017c34df436a8f6fdae59cb19eb6dd3e7e23f606134d21f0cda0762231  tools/full-regression-v0.13.4.js
 d338ec017c34df436a8f6fdae59cb19eb6dd3e7e23f606134d21f0cda0762231  tools/full-regression-v0.13.5.js
+d338ec017c34df436a8f6fdae59cb19eb6dd3e7e23f606134d21f0cda0762231  tools/full-regression-v0.13.6.js
+58899ea96ff09142f4b3e700e1ef7504c6f965c23deb704d4e49e70b5cd2be20  tools/hosted-windows-ai-gate.cjs
+d1447c1beb7d13bafc2a1bdc4ff952a2f16431228468281385b21ccf43f32a86  tools/hosted-windows-runtime-gate.cjs
 4353ab5909f71b4a638d150cbcb87db112663b5a3d48dd654a240de279b420bc  tools/install-face-engine.ps1
 c7c153e9dbd613b266fc797f5e65f1010e90474317ad2aaa397da422ae2e7ab5  tools/ldc/automation/display-scale-smoke-runner.js
 d9b440cccf2355682b4402fe8d518f1d678b27845f43f4b36c89b1724c731ab7  tools/ldc/automation/plan-ai-uat-v0.13.5.json
+a44c4aa7ceed3aacee6485e3de005b4a96cff25759460fff6e528c75a2202e30  tools/ldc/automation/plan-ai-uat-v0.13.6.json
 80943443b81b856503d57146e9c029e346e55526c578253a2f826541310aa426  tools/ldc/automation/plan-v0.12.100.json
 a46ec71608a8ca68e6265a16cc402c388416714770c958acf62e40410dc81b19  tools/ldc/automation/plan-v0.12.101.json
 fc6305c5dbc2ced5dc421e8af0d6a9fed88f3746a248d16a727baeb7fe3ad3a4  tools/ldc/automation/plan-v0.12.102.json
@@ -1386,7 +1409,8 @@ c6c913fa943c11acfcbd89533cb4ab21dc60e3e3e68ccdf7b8ff62711373f106  tools/ldc/auto
 0fb31b2a54b9b9b859bd0a7e988a3c44f63671f3484dbc52ffcc3fff4cbbed2e  tools/ldc/automation/plan-v0.13.3.json
 fe5dc86a6e567cb5a1a3f9203386a31a3502af9b95da8ef95d20c67ad71e9ce2  tools/ldc/automation/plan-v0.13.4.json
 3b26132ea501249e8ac742fd8e8c1ed59c7ced8b195da406933bace338c61c7e  tools/ldc/automation/plan-v0.13.5.json
-7be722c7d8e37b8ea4a4fe9b45f1189b1eb56ee3dc2f4f1c7caced0486ff8da4  tools/ldc/automation/playwright-electron-runner.js
+e564a3ac2f3c4e05b75009b11822cbe5a60978c18530f44cfb22ba8394263c6b  tools/ldc/automation/plan-v0.13.6.json
+7efffe9156c631eb070a17bff44fb48ae43b740ec4314dbc1dc61fa79419bc52  tools/ldc/automation/playwright-electron-runner.js
 a9c7bb50e4f509df34edf269fbbcfa38db454c91d053d39128f5abc16c979f9e  tools/ldc/automation/print-pdf-proof.js
 4931f23a56701c5dca9f12a1f9a1c91e63fe67a23ad52883edd417f81f94965c  tools/ldc/automation/registry-v0.12.100.json
 121fdfde677b737fe93cecfa260132bbbaf91f897cfa4522dab40a1e066b24ad  tools/ldc/automation/registry-v0.12.101.json
@@ -1418,6 +1442,7 @@ b3751e8c293ae5292093aa5ef911900160556d5323bffb98e3adbd3dfc6c9088  tools/ldc/auto
 3847831c6345cffd91317295b5083f1382ce4167c61a2f74bb09dc1b46e2b059  tools/ldc/automation/registry-v0.13.3.json
 37b0d6ebca436e631b09ca1b56bbc891775a32c5b39c3ffcc9b60ec18960ec09  tools/ldc/automation/registry-v0.13.4.json
 1a854fb8d16a3f7c8bf6135cdd16ff9dabff9188866c1d12d285d9e718d1a098  tools/ldc/automation/registry-v0.13.5.json
+922ac844d282d3d1a384d82b52b24deebe39ec516cb8376ac1602d99b4eae854  tools/ldc/automation/registry-v0.13.6.json
 5123b127557ecd3b26f43902f8e86de00ef626c535bd121ef96bf7ad469ffb43  tools/ldc/automation/stale-release-guard.js
 0b067c091aa31e4ea4ef23feee76190d0de190509acb6ae448a36d1ddf374d4f  tools/ldc/display-scale-guardian.js
 5818a85abb8412dd568bb1b0fdb3f94e29cdf14c9383c4d70bbf4cbd0f54b851  tools/ldc/display-scale-uia.ps1
@@ -1432,13 +1457,13 @@ cb2c8d64d596b30f578d5f4b77005a5b2bc40eee3247d3570aa5f259618a8dfc  tools/ldc/fixt
 f594c7ed96cba784298bad40f517b396315281eceacb35cf855ccfc419552950  tools/ldc/foreground-window.ps1
 fbf584c490a853b4b50f65d1db1c3ba3f6f1ba17b7e79dd07716cb9066e22781  tools/ldc/gate-cli.js
 4e2b9656d1df7804ba51bde2a8dbb86fe00301eb37685e2933c490f3e54d0d54  tools/ldc/index.html
-fdbbba83c5bb4bde482db86e879d876910a5decaeb36212856034d0d58efcce3  tools/ldc/lib/ai-photo-uat-gate.js
+d5392c56d0c8d7f713dffdce996048f37fe692c3fc5f7f00194ab18450e0a588  tools/ldc/lib/ai-photo-uat-gate.js
 4c18f58b8af25512e92ffe982f7b20d3d96e6d064a784c78cbf18ef898906c1b  tools/ldc/lib/automation-runtime.js
 d5cbf21ec988c9655edbd1d22363d0120ddf22a5b7cf22dcb3bc6b2543e34da0  tools/ldc/lib/display-scale-controller.js
 ba552c9d53685ef6392a4a94b1ef0a15f79d22ac01cc01d52d18a35978263ef0  tools/ldc/lib/display-scaling-runner.js
 18e75265f3de6e6e380961e37f14bb19410bfcd24dac00604f4811927f4ba58a  tools/ldc/lib/foreground-verifier.js
-b8fc1c86d52bd9f4896260d701e8f0047293758738de6332f20a0e66591d294e  tools/ldc/lib/gate-report.js
-7da3ba347223a61562dfb5ac4fb2121fee53e180899cedda64af4c59d8c50e72  tools/ldc/lib/gate-runner.js
+4a80ae07884169bbe80a3f1b92f859056ab85cc470aa7f11e7e0a08a17920fe5  tools/ldc/lib/gate-report.js
+e367e3c47881ce75f801548b5bdee4e80e610105ae8e9f16574b0e5cc15a3cb6  tools/ldc/lib/gate-runner.js
 35905cb6bcc839b67d38eb91076eb60a30abace164005501f39698a66382b250  tools/ldc/lib/protected-contracts.js
 ee901aff0971b65bab6074deac31a266a4c95e3ae844d96e564efe5b9f45eea3  tools/ldc/lib/runtime-tools.js
 5cc94fd9437e1565b6f8e0322e3531d075b549d077fe1f5fb24b4c41912cca0a  tools/ldc/lib/session-store.js
@@ -1474,6 +1499,7 @@ ca7077c0578997d9fe26ebee53f55919661a7bc1f2290f43420320a6f24ce396  tools/ldc/prot
 264cd946d484762946d95f0f1c8b3173d53a01e3be683844f1d079707256b054  tools/ldc/styles.css
 962ffeb050f4a007f0843d846f3bd859a7e88a804274d2f944f706e058cd06ad  tools/ldc/support-archive-cli.js
 6ea7d000f3b9ea1b7c0384e64fabebb79e93f5c89e103bb74aa33cdf822dc533  tools/modnet_matting.py
+e149969a1818942fa64bc9359b1ec76e67a438f5025a21bcd3e1f9fcdef8a020  tools/package-source-v0.13.6.py
 4c02f5d9343d9848a91622960ae1be89d80f9d69b1f2b4bab43d52ec76e9dbc5  tools/pilot-preflight-v0.12.100.js
 df477da46f4bf758fdcd9a51d0ea01b2b4d25513858c4ab1d9af01bf48ff6387  tools/pilot-preflight-v0.12.101.js
 82a248a596e1616912562bc87954e97afc2e184de2146a65707f6cfaa3997241  tools/pilot-preflight-v0.12.102.js
@@ -1542,3 +1568,4 @@ a71f1437281b1e7c21f871fe73c7e0e41779142237bb10f5e95c7ec056d9697e  tools/pilot-pr
 cbc1a85860dcf1a0f2b55a32f7510a0e6577758df21270726976752e92f57c22  tools/pilot-preflight-v0.13.3.js
 64411b7dbbebd96869862628ec02a8cb808c846007c68697ccb0166a8a32d67b  tools/pilot-preflight-v0.13.4.js
 f05ab87b2f80d51e217be9a2d8be9bd2c7dc18d28261ab1dace8f81744e83cd3  tools/pilot-preflight-v0.13.5.js
+e94c67493349a5df05ddac6d73d42ee71a70716330769d960ec13514b325e771  tools/pilot-preflight-v0.13.6.js

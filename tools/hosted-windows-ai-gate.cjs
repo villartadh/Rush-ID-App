@@ -11,7 +11,7 @@ assert.equal(process.platform,'win32','Hosted Windows AI gate requires Windows')
 const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const model = path.join(root,'.face-engine/models/face_detection_yunet_2023mar.onnx');
 assert.equal(sha256(model),'8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4','YuNet model integrity');
-const planPath = path.join(root,'tools/ldc/automation/plan-ai-uat-v0.13.5.json');
+const planPath = path.join(root,'tools/ldc/automation/plan-ai-uat-v0.13.6.json');
 const plan = JSON.parse(fs.readFileSync(planPath,'utf8'));
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'tools/ldc/fixtures/ai-photo-uat/manifest.json'),'utf8'));
 const expected = manifest.cases.flatMap(c => Array.from({length:c.repeats},(_,i)=>({id:c.id,run:i+1,expected:c.expectedStatus,sha:c.sha256})));

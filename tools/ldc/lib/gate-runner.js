@@ -287,7 +287,7 @@ async function runAutomaticGate(options = {}) {
     }
 
     if (options.fullRegression && !canceled) {
-      const fullRegressionRunner = path.join(ROOT, 'tools', 'full-regression-v0.13.5.js');
+      const fullRegressionRunner = path.join(ROOT, 'tools', 'full-regression-v0.13.6.js');
       const full = await executeLogged(store, targeted.length + 3, 'Full historical regression', nodeExecutable, [fullRegressionRunner], onEvent, runner, { signal, timeoutMs: 20 * 60 * 1000 });
       commandResults.push(full);
       canceled = full.status === 'CANCELED' || signal?.aborted === true;

@@ -1,3 +1,7 @@
+## v0.13.6 — Mixed Lighting Quality Repair (candidate, not promoted)
+- Detect bilateral opposing rim lighting without altering photos or weakening existing checks.
+- Verify fresh YuNet events, pinned model/fixtures, reference stability and exact package integrity.
+
 ## v0.13.5 — Advanced AI Phase 1: Automated Seven-Photo UAT Gate
 - Added a separate **Run 7-Photo AI UAT** LDC button.
 - Bundled integrity-pinned AI-UAT-000…006 fixtures.
