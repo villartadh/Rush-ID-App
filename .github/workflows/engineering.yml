@@ -132,3 +132,43 @@ jobs:
         run: node business/desktop-electron-gate.cjs
       - name: Hosted integrated photo and business workspace
         run: node business/integrated-electron-gate.cjs
+  business-packaged-pilot:
+    if: github.ref_name == 'development/business-layer'
+    name: Windows versioned Business pilot archive
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build and verify isolated source archive
+        run: python business/build-pilot-candidate.py --expected "${{ github.sha }}" --output pilot-output
+      - name: Locked install from verified extraction
+        working-directory: pilot-output/candidate
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run electron:install
+      - name: Business regression from extracted candidate
+        working-directory: pilot-output/candidate
+        run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs business/report.test.cjs business/refund.test.cjs business/backup.test.cjs business/desktop-service.test.cjs
+      - name: Normal package launcher and integrated Electron gate
+        working-directory: pilot-output/candidate
+        env:
+          RUSH_ID_PACKAGED_PILOT: '1'
+        run: node business/integrated-electron-gate.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rush-id-v0.14.0-business-engineering-pilot
+          path: pilot-output/*.zip*
+          if-no-files-found: error

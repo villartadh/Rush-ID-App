@@ -11,6 +11,8 @@
 - Verified backup UI checkpoint: 3eeb7dbdd044db573823ddedbae19aeff3ac17eb ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46759212416)), all three jobs PASS. New slice: shared sandboxed Business window controller; opt-in integration launcher with native Business menu, separate business workspace under isolated integration profile, separate admin token and data, close/reopen persistence; no normal package launcher or src changes. Local 49/49 PASS. Hosted standalone and integrated runtime gates, exact immutable photo baseline full regression and source integrity pending. This is NOT a versioned release or exact integrated release package. Next: reconcile gates, prepare versioned release candidate with package metadata, protected contracts and LDC acceptance.
 - Canonical USDM: see AGENTS.md. No customer data in public GitHub, no promotion without exact package evidence and authorization.
 
+- Verified opt-in integration checkpoint: 7964081eaab4407032709effd14a6cc796911f59 ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46759851775)), all five jobs PASS. New engineering-only v0.14.0 pilot archive builder uses exact committed bytes, isolated package metadata and dependency-lock identity, manifest and ZIP integrity, and a hosted extracted-package normal-launcher test. Local synthetic packaging and 49 business tests PASS. Exact hosted package test pending; historical v0.13.6 LDC version remains unchanged. Not a release or production promotion. Next: reconcile actual archive gate and roll over LDC/release metadata, then exact-candidate acceptance.
+
 ## Previous handoff (historical)
 
 # Current handoff — development / USDM v1.2

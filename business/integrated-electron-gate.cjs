@@ -5,7 +5,8 @@ async function main(){
   assert.equal(process.platform,'win32');assert.equal(process.env.GITHUB_ACTIONS,'true');
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rush-integrated-gate-'));let app,stage='launch';
   try{
-    app=await _electron.launch({executablePath:electron,args:[path.join(__dirname,'integrated-main.cjs')],env:{...process.env,RUSH_ID_AUTOMATION_USER_DATA:dir,RUSH_ID_AUTOMATION_EVIDENCE_ROOT:dir},timeout:30000});
+    app=await _electron.launch({executablePath:electron,args:[process.env.RUSH_ID_PACKAGED_PILOT==='1'?path.resolve(__dirname,'..'):path.join(__dirname,'integrated-main.cjs')],env:{...process.env,RUSH_ID_AUTOMATION_USER_DATA:dir,RUSH_ID_AUTOMATION_EVIDENCE_ROOT:dir},timeout:30000});
+    if(process.env.RUSH_ID_PACKAGED_PILOT==='1')assert.equal(await app.evaluate(({app})=>app.getVersion()),'0.14.0');
     const photo=await app.firstWindow({timeout:30000});
     stage='photo isolation';await photo.locator('#photoState').waitFor({state:'visible'});
     const before=await photo.locator('#photoState').textContent();
