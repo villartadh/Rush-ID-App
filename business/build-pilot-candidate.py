@@ -22,6 +22,55 @@ def digest(data):
 def encoded(obj):
     return (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode()
 
+def rollover_plans(files, title):
+    """Create candidate-specific plans without changing historical steps or fixtures."""
+    for suffix in ("", "-ai-uat"):
+        prefix = f"tools/ldc/automation/plan{suffix}-v"
+        previous = json.loads(files[prefix + "0.13.6.json"])
+        plan = json.loads(json.dumps(previous))
+        if plan["release"] != "0.13.6" or not plan["planId"].startswith("rush-id-maker-v0.13.6-"):
+            raise ValueError("Unexpected historical plan identity")
+        plan["release"] = VERSION
+        plan["title"] = title
+        plan["planId"] = "rush-id-maker-v0.14.0-" + ("seven-photo-ai-uat-only" if suffix else "integrated-photo-workflow")
+        identities = [step for step in plan["steps"] if step["action"] == "assertText" and step.get("selector") == "#appVersionLabel"]
+        if len(identities) != 1 or identities[0]["value"] != "v0.13.6 — Advanced AI Phase 1: Mixed Lighting Quality Repair":
+            raise ValueError("Unexpected identity assertion")
+        identities[0]["value"] = f"v{VERSION} — {title}"
+        if not suffix:
+            stale = [step for step in plan["steps"] if step["id"] == "AUTO-002B"]
+            if len(stale) != 1:
+                raise ValueError("Missing stale-release guard")
+            stale[0]["values"].extend(["v0.13.6", "Advanced AI Phase 1: Mixed Lighting Quality Repair"])
+        plan["purpose"] = "Verify exact integrated Business pilot photo behavior with unchanged historical assertions and synthetic fixtures."
+        plan["pendingHuman"] = ["Exact candidate native Windows One-Click, display scaling, visual review, representative AI photo review and physical 4x6 print acceptance remain required before promotion."]
+        for field in ("recommendations", "acceptance"):
+            if field in plan:
+                plan[field] = list(plan["pendingHuman"])
+        # Retain historical contract statements, but never carry a previous release promotion instruction forward.
+        plan["postconditions"] = [line for line in plan["postconditions"] if not line.startswith("Promote only exact packaged ")]
+        plan["postconditions"].append("Engineering evidence only; no production promotion.")
+        target = prefix + VERSION + ".json"
+        if target in files:
+            raise ValueError("Candidate plan collision")
+        files[target] = encoded(plan)
+    for gate, old_plan, new_plan in (
+        ("runtime", "plan-v0.13.6.json", "plan-v0.14.0.json"),
+        ("ai", "plan-ai-uat-v0.13.6.json", "plan-ai-uat-v0.14.0.json"),
+    ):
+        source = f"tools/hosted-windows-{gate}-gate.cjs"
+        target = f"tools/hosted-windows-{gate}-pilot-gate.cjs"
+        script = files[source].decode()
+        if script.count(old_plan) != 1 or target in files:
+            raise ValueError("Unexpected hosted gate identity")
+        script = script.replace(old_plan, new_plan)
+        if gate == "ai":
+            marker = "assert.equal(uat.status,'PASS');"
+            if script.count(marker) != 1:
+                raise ValueError("Missing AI status assertion")
+            script = script.replace(marker, marker + "\n  assert.equal(uat.release,plan.release);")
+        files[target] = script.encode()
+
 def build(root, output, expected):
     head = git(root, "rev-parse", "HEAD").decode().strip()
     if head != expected:
@@ -50,6 +99,7 @@ def build(root, output, expected):
     pkg.update(version=VERSION, main="business/integrated-main.cjs", releaseTitle="Business Integration Pilot (engineering only)")
     lock["version"] = lock["packages"][""]["version"] = VERSION
     files.update({"package.json": encoded(pkg), "package-lock.json": encoded(lock)})
+    rollover_plans(files, pkg["releaseTitle"])
     files[MANIFEST] = encoded({"version": VERSION, "status": "engineering-pilot-not-accepted", "sourceCommit": head, "acceptedBaseline": BASE, "historicalLdcVersion": "0.13.6", "files": {name: {"sha256": digest(data), "bytes": len(data)} for name, data in sorted(files.items())}})
     output.mkdir(parents=True, exist_ok=False)
     archive = output / "rush-id-v0.14.0-business-pilot.zip"

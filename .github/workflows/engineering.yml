@@ -167,6 +167,26 @@ jobs:
         env:
           RUSH_ID_PACKAGED_PILOT: '1'
         run: node business/integrated-electron-gate.cjs
+      - name: Exact packaged photo workflow and PDF proof
+        working-directory: pilot-output/candidate
+        run: node tools/hosted-windows-runtime-pilot-gate.cjs
+      - name: Provision local YuNet engine (pinned model checksum)
+        working-directory: pilot-output/candidate
+        shell: pwsh
+        run: |
+          python -m venv .face-engine
+          if ($LASTEXITCODE -ne 0) { throw 'Python venv failed' }
+          & .face-engine/Scripts/python.exe -m pip install -r tools/face-detector-requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Vision dependency installation failed' }
+          & .face-engine/Scripts/python.exe -c "import cv2,numpy; print('OpenCV',cv2.__version__,'NumPy',numpy.__version__); assert hasattr(cv2,'FaceDetectorYN')"
+          if ($LASTEXITCODE -ne 0) { throw 'YuNet runtime unavailable' }
+          New-Item -ItemType Directory -Force .face-engine/models | Out-Null
+          $model = '.face-engine/models/face_detection_yunet_2023mar.onnx'
+          Invoke-WebRequest -Uri 'https://huggingface.co/pollen-robotics/face_detection_yunet_2023mar/resolve/main/face_detection_yunet_2023mar.onnx' -OutFile $model
+          if ((Get-FileHash -Algorithm SHA256 $model).Hash.ToLowerInvariant() -ne '8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4') { throw 'YuNet model checksum mismatch' }
+      - name: Exact packaged seven-photo AI gate
+        working-directory: pilot-output/candidate
+        run: node tools/hosted-windows-ai-pilot-gate.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: rush-id-v0.14.0-business-engineering-pilot

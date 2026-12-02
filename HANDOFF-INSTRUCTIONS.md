@@ -13,6 +13,8 @@
 
 - Verified opt-in integration checkpoint: 7964081eaab4407032709effd14a6cc796911f59 ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46759851775)), all five jobs PASS. New engineering-only v0.14.0 pilot archive builder uses exact committed bytes, isolated package metadata and dependency-lock identity, manifest and ZIP integrity, and a hosted extracted-package normal-launcher test. Local synthetic packaging and 49 business tests PASS. Exact hosted package test pending; historical v0.13.6 LDC version remains unchanged. Not a release or production promotion. Next: reconcile actual archive gate and roll over LDC/release metadata, then exact-candidate acceptance.
 
+- Verified packaged pilot checkpoint: d35ffaceee0e053483133a66f66ec3e43f4fcf6e ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46887357399)), all six jobs PASS, including extracted package normal launcher. New slice generates separate v0.14.0 standard and AI automation plans in the candidate ZIP, preserving historical plans and every behavior assertion except exact version/title rollover and expanded stale-release guard. Local plan conversion and gate syntax PASS (42 standard and 3 AI orchestration steps retained). Hosted candidate photo/PDF and pinned YuNet gates pending. Full native LDC One-Click and scaling still pending; not promoted.
+
 ## Previous handoff (historical)
 
 # Current handoff — development / USDM v1.2
