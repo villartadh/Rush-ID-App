@@ -15,6 +15,8 @@
 
 - Verified packaged pilot checkpoint: d35ffaceee0e053483133a66f66ec3e43f4fcf6e ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46887357399)), all six jobs PASS, including extracted package normal launcher. New slice generates separate v0.14.0 standard and AI automation plans in the candidate ZIP, preserving historical plans and every behavior assertion except exact version/title rollover and expanded stale-release guard. Local plan conversion and gate syntax PASS (42 standard and 3 AI orchestration steps retained). Hosted candidate photo/PDF and pinned YuNet gates pending. Full native LDC One-Click and scaling still pending; not promoted.
 
+- Verified exact-package photo/AI checkpoint: fece96e8bdfb20f9655040e260379e0a5d7bd757 ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46889424726)), all six jobs PASS. New slice reuses the previously verified native WinApp/UIA/WGC scaling route on the exact extracted v0.14.0 package; 100/125/150% probes, real gate, exact release identity and original-scale restoration required. Missing native capability is a blocking nonzero result, not a pass. Hosted native scaling pending; full One-Click versioned registry and exact candidate integrity regression still pending. No production promotion.
+
 ## Previous handoff (historical)
 
 # Current handoff — development / USDM v1.2

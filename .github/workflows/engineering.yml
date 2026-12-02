@@ -136,7 +136,7 @@ jobs:
     if: github.ref_name == 'development/business-layer'
     name: Windows versioned Business pilot archive
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - run: |
           git config --global core.autocrlf false
@@ -187,6 +187,25 @@ jobs:
       - name: Exact packaged seven-photo AI gate
         working-directory: pilot-output/candidate
         run: node tools/hosted-windows-ai-pilot-gate.cjs
+      - name: Report hosted display capability
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution,CurrentVerticalResolution | ConvertTo-Json -Compress
+          if (Get-Command Set-DisplayResolution -ErrorAction SilentlyContinue) {
+            try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop } catch { Write-Host 'Resolution unavailable; native probe will classify.' }
+          }
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution,CurrentVerticalResolution | ConvertTo-Json -Compress
+      - name: Provision pinned WinApp CLI
+        shell: pwsh
+        run: |
+          if (-not (Get-Command winapp.exe -ErrorAction SilentlyContinue)) {
+            if (Get-Command winget.exe -ErrorAction SilentlyContinue) {
+              winget install Microsoft.winappcli --version 0.7.0 --source winget --accept-source-agreements --accept-package-agreements --silent
+              if ($LASTEXITCODE -ne 0) { Write-Host 'WinApp installation unavailable; native probe will classify.' }
+            } else { Write-Host 'Winget unavailable; native probe will classify.' }
+          }
+      - name: Exact packaged native Windows display scaling and restoration
+        run: node business/hosted-native-scaling.cjs pilot-output/candidate scaling
       - uses: actions/upload-artifact@v4
         with:
           name: rush-id-v0.14.0-business-engineering-pilot
