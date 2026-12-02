@@ -211,8 +211,14 @@ jobs:
           }
       - name: Exact packaged native Windows display scaling and restoration
         run: node business/hosted-native-scaling.cjs pilot-output/candidate scaling
-      - name: Exact candidate full historical regression (all commands, no early exit)
-        run: node business/pilot-full-regression.cjs pilot-output/candidate pilot-output/full-regression.json
+      - name: Check out the immutable release for historical version-identity tests
+        uses: actions/checkout@v4
+        with:
+          ref: aa83823d538a0181d9f05f205c6d2f6f6c5f8968
+          path: historical-v0136
+          persist-credentials: false
+      - name: Full regression with exact candidate and accepted-release evidence
+        run: node business/pilot-full-regression.cjs pilot-output/candidate pilot-output/full-regression.json historical-v0136
       - name: Preserve sanitized full regression result
         if: always()
         uses: actions/upload-artifact@v4
