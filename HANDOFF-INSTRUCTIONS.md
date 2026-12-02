@@ -19,6 +19,8 @@
 
 - Verified native scaling checkpoint: 9e3acd3764a02a8b4345aaf3afbe214e0b80b3df ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46891992007)), all six jobs PASS including exact packaged 100/125/150% and restoration. New slice creates candidate-specific One-Click registry with 52 carried-forward commands (one identity-only AI test rollover) plus independent package manifest/protected-source test; preserves historical files and new versioned LDC UI contract. Hosted One-Click must execute all 103 commands and six phases, 42 live steps/PDF proof and retain PENDING HUMAN. Local registry conversion and syntax PASS; exact native One-Click and full candidate regression pending; historical version-bound regressions may require explicit evidence-preserving rollover. No production promotion.
 
+- Verified native One-Click checkpoint: a597b1ad2813e6ad24409b8a1cc2298614ffa870 ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46893683181)), all six jobs PASS, including 103/103 native One-Click commands, six phases, 42 steps, PDF, package integrity and DPI restoration. Next slice runs every historical command (366 across 160 groups, including repeats) directly against the exact extracted v0.14.0 tree, reporting all failures instead of stopping at the first group. Original immutable baseline gates remain unchanged. Exact candidate full regression is pending; failures block archive publication until investigated, with a sanitized diagnostic report retained. No promotion.
+
 ## Previous handoff (historical)
 
 # Current handoff — development / USDM v1.2

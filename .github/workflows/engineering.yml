@@ -211,6 +211,15 @@ jobs:
           }
       - name: Exact packaged native Windows display scaling and restoration
         run: node business/hosted-native-scaling.cjs pilot-output/candidate scaling
+      - name: Exact candidate full historical regression (all commands, no early exit)
+        run: node business/pilot-full-regression.cjs pilot-output/candidate pilot-output/full-regression.json
+      - name: Preserve sanitized full regression result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rush-id-v0.14.0-full-regression
+          path: pilot-output/full-regression.json
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: rush-id-v0.14.0-business-engineering-pilot
