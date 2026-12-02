@@ -17,6 +17,8 @@
 
 - Verified exact-package photo/AI checkpoint: fece96e8bdfb20f9655040e260379e0a5d7bd757 ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46889424726)), all six jobs PASS. New slice reuses the previously verified native WinApp/UIA/WGC scaling route on the exact extracted v0.14.0 package; 100/125/150% probes, real gate, exact release identity and original-scale restoration required. Missing native capability is a blocking nonzero result, not a pass. Hosted native scaling pending; full One-Click versioned registry and exact candidate integrity regression still pending. No production promotion.
 
+- Verified native scaling checkpoint: 9e3acd3764a02a8b4345aaf3afbe214e0b80b3df ([CI](https://github.com/villartadh/Rush-ID-App/actions/runs/46891992007)), all six jobs PASS including exact packaged 100/125/150% and restoration. New slice creates candidate-specific One-Click registry with 52 carried-forward commands (one identity-only AI test rollover) plus independent package manifest/protected-source test; preserves historical files and new versioned LDC UI contract. Hosted One-Click must execute all 103 commands and six phases, 42 live steps/PDF proof and retain PENDING HUMAN. Local registry conversion and syntax PASS; exact native One-Click and full candidate regression pending; historical version-bound regressions may require explicit evidence-preserving rollover. No production promotion.
+
 ## Previous handoff (historical)
 
 # Current handoff — development / USDM v1.2

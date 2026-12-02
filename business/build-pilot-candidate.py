@@ -71,6 +71,39 @@ def rollover_plans(files, title):
             script = script.replace(marker, marker + "\n  assert.equal(uat.release,plan.release);")
         files[target] = script.encode()
 
+def rollover_registry(files, title):
+    prefix = "tools/ldc/automation/registry-v"
+    registry = json.loads(files[prefix + "0.13.6.json"])
+    if registry["release"] != "0.13.6" or len(registry["commands"]) != 52:
+        raise ValueError("Unexpected historical registry")
+    registry["release"] = VERSION
+    registry["title"] = title
+    old = "tests/ai-photo-uat-automation-v0.13.6.test.js"
+    new = "tests/ai-photo-uat-automation-v0.14.0.test.js"
+    ai = files[old].decode()
+    # Change the current-release assertions only, not fixture introduction or expected results.
+    for a, b in (
+        ("assert.strictEqual(pkg.version, '0.13.6');", "assert.strictEqual(pkg.version, '0.14.0');"),
+        ("assert.strictEqual(pkg.releaseTitle, 'Advanced AI Phase 1: Mixed Lighting Quality Repair');", f"assert.strictEqual(pkg.releaseTitle, {json.dumps(title)});"),
+        ("plan-ai-uat-v0.13.6.json", "plan-ai-uat-v0.14.0.json"),
+        ("assert.strictEqual(focusedPlan.release, '0.13.6');", "assert.strictEqual(focusedPlan.release, '0.14.0');"),
+    ):
+        if ai.count(a) != 1:
+            raise ValueError("Unexpected AI test rollover input")
+        ai = ai.replace(a, b)
+    files[new] = ai.encode()
+    matches = [c for c in registry["commands"] if c["testFile"] == old]
+    if len(matches) != 1:
+        raise ValueError("Missing historical AI registry entry")
+    matches[0].update(label="v0.14.0 exact seven-photo fixture and automation contract", testFile=new)
+    registry["commands"].append({"label": "v0.14.0 source integrity and protected application", "testFile": "business/pilot-integrity.cjs"})
+    registry["requiredTestIds"].append("BUSINESS-PKG-140-001")
+    # Retain every historical UI assertion under the new versioned filename.
+    files["tests/ldc-ui-contract-v0.14.0.test.js"] = files["tests/ldc-ui-contract-v0.13.6.test.js"]
+    if any(c["testFile"] not in files for c in registry["commands"]):
+        raise ValueError("Candidate registry command missing")
+    files[prefix + VERSION + ".json"] = encoded(registry)
+
 def build(root, output, expected):
     head = git(root, "rev-parse", "HEAD").decode().strip()
     if head != expected:
@@ -100,6 +133,7 @@ def build(root, output, expected):
     lock["version"] = lock["packages"][""]["version"] = VERSION
     files.update({"package.json": encoded(pkg), "package-lock.json": encoded(lock)})
     rollover_plans(files, pkg["releaseTitle"])
+    rollover_registry(files, pkg["releaseTitle"])
     files[MANIFEST] = encoded({"version": VERSION, "status": "engineering-pilot-not-accepted", "sourceCommit": head, "acceptedBaseline": BASE, "historicalLdcVersion": "0.13.6", "files": {name: {"sha256": digest(data), "bytes": len(data)} for name, data in sorted(files.items())}})
     output.mkdir(parents=True, exist_ok=False)
     archive = output / "rush-id-v0.14.0-business-pilot.zip"

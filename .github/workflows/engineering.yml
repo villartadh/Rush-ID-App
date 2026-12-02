@@ -187,6 +187,11 @@ jobs:
       - name: Exact packaged seven-photo AI gate
         working-directory: pilot-output/candidate
         run: node tools/hosted-windows-ai-pilot-gate.cjs
+      - name: Independent exact-package integrity regression
+        working-directory: pilot-output/candidate
+        run: node business/pilot-integrity.cjs
+      - name: Native packaged LDC One-Click Automatic Test Gate
+        run: node business/hosted-ldc-one-click.cjs pilot-output/candidate one-click
       - name: Report hosted display capability
         shell: pwsh
         run: |
