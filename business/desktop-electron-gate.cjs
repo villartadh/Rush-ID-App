@@ -28,6 +28,20 @@ async function main(){
     await $('cancelConfirm').check();await $('cancel').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Order cancelled.');
     stage='daily report';await $('report').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Daily report displayed.');
     assert((await $('reportView').textContent()).includes('Net collections:'));
+    stage='daily CSV save dialog';
+    const csvPath=path.join(dir,'synthetic-report.csv');
+    await app.evaluate(({dialog},filePath)=>{dialog.showSaveDialog=async()=>({canceled:false,filePath});},csvPath);
+    await $('reportExport').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Private daily CSV saved.');
+    const csv=fs.readFileSync(csvPath,'utf8');
+    assert(csv.includes(',completed_sales,,,1,100.00\r\n'));
+    assert(csv.includes(',gross_collections,,,2,200.00\r\n'));
+    assert(csv.includes(',refunds,,,1,100.00\r\n'));
+    assert(csv.includes(',net_collections,,,,100.00\r\n'));
+    assert(!csv.includes('synthetic-payment')&&!csv.includes('synthetic-order'));
+    await $('reportExport').click();await page.waitForFunction(()=>document.getElementById('status').textContent.includes('File already exists'));
+    assert.equal(fs.readFileSync(csvPath,'utf8'),csv);
+    await app.evaluate(({dialog})=>{dialog.showSaveDialog=async()=>({canceled:true});});
+    await $('reportExport').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='No report saved.');
     stage='managed backup';await $('backupCreate').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Backup created.');
     const backupId=await $('backupSelect').inputValue();assert(backupId);
     await $('backupVerify').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Backup verified.');
@@ -35,7 +49,7 @@ async function main(){
     assert((await $('backupView').textContent()).includes('Live database unchanged.'));
     assert(fs.existsSync(path.join(dir,'business-backups',backupId,'manifest.json')));
     assert.equal(fs.readdirSync(path.join(dir,'business-recoveries')).length,1);
-    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');assert.equal(await $('reportView').textContent(),'');assert.equal(await $('ledger').textContent(),'');assert.equal(await $('backupView').textContent(),'');assert.equal(await $('backupSelect').count(),1);assert.equal(await $('backupSelect').locator('option').count(),0);
+    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');assert.equal(await page.evaluate(async()=>(await window.RushBusiness.saveDailyReport('forged','2026-12-03')).code),'ADMIN_REQUIRED');assert.equal(await $('reportView').textContent(),'');assert.equal(await $('ledger').textContent(),'');assert.equal(await $('backupView').textContent(),'');assert.equal(await $('backupSelect').count(),1);assert.equal(await $('backupSelect').locator('option').count(),0);
     stage='cleanup';await app.close();app=null;assert(fs.existsSync(path.join(dir,'business.sqlite')));assert(fs.readFileSync(path.join(dir,'data','admin-security.dat'),'utf8').startsWith('SAFE1:'));
     console.log('PASS: sandbox, real Windows PIN, protected catalog, order, local payment, completion, acknowledgment, cancellation refund, daily report, verified backup and isolated recovery, lock, encrypted credential.');
   }catch{throw Error('Business desktop gate failed at stage: '+stage);}

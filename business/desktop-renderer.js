@@ -28,6 +28,11 @@ $('refund').onclick=()=>run(async()=>{if(!$('refundConfirm').checked)throw Error
 $('cancel').onclick=()=>run(async()=>{if(!$('cancelConfirm').checked)throw Error('Confirm order cancellation.');const orderId=selectedOrder();await call('transition',{orderId,request:{status:'cancelled',at:new Date().toISOString(),expectedRevision:current.order.revision}});await loadOrder();status('Order cancelled.');});
 $('reportDay').value=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 $('report').onclick=()=>run(async()=>{$('reportView').textContent='';$('reportServices').replaceChildren();const r=await call('report',{day:$('reportDay').value});$('reportView').textContent=['Completed sales: '+peso(r.completedSalesCentavos)+' ('+r.completedOrderCount+' orders)','Gross collections: '+peso(r.collectionsCentavos),'Refunds: '+peso(r.refundsCentavos),'Net collections: '+peso(r.netCollectionsCentavos),...Object.keys(r.collectionsByMethod).map(k=>k+': '+peso(r.collectionsByMethod[k]-r.refundsByMethod[k]))].join('\n');for(const s of r.services){const li=document.createElement('li');li.textContent=s.name+' × '+s.quantity+' — '+peso(s.salesCentavos);$('reportServices').append(li);}status('Daily report displayed.');});
+$('reportExport').onclick=()=>run(async()=>{
+  const r=await api.saveDailyReport(token,$('reportDay').value);
+  if(!r.ok){if(r.code==='ADMIN_REQUIRED')hide();throw Error(r.error||'Report could not be saved.');}
+  status(r.canceled?'No report saved.':'Private daily CSV saved.');
+});
 async function run(fn){if(busy)return;busy=true;try{await fn();}catch(e){status(e.message);}finally{busy=false;}}
 $('unlock').onclick=()=>run(async()=>{const pin=$('pin').value,confirm=$('confirm').value;$('pin').value='';$('confirm').value='';if(!configured){const r=await api.setup(pin,confirm);if(!r.ok)throw Error(r.error);configured=true;$('confirmLabel').hidden=true;$('unlock').textContent='Unlock';status('PIN configured. Enter it to unlock.');return;}const r=await api.unlock(pin);if(!r.ok)throw Error(r.error);token=r.token;expiry=r.expiresAt;$('auth').hidden=true;$('workspace').hidden=false;$('lock').hidden=false;await catalog();await refreshBackups();status('Business workspace unlocked.');});
 $('lock').onclick=()=>run(async()=>{await api.lock(token);hide();status('Workspace locked.');});

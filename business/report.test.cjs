@@ -50,3 +50,21 @@ test('reports fail closed on aggregate overflow',()=>{
   const payments=[{method:'cash',amountCentavos:Number.MAX_SAFE_INTEGER},{method:'ewallet',amountCentavos:1}];
   assert.throws(()=>salesReport({from:start,to:end,payments,orders:[]}),/overflow/);
 });
+
+const {dailyReportCsv}=require('./report-csv.cjs');
+test('daily CSV exports exact aggregate rows and neutralizes untrusted spreadsheet formulas',()=>{
+  const report={currency:'PHP',completedOrderCount:1,completedSalesCentavos:9007199254740991,paymentCount:1,collectionsCentavos:100,refundCount:2,refundsCentavos:201,netCollectionsCentavos:-101,
+    collectionsByMethod:{cash:100,ewallet:0,bank_transfer:0},refundsByMethod:{cash:200,ewallet:1,bank_transfer:0},
+    services:[{serviceId:'label-1',name:'\t\u200b=1+1',quantity:2,salesCentavos:100},{serviceId:'label-2',name:'ID, "student"\nset',quantity:3,salesCentavos:200}]};
+  const csv=dailyReportCsv('2026-12-03',report);
+  assert(csv.startsWith('\ufeffbusiness_date,currency,section,metric,service_id,service_name,count,amount\r\n'));
+  assert(csv.includes(',completed_sales,,,1,90071992547409.91\r\n'));
+  assert(csv.includes(',net_collections,,,,-1.01\r\n'));
+  assert(csv.includes(',cash,,,,-1.00\r\n'));
+  assert(csv.includes(',ewallet,,,,-0.01\r\n'));
+  assert(csv.includes('"label-1","\' \u200b=1+1",2,1.00\r\n'));
+  assert(csv.includes('"label-2","ID, ""student"" set",3,2.00\r\n'));
+  assert.equal(csv.split('\r\n').length,11);
+  assert.throws(()=>dailyReportCsv('bad',report),/identity/);
+  assert.throws(()=>dailyReportCsv('2026-12-03',{...report,completedSalesCentavos:1.5}),/amount/);
+});
