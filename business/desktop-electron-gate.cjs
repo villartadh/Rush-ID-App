@@ -26,6 +26,16 @@ async function main(){
     await $('paymentId').fill('synthetic-refund-payment');await $('amount').fill('100.00');await $('payment').click();await page.waitForFunction(()=>document.getElementById('ledger').textContent.includes('synthetic-refund-payment'));
     await $('refundId').fill('synthetic-refund');await $('refundAmount').fill('100.00');await $('refundConfirm').check();await $('refund').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Refund recorded locally.');
     await $('cancelConfirm').check();await $('cancel').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Order cancelled.');
+    stage='order worklist filters and open';
+    await $('worklistStatus').selectOption('completed');await $('worklistSearch').click();
+    await page.waitForFunction(()=>document.getElementById('worklistRows').textContent.includes('synthetic-order'));
+    assert.equal(await $('worklistRows').locator('li').count(),1);
+    assert(!(await $('worklistRows').textContent()).includes('synthetic-cancel'));
+    await page.getByRole('button',{name:'Open order synthetic-order',exact:true}).click();
+    await page.waitForFunction(()=>document.getElementById('ledgerOrder').textContent==='Order synthetic-order');
+    assert.equal(await $('orderId').inputValue(),'synthetic-order');
+    await $('worklistPrefix').fill('no-match');await $('worklistPrefix').press('Enter');
+    await page.waitForFunction(()=>document.getElementById('worklistInfo').textContent==='No matching orders.');
     stage='daily report';await $('report').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Daily report displayed.');
     assert((await $('reportView').textContent()).includes('Net collections:'));
     stage='daily CSV save dialog';
@@ -49,7 +59,7 @@ async function main(){
     assert((await $('backupView').textContent()).includes('Live database unchanged.'));
     assert(fs.existsSync(path.join(dir,'business-backups',backupId,'manifest.json')));
     assert.equal(fs.readdirSync(path.join(dir,'business-recoveries')).length,1);
-    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');assert.equal(await page.evaluate(async()=>(await window.RushBusiness.saveDailyReport('forged','2026-12-03')).code),'ADMIN_REQUIRED');assert.equal(await $('reportView').textContent(),'');assert.equal(await $('ledger').textContent(),'');assert.equal(await $('backupView').textContent(),'');assert.equal(await $('backupSelect').count(),1);assert.equal(await $('backupSelect').locator('option').count(),0);
+    stage='lock';await $('lock').click();await page.waitForFunction(()=>document.getElementById('workspace').hidden);assert.equal(await page.evaluate(async()=> (await window.RushBusiness.action('catalog','forged',{})).code),'ADMIN_REQUIRED');assert.equal(await page.evaluate(async()=>(await window.RushBusiness.saveDailyReport('forged','2026-12-03')).code),'ADMIN_REQUIRED');assert.equal(await $('worklistRows').textContent(),'');assert.equal(await $('worklistPrefix').inputValue(),'');assert.equal(await $('reportView').textContent(),'');assert.equal(await $('ledger').textContent(),'');assert.equal(await $('backupView').textContent(),'');assert.equal(await $('backupSelect').count(),1);assert.equal(await $('backupSelect').locator('option').count(),0);
     stage='cleanup';await app.close();app=null;assert(fs.existsSync(path.join(dir,'business.sqlite')));assert(fs.readFileSync(path.join(dir,'data','admin-security.dat'),'utf8').startsWith('SAFE1:'));
     console.log('PASS: sandbox, real Windows PIN, protected catalog, order, local payment, completion, acknowledgment, cancellation refund, daily report, verified backup and isolated recovery, lock, encrypted credential.');
   }catch{throw Error('Business desktop gate failed at stage: '+stage);}

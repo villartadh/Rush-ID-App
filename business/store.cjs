@@ -35,11 +35,39 @@ function openBusinessStore(filename){
   const paid=id=>db.prepare('SELECT COALESCE(SUM(amount),0) AS total FROM payments WHERE order_id=?').get(id).total;
   const refunded=id=>db.prepare('SELECT COALESCE(SUM(r.amount),0) AS total FROM refunds r JOIN payments p ON p.id=r.payment_id WHERE p.order_id=?').get(id).total;
   const summary=id=>{const order=readOrder(id),grossPaidCentavos=paid(id),refundedCentavos=refunded(id),paidCentavos=grossPaidCentavos-refundedCentavos;return {order,grossPaidCentavos,refundedCentavos,paidCentavos,balanceCentavos:order.status==='cancelled'?0:order.quote.totalCentavos-paidCentavos};};
+  const worklist=db.prepare(`WITH page AS MATERIALIZED (
+      SELECT id,json_extract(snapshot,'$.status') AS status,json_extract(snapshot,'$.createdAt') AS createdAt,
+             json_extract(snapshot,'$.quote.totalCentavos') AS totalCentavos
+      FROM orders
+      WHERE ($status='all' OR json_extract(snapshot,'$.status')=$status)
+        AND ($prefix='' OR substr(id,1,length($prefix))=$prefix COLLATE NOCASE)
+        AND ($beforeAt IS NULL OR json_extract(snapshot,'$.createdAt')<$beforeAt
+          OR (json_extract(snapshot,'$.createdAt')=$beforeAt AND id<$beforeId))
+      ORDER BY createdAt DESC,id DESC LIMIT 26
+    )
+    SELECT page.*,
+      COALESCE((SELECT SUM(amount) FROM payments WHERE order_id=page.id),0) AS gross,
+      COALESCE((SELECT SUM(r.amount) FROM refunds r JOIN payments p ON p.id=r.payment_id WHERE p.order_id=page.id),0) AS refunded
+    FROM page ORDER BY createdAt DESC,id DESC`);
   return Object.freeze({
     getCatalog:()=>readCatalog(),
     saveService:(service,expectedRevision)=>tx(()=>{const next=upsertService(readCatalog(),service,expectedRevision);db.prepare('UPDATE catalog SET snapshot=? WHERE id=1').run(JSON.stringify(next));return next;}),
     createOrder:({orderId,selections,at,expectedCatalogRevision})=>tx(()=>{const catalog=readCatalog();if(catalog.revision!==expectedCatalogRevision)throw new Error('Stale catalog revision');const order=createOrder({orderId,catalog,selections,at});db.prepare('INSERT INTO orders VALUES(?,?)').run(order.orderId,JSON.stringify(order));return order;}),
     getOrder:id=>tx(()=>summary(id)),
+    listOrders:({status='all',prefix='',before=null}={})=>{
+      if(!['all','pending','in_progress','ready','completed','cancelled'].includes(status))
+        throw new TypeError('Invalid status filter');
+      if(prefix!=='')validateId(prefix);
+      if(before!==null){
+        if(!before||typeof before!=='object'||Array.isArray(before))throw new TypeError('Invalid order cursor');
+        validateTime(before.createdAt);validateId(before.orderId);
+      }
+      const rows=worklist.all({$status:status,$prefix:prefix,$beforeAt:before?.createdAt??null,$beforeId:before?.orderId??null});
+      const orders=rows.slice(0,25).map(r=>({orderId:r.id,status:r.status,createdAt:r.createdAt,totalCentavos:r.totalCentavos,
+        balanceCentavos:r.status==='cancelled'?0:r.totalCentavos-r.gross+r.refunded}));
+      const last=orders.at(-1);
+      return {orders,next:rows.length>25?{createdAt:last.createdAt,orderId:last.orderId}:null};
+    },
     transitionOrder:(id,request)=>tx(()=>{const current=summary(id);if(request.status==='cancelled'){if(current.paidCentavos!==0)throw new Error('Paid order requires refund workflow');const latest=db.prepare('SELECT MAX(r.at) AS at FROM refunds r JOIN payments p ON p.id=r.payment_id WHERE p.order_id=?').get(id).at;if(latest&&request.at<latest)throw new Error('Cancellation precedes refund');}if(request.status==='completed'){if(current.balanceCentavos!==0)throw new Error('Outstanding balance');const latest=db.prepare('SELECT MAX(at) AS at FROM payments WHERE order_id=?').get(id).at;if(latest&&request.at<latest)throw new Error('Completion precedes payment');}if(current.refundedCentavos>0&&request.status==='ready')throw new Error('Refunded order must be cancelled');const next=transitionOrder(current.order,request);db.prepare('UPDATE orders SET snapshot=? WHERE id=?').run(JSON.stringify(next),id);return next;}),
     recordPayment:({paymentId,orderId,amountCentavos,method,at})=>tx(()=>{
       validateId(paymentId);validateId(orderId);validateTime(at);

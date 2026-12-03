@@ -20,3 +20,12 @@ test('managed backup routes require authorization and confirmation, reject trave
   const r=call('backupRecover',{backupId:b.backupId,confirm:true});const recovered=openBusinessStore(path.join(root,'business-recoveries',r.recoveryId+'.sqlite'));try{assert.equal(recovered.getCatalog().revision,0);assert.equal(store.getCatalog().revision,1);}finally{recovered.close();}
   fs.appendFileSync(path.join(root,'business-backups',b.backupId,'snapshot.sqlite'),'bad');assert.equal(action('backupVerify','synthetic',{backupId:b.backupId}).code,'BUSINESS_REJECTED');assert.equal(action('backupRecover','synthetic',{backupId:b.backupId,confirm:true}).code,'BUSINESS_REJECTED');assert.equal(fs.readdirSync(path.join(root,'business-recoveries')).length,1);
 });
+
+
+test('worklist requires live administrator and only returns authorized narrow projection',t=>{
+  const store=openBusinessStore(':memory:');t.after(()=>store.close());
+  const action=createDesktopService({store,admin:{requireAdmin:token=>({ok:token==='test'})}});
+  assert.equal(action('orders',null,{}).code,'ADMIN_REQUIRED');
+  assert.deepEqual(action('orders','test',{}),{ok:true,value:{orders:[],next:null}});
+  assert.equal(action('orders','test',{status:'unknown'}).code,'BUSINESS_REJECTED');
+});

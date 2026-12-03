@@ -14,6 +14,7 @@ function createDesktopService({store,admin,backup}){
     ['saveService',p=>store.saveService(p.service,p.expectedRevision)],
     ['createOrder',p=>store.createOrder(p)],
     ['order',p=>store.getOrder(p.orderId)],
+    ['orders',p=>store.listOrders(p)],
     ['transition',p=>store.transitionOrder(p.orderId,p.request)],
     ['payment',p=>store.recordPayment(p)],
     ['ledger',p=>({payments:store.listPayments(p.orderId),refunds:store.listRefunds(p.orderId)})],

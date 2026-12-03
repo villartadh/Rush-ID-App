@@ -17,3 +17,23 @@ test('concurrent connections observe latest balance and reject stale updates',t=
 test('invalid numeric and time values never enter ledger',t=>{const {s}=setup(t);for(const amountCentavos of [0,-1,1.2,NaN,Infinity,'5000'])assert.throws(()=>s.recordPayment({...pay,amountCentavos}));assert.throws(()=>s.recordPayment({...pay,at:'invalid'}));assert.throws(()=>s.recordPayment({...pay,method:'card-number'}));assert.equal(s.listPayments('o1').length,0);});
 
 test('refuse unrelated database without modifying it',t=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rush-business-'));const file=path.join(dir,'other.sqlite');t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));const {DatabaseSync}=require('node:sqlite');let db=new DatabaseSync(file);db.exec('CREATE TABLE other(value TEXT); INSERT INTO other VALUES(\'original\');');db.close();assert.throws(()=>openBusinessStore(file),/Not an empty/);db=new DatabaseSync(file);try{assert.equal(db.prepare('SELECT value FROM other').get().value,'original');assert.equal(db.prepare('PRAGMA user_version').get().user_version,0);}finally{db.close();}});
+
+
+test('authored worklist uses stable bounded pages, prefix and status filters, and current balances',t=>{
+  const s=openBusinessStore(':memory:');t.after(()=>s.close());s.saveService(service,0);
+  for(let i=0;i<27;i++)s.createOrder({orderId:'job_'+String(i).padStart(2,'0'),selections,at,expectedCatalogRevision:1});
+  s.createOrder({orderId:'older',selections,at:'2026-11-30T22:00:00.000Z',expectedCatalogRevision:1});
+  s.recordPayment({...pay,orderId:'job_26'});s.recordPayment({...pay,paymentId:'p2',orderId:'job_25'});
+  s.recordRefund({refundId:'r2',paymentId:'p2',amountCentavos:5000,reason:'cancelled_job',at:later});
+  s.transitionOrder('job_25',{status:'cancelled',at:later,expectedRevision:0});
+  const one=s.listOrders(), two=s.listOrders({before:one.next});
+  assert.equal(one.orders.length,25);assert.equal(two.orders.length,3);assert.equal(two.next,null);
+  assert.deepEqual(one.orders[0],{orderId:'job_26',status:'pending',createdAt:at,totalCentavos:20000,balanceCentavos:15000});
+  assert.equal(new Set([...one.orders,...two.orders].map(o=>o.orderId)).size,28);
+  assert.deepEqual(two.orders.map(o=>o.orderId),['job_01','job_00','older']);
+  assert.deepEqual(s.listOrders({status:'cancelled',prefix:'JOB_2'}).orders.map(o=>[o.orderId,o.balanceCentavos]),[['job_25',0]]);
+  assert.equal(s.listOrders({prefix:'nomatch'}).orders.length,0);
+  assert.throws(()=>s.listOrders({prefix:'%'}),/Invalid ID/);
+  assert.throws(()=>s.listOrders({status:'other'}),/Invalid status/);
+  assert.throws(()=>s.listOrders({before:{createdAt:'bad',orderId:'job_26'}}),/Invalid UTC/);
+});
