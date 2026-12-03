@@ -104,6 +104,45 @@ def rollover_registry(files, title):
         raise ValueError("Candidate registry command missing")
     files[prefix + VERSION + ".json"] = encoded(registry)
 
+def rollover_operator_docs(files, head):
+    """Lead with the exact pilot procedure; retain archived instructions verbatim below the warning."""
+    guide = "START-HERE-BUSINESS-PILOT.md"
+    if guide in files or set(("PILOT-ACCEPTANCE-CHECKLIST.md", "PILOT-RECOVERY-RUNBOOK.md")) - files.keys():
+        raise ValueError("Unexpected operator document layout")
+    files[guide] = f"""# Rush ID Maker v{VERSION} Business engineering pilot
+
+**Status: ENGINEERING PILOT ONLY — NOT ACCEPTED FOR PRODUCTION.**
+
+- Candidate source commit: `{head}`
+- Accepted release and rollback: **v0.13.6** (`{BASE}`).
+- Compare the SHA-256 of the extracted inner ZIP with its supplied .sha256 file before launch. In PowerShell: `Get-FileHash .\\rush-id-v0.14.0-business-pilot.zip -Algorithm SHA256`.
+- Extract into a new folder. This is an engineering source/runtime setup package, not a standalone EXE or installer. Use a Windows test account and keep your accepted v0.13.6 folder and profile untouched.
+- With the required Node.js and Electron dependencies available, run `npm ci`, `npm run electron:install` if Electron is not installed, then `npm start` from the pilot folder. For the separate LDC/face-engine setup, see the existing `FRESH-INSTALL-GUIDE.md` for runtime prerequisites, not acceptance or release-version instructions.
+- In the photo window choose **Business → Open Business Workspace (Pilot)**. The default pilot profile is **Rush-ID-Integration-Pilot**. Stop if the package identifies as a different release or opens a production profile.
+
+## Business operator acceptance (pending; synthetic data only)
+
+Use an empty pilot profile. Record Pass, Fail or Not Run and the candidate source and ZIP SHA-256. Do not record actual customers, PINs, photos, logs, or money movement in public evidence.
+
+- [ ] Unlock Business with a test PIN. Save an active synthetic service priced at PHP 100.00. Create order A for quantity 2; expect total PHP 200.00.
+- [ ] Record synthetic cash payments of PHP 80.00 and PHP 120.00 using distinct IDs. After the first, expect PHP 120.00 due; after the second, PHP 0.00 due. Record neither payment twice. Before marking the fully paid order Complete, use Start and Ready.
+- [ ] View the internal payment acknowledgment. It must identify the payment; it is not a tax invoice and no money is processed.
+- [ ] Create unpaid order B for PHP 100.00, record a synthetic PHP 40.00 payment, then test the explicitly confirmed PHP 40.00 cancellation refund and cancel the order. The original payment and refund both remain visible. Use Philippine business date today: expect PHP 240.00 collected, PHP 40.00 refunded, PHP 200.00 net collections and PHP 200.00 completed sales.
+- [ ] Create a backup, verify it, and create a separate recovery copy. Confirm the live order ledger and report are unchanged. Do not attempt a live restore. The pilot backups are unencrypted; keep them in trusted local storage.
+- [ ] Lock the workspace, reopen and sign back in. Close and restart the app and confirm the synthetic order history persists in this pilot profile. Verify the photo session was not replaced by opening Business.
+
+The packaged engineering/Windows regression, LDC and synthetic photo tests are separate from human operator acceptance. Record separately any required visual, representative AI-photo, and applicable physical print checks. Never infer them from a CI result. Do not promote without the agreed evidence and explicit approval.
+
+## Stop and roll back
+
+Quit the pilot without changing the accepted installation. If necessary, preserve only sanitized failure evidence and a trusted, private copy of the pilot backup. Launch the existing **v0.13.6** from its original folder. Do not import a pilot database into it or replace live data. A live database cutover is outside this test. Report a failed case with its expected and observed results before continuing.
+""".encode("utf-8")
+    warning = (f"# Archived instructions — not for v{VERSION} Business pilot\n\n"
+               f"Use [{guide}]({guide}) for the current candidate and rollback. "
+               "The text below is preserved only as historical evidence.\n\n---\n\n").encode("utf-8")
+    for name in ("PILOT-ACCEPTANCE-CHECKLIST.md", "PILOT-RECOVERY-RUNBOOK.md"):
+        files[name] = warning + files[name]
+
 def build(root, output, expected):
     head = git(root, "rev-parse", "HEAD").decode().strip()
     if head != expected:
@@ -134,6 +173,7 @@ def build(root, output, expected):
     files.update({"package.json": encoded(pkg), "package-lock.json": encoded(lock)})
     rollover_plans(files, pkg["releaseTitle"])
     rollover_registry(files, pkg["releaseTitle"])
+    rollover_operator_docs(files, head)
     files[MANIFEST] = encoded({"version": VERSION, "status": "engineering-pilot-not-accepted", "sourceCommit": head, "acceptedBaseline": BASE, "historicalLdcVersion": "0.13.6", "files": {name: {"sha256": digest(data), "bytes": len(data)} for name, data in sorted(files.items())}})
     output.mkdir(parents=True, exist_ok=False)
     archive = output / "rush-id-v0.14.0-business-pilot.zip"
