@@ -1,3 +1,9 @@
+## Active acceptance matrix — 2026-12-05
+
+Use exact candidate SHA for new evidence. Historical identity assertions remain pinned to accepted aa83823d538a0181d9f05f205c6d2f6f6c5f8968; candidate regression and runtime/package gates use the actual candidate. [CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) reports six successful jobs; detailed counts and native acceptance require artifact verification. Require actual Step 2 YuNet statuses READY, REVIEW, REVIEW, REVIEW, REVIEW, READY, REVIEW, standard One-Click, exact HWND/WGC 100/125/150 with original scale restoration, protected source and sanitized evidence. Owner visual/seven-photo/physical output acceptance recorded 2026-12-02; repeat physical Epson proof only for changed print contracts. Installer fresh install, upgrade/data preservation, rollback/recovery and security/usability remain production gates. Historical instructions below are retained, not active queue; see HANDOFF_SNAPSHOT.md.
+
+---
+
 ## Current v0.13.6 candidate
 Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
 
