@@ -1,3 +1,46 @@
+# Active queue — 2026-12-08
+
+Restore four immutable historical documents to exact accepted blobs after CI 47477071021 rejected documentation-only changes. Current candidate must pass unchanged protected diff and all applicable CI jobs before integration. Historical native scaling and One-Click evidence below applies only to its recorded commits. Reconcile release publication and exact candidate artifacts; then installer, upgrade/recovery, security and usability. No repeated owner physical acceptance absent print-contract changes. The December 5 notes below are retained for traceability; historical references to HANDOFF_SNAPSHOT.md as active queue are superseded by this file.
+
+### Recovered December 5 update: HANDOFF_SNAPSHOT.md
+
+# Active handoff — 2026-12-05
+
+This section supersedes the historical candidate instructions below; retain them as history, not as the active queue.
+
+- Owner direction (2026-12-02): visual review, seven representative AI cases and physical 4×6 output accepted; v0.13.6 promotion and Business Layer development authorized. Do not repeat owner acceptance without a relevant contract change. Preserve immutable v0.12.121 and v0.13.5 history. The v0.13.6 tag resolves to a package declaring 0.13.6; exact promotion evidence still needs reconciliation with the historical dossier, which says NOT PROMOTED.
+- Business engineering checkpoint: [0f341dc1](https://github.com/villartadh/Rush-ID-App/commit/0f341dc115aefe0d69b29869627f443b8ad07561), [push CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) completed successfully. This is not production acceptance. Root package remains 0.13.6; do not change historical identity assertions blindly.
+- Active queue: reconcile exact candidate regression lanes and native One-Click/HWND/WGC 100/125/150 evidence; reconcile release dossier/tag identity; complete Business integration, installer, recovery, security and usability gates. Read current branch head before implementation. Do not restart Phase 1 or rerun unchanged historical failures.
+- Keep repository public, private photos and credentials out of commits, preserve user data and protected workflow/print contracts. No production promotion without applicable evidence.
+
+---
+
+### Recovered December 5 update: KNOWN-ISSUES.md
+
+## Active issues — 2026-12-05
+
+Historical candidate issues below are retained for traceability, not automatic reopening. Owner accepted visual, seven-photo and physical output review on 2026-12-02. Open release blockers: exact v0.13.6 promotion evidence versus historical dossier; exact candidate native HWND/WGC 100/125/150 evidence; Business integration and installer/recovery/security/usability acceptance. Six successful jobs in [CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) do not independently establish those gates. See HANDOFF_SNAPSHOT.md for active queue.
+
+---
+
+### Recovered December 5 update: ROADMAP.md
+
+## Active roadmap — 2026-12-05
+
+Owner authorization on 2026-12-02 supersedes the historical Business deferral below: Phase 1 visual, representative photo and physical output review accepted; v0.13.6 promotion authorized, exact release evidence reconciliation still open. Business v0.14.0 engineering pilot includes authenticated searchable order worklist; [CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) has six successful jobs. This is not production acceptance. Follow the active queue in HANDOFF_SNAPSHOT.md: exact native evidence, Business integration, installer, recovery, security and usability. Preserve deferred AI phases as separate scope; do not restart accepted owner checks without a contract change.
+
+---
+
+### Recovered December 5 update: TESTING.md
+
+## Active acceptance matrix — 2026-12-05
+
+Use exact candidate SHA for new evidence. Historical identity assertions remain pinned to accepted aa83823d538a0181d9f05f205c6d2f6f6c5f8968; candidate regression and runtime/package gates use the actual candidate. [CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) reports six successful jobs; detailed counts and native acceptance require artifact verification. Require actual Step 2 YuNet statuses READY, REVIEW, REVIEW, REVIEW, REVIEW, READY, REVIEW, standard One-Click, exact HWND/WGC 100/125/150 with original scale restoration, protected source and sanitized evidence. Owner visual/seven-photo/physical output acceptance recorded 2026-12-02; repeat physical Epson proof only for changed print contracts. Installer fresh install, upgrade/data preservation, rollback/recovery and security/usability remain production gates. Historical instructions below are retained, not active queue; see HANDOFF_SNAPSHOT.md.
+
+---
+
+---
+
 # Current handoff — Business Layer / USDM v1.2
 
 - Accepted v0.13.6: aa83823d538a0181d9f05f205c6d2f6f6c5f8968; [release and immutable source tag](https://github.com/villartadh/Rush-ID-App/releases/tag/v0.13.6), accepted/v0.13.6. Archive SHA256 d4494afe0b27a6c2b76d548dc7b2048917ebb0ac9ccbb309a3f8f5d84f84bbdb. Owner attested all three human gates and authorized promotion; [acceptance](https://github.com/villartadh/Rush-ID-App/issues/1), [publication verification](https://github.com/villartadh/Rush-ID-App/actions/runs/46588878325). v0.12.121 rollback preserved; main unrelated history, unchanged.

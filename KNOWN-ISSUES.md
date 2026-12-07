@@ -1,9 +1,3 @@
-## Active issues — 2026-12-05
-
-Historical candidate issues below are retained for traceability, not automatic reopening. Owner accepted visual, seven-photo and physical output review on 2026-12-02. Open release blockers: exact v0.13.6 promotion evidence versus historical dossier; exact candidate native HWND/WGC 100/125/150 evidence; Business integration and installer/recovery/security/usability acceptance. Six successful jobs in [CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) do not independently establish those gates. See HANDOFF_SNAPSHOT.md for active queue.
-
----
-
 ## Current v0.13.6 candidate
 Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
 

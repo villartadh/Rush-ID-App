@@ -1,9 +1,3 @@
-## Active roadmap — 2026-12-05
-
-Owner authorization on 2026-12-02 supersedes the historical Business deferral below: Phase 1 visual, representative photo and physical output review accepted; v0.13.6 promotion authorized, exact release evidence reconciliation still open. Business v0.14.0 engineering pilot includes authenticated searchable order worklist; [CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) has six successful jobs. This is not production acceptance. Follow the active queue in HANDOFF_SNAPSHOT.md: exact native evidence, Business integration, installer, recovery, security and usability. Preserve deferred AI phases as separate scope; do not restart accepted owner checks without a contract change.
-
----
-
 ## Current v0.13.6 candidate
 Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
 

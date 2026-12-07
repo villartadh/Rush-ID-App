@@ -1,14 +1,3 @@
-# Active handoff — 2026-12-05
-
-This section supersedes the historical candidate instructions below; retain them as history, not as the active queue.
-
-- Owner direction (2026-12-02): visual review, seven representative AI cases and physical 4×6 output accepted; v0.13.6 promotion and Business Layer development authorized. Do not repeat owner acceptance without a relevant contract change. Preserve immutable v0.12.121 and v0.13.5 history. The v0.13.6 tag resolves to a package declaring 0.13.6; exact promotion evidence still needs reconciliation with the historical dossier, which says NOT PROMOTED.
-- Business engineering checkpoint: [0f341dc1](https://github.com/villartadh/Rush-ID-App/commit/0f341dc115aefe0d69b29869627f443b8ad07561), [push CI 47046150929](https://github.com/villartadh/Rush-ID-App/actions/runs/47046150929) completed successfully. This is not production acceptance. Root package remains 0.13.6; do not change historical identity assertions blindly.
-- Active queue: reconcile exact candidate regression lanes and native One-Click/HWND/WGC 100/125/150 evidence; reconcile release dossier/tag identity; complete Business integration, installer, recovery, security and usability gates. Read current branch head before implementation. Do not restart Phase 1 or rerun unchanged historical failures.
-- Keep repository public, private photos and credentials out of commits, preserve user data and protected workflow/print contracts. No production promotion without applicable evidence.
-
----
-
 ## v0.13.5 handoff
 Use the dedicated **Run 7-Photo AI UAT** LDC button to run the representative Advanced AI suite automatically. Do not mark the release promoted from local contract tests alone; actual Windows Step 2/YuNet execution plus the standard Windows/scaling gates remain mandatory.
 
