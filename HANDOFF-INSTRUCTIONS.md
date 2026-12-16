@@ -1,3 +1,11 @@
+# Active queue — 2026-12-17, Manila
+
+- [Standalone parent 8907e1a](https://github.com/villartadh/Rush-ID-App/commit/8907e1ae8541867a9a460f963c544604e6e6343d) completed [7/7 jobs](https://github.com/villartadh/Rush-ID-App/actions/runs/49700200014), including 366/366 historical commands on the two required lanes. Saved Windows ZIP SHA-256 `add3a96c1c5ef72a283c6cc5a40cedb5b4303dfb74f6c30c2b4fcec1e78031eb` matched its embedded source identity and 2,705 payload hashes. The ZIP contained 579 dependency test files, extra venv launchers and wheel utilities. Supersede it for clean distribution testing.
+- Candidate branch `candidate/v0.14.0-standalone-windows` removes those extras, checks the exact extracted inventory outside the checkout, and runs the production photo plans against the EXE via an external harness. Preserve both calibration and reviewed-sheet 4×6 PDF evidence. The default-profile ledger gate covers synthetic partial payment/replay, settlement, refund, report, separate recovery and relaunch after switching to isolated accepted source. The reference release, protected src, LDC and original assertions remain immutable.
+- Local checks passed 19 packaging and 56 Node tests including 4 adapter tests. Follow issue #2 and the exact branch run for Windows results. Only advance if all required jobs pass. Hosted Windows has development tools installed. The restricted child PATH, automated PDF proof and isolated source switch do not establish clean-machine, user-facing file export, full installer rollback, photo-to-order handoff, operator or physical acceptance. Keep all pending acceptance work separate and retain the original schedule.
+
+---
+
 # Active standalone Windows candidate — 2026-12-16
 
 - Source checkpoint: development/business-layer `835c140b840f6b91b069106abd8f436a7e9815a6`; [run 47999531450](https://github.com/villartadh/Rush-ID-App/actions/runs/47999531450) passed 6/6, 366/366 historical commands (3 immutable accepted v0.13.6 identities + 363 generated v0.14.0 candidate commands). Issue #2 records scoped worklist engineering proof; operator, standalone and physical print acceptance remain separate.

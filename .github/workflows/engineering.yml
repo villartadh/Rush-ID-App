@@ -234,7 +234,7 @@ jobs:
 
 
   standalone-windows:
-    if: github.ref_name == 'candidate/v0.14.0-standalone-windows'
+    if: github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'development/business-layer'
     name: Windows LDC-free standalone engineering distribution
     runs-on: windows-latest
     timeout-minutes: 30
@@ -256,6 +256,8 @@ jobs:
           architecture: 'x64'
       - name: Standalone assembly failure-path tests
         run: python business/standalone-package.test.py
+      - name: Validate external photo gate adapter
+        run: node --test business/standalone-photo-gate.test.cjs
       - name: Verify protected accepted source
         shell: bash
         run: git diff --exit-code aa83823d538a0181d9f05f205c6d2f6f6c5f8968 HEAD -- . ':!business/**' ':!AGENTS.md' ':!HANDOFF-INSTRUCTIONS.md' ':!.github/workflows/engineering.yml'
@@ -276,10 +278,31 @@ jobs:
           Invoke-WebRequest -Uri 'https://github.com/clibdev/MODNet/releases/latest/download/modnet-photographic.onnx' -OutFile standalone-models/modnet-photographic.onnx
       - name: Assemble and verify standalone Windows x64 distribution
         run: python business/build-standalone-windows.py --pilot-zip standalone-pilot/rush-id-v0.14.0-business-pilot.zip --electron node_modules/electron/dist --runtime standalone-python --models standalone-models --output standalone-output --expected "${{ github.sha }}"
-      - name: Extract exact distribution into a fresh folder
-        run: python -m zipfile -e standalone-output/rush-id-v0.14.0-standalone-windows-x64.zip standalone-extracted
+      - name: Extract outside the source checkout and verify every file before launch
+        shell: pwsh
+        run: |
+          $zip = 'standalone-output/rush-id-v0.14.0-standalone-windows-x64.zip'
+          $target = Join-Path $env:RUNNER_TEMP 'Rush ID Standalone'
+          if (Test-Path -LiteralPath $target) { throw 'Extraction destination exists' }
+          python -m zipfile -e $zip $target
+          if ($LASTEXITCODE -ne 0) { throw 'Standalone extraction failed' }
+          python business/verify-standalone-extraction.py $zip $target "${{ github.sha }}"
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted package verification failed' }
+          "RUSH_DISTRIBUTION=$target" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Bundled model loads, native EXE launch and isolated profile restart
-        run: node business/standalone-windows-smoke.cjs standalone-extracted
+        run: node business/standalone-windows-smoke.cjs "$env:RUSH_DISTRIBUTION"
+      - name: Standalone Step 4 reprint PDF and seven-photo Step 2 YuNet
+        run: node business/standalone-photo-gate.cjs "$env:RUSH_DISTRIBUTION" standalone-pilot/candidate "${{ github.sha }}"
+      - name: Prepare isolated immutable source for rollback rehearsal
+        uses: actions/checkout@v4
+        with:
+          ref: aa83823d538a0181d9f05f205c6d2f6f6c5f8968
+          path: standalone-rollback
+          persist-credentials: false
+      - name: Default profile, Business ledger, recovery and accepted-source switch
+        env:
+          RUSH_HOSTED_RUNNER: ${{ runner.environment }}
+        run: node business/standalone-ledger-gate.cjs "$env:RUSH_DISTRIBUTION" standalone-rollback
       - uses: actions/upload-artifact@v4
         with:
           name: rush-id-v0.14.0-standalone-windows-x64-engineering
