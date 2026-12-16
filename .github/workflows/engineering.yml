@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -53,7 +53,7 @@ jobs:
           git config --global core.longpaths true
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -86,14 +86,38 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Vision dependency installation failed' }
           & .face-engine/Scripts/python.exe -c "import cv2,numpy; print('OpenCV',cv2.__version__,'NumPy',numpy.__version__); assert hasattr(cv2,'FaceDetectorYN')"
           if ($LASTEXITCODE -ne 0) { throw 'YuNet runtime unavailable' }
-          New-Item -ItemType Directory -Force .face-engine/models | Out-Null
-          $model = '.face-engine/models/face_detection_yunet_2023mar.onnx'
-          Invoke-WebRequest -Uri 'https://huggingface.co/pollen-robotics/face_detection_yunet_2023mar/resolve/main/face_detection_yunet_2023mar.onnx' -OutFile $model
-          if ((Get-FileHash -Algorithm SHA256 $model).Hash.ToLowerInvariant() -ne '8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4') { throw 'YuNet model checksum mismatch' }
+      - name: Fetch and verify YuNet
+        shell: python
+        env:
+          YUNET_DIR: .face-engine/models
+        run: &fetch-yunet |
+          import hashlib, os, pathlib, urllib.request
+          from http.client import HTTPException
+          name = 'face_detection_yunet_2023mar.onnx'
+          sources = [
+              'https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/',
+              'https://huggingface.co/pollen-robotics/face_detection_yunet_2023mar/resolve/main/',
+          ]
+          for index, source in enumerate(sources, 1):
+              try:
+                  with urllib.request.urlopen(source + name, timeout=60) as response:
+                      data = response.read(232590)
+              except (OSError, HTTPException):
+                  print(f'YuNet source {index} unavailable')
+                  continue
+              if len(data) != 232589 or hashlib.sha256(data).hexdigest() != '8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4':
+                  raise SystemExit('YuNet model checksum or size mismatch')
+              target = pathlib.Path(os.environ['YUNET_DIR'])
+              target.mkdir(parents=True, exist_ok=True)
+              (target / name).write_bytes(data)
+              print(f'PASS: YuNet source {index}, pinned SHA-256 verified')
+              break
+          else:
+              raise SystemExit('Neither pinned YuNet source available')
       - name: Real seven-photo Step 2 YuNet engineering gate
         run: node tools/hosted-windows-ai-gate.cjs
   business-foundation:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites')
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -114,7 +138,7 @@ jobs:
       - name: Business pricing, catalog, order, transaction, reporting, refund and backup tests
         run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs business/report.test.cjs business/refund.test.cjs business/backup.test.cjs business/desktop-service.test.cjs
   business-desktop:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites')
     name: Windows Business desktop pilot
     runs-on: windows-latest
     timeout-minutes: 15
@@ -133,7 +157,7 @@ jobs:
       - name: Hosted integrated photo and business workspace
         run: node business/integrated-electron-gate.cjs
   business-packaged-pilot:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites')
     name: Windows versioned Business pilot archive
     runs-on: windows-latest
     timeout-minutes: 35
@@ -180,10 +204,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Vision dependency installation failed' }
           & .face-engine/Scripts/python.exe -c "import cv2,numpy; print('OpenCV',cv2.__version__,'NumPy',numpy.__version__); assert hasattr(cv2,'FaceDetectorYN')"
           if ($LASTEXITCODE -ne 0) { throw 'YuNet runtime unavailable' }
-          New-Item -ItemType Directory -Force .face-engine/models | Out-Null
-          $model = '.face-engine/models/face_detection_yunet_2023mar.onnx'
-          Invoke-WebRequest -Uri 'https://huggingface.co/pollen-robotics/face_detection_yunet_2023mar/resolve/main/face_detection_yunet_2023mar.onnx' -OutFile $model
-          if ((Get-FileHash -Algorithm SHA256 $model).Hash.ToLowerInvariant() -ne '8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4') { throw 'YuNet model checksum mismatch' }
+      - name: Fetch and verify pilot YuNet
+        shell: python
+        env:
+          YUNET_DIR: pilot-output/candidate/.face-engine/models
+        run: *fetch-yunet
       - name: Exact packaged seven-photo AI gate
         working-directory: pilot-output/candidate
         run: node tools/hosted-windows-ai-pilot-gate.cjs
@@ -234,7 +259,7 @@ jobs:
 
 
   standalone-windows:
-    if: github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'development/business-layer'
+    if: github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'development/business-layer'
     name: Windows LDC-free standalone engineering distribution
     runs-on: windows-latest
     timeout-minutes: 30
@@ -270,11 +295,14 @@ jobs:
           npm run electron:install
       - name: Prepare portable Python runtime
         run: python business/prepare-standalone-python.py --output standalone-python --requirements tools/face-detector-requirements.txt
-      - name: Acquire both pinned models
+      - name: Fetch and verify standalone YuNet
+        shell: python
+        env:
+          YUNET_DIR: standalone-models
+        run: *fetch-yunet
+      - name: Acquire pinned MODNet
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force standalone-models | Out-Null
-          Invoke-WebRequest -Uri 'https://huggingface.co/pollen-robotics/face_detection_yunet_2023mar/resolve/main/face_detection_yunet_2023mar.onnx' -OutFile standalone-models/face_detection_yunet_2023mar.onnx
           Invoke-WebRequest -Uri 'https://github.com/clibdev/MODNet/releases/latest/download/modnet-photographic.onnx' -OutFile standalone-models/modnet-photographic.onnx
       - name: Assemble and verify standalone Windows x64 distribution
         run: python business/build-standalone-windows.py --pilot-zip standalone-pilot/rush-id-v0.14.0-business-pilot.zip --electron node_modules/electron/dist --runtime standalone-python --models standalone-models --output standalone-output --expected "${{ github.sha }}"
