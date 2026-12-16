@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import runpy
 import pathlib
 import tempfile
 import unittest
@@ -92,6 +93,60 @@ class StandalonePackaging(unittest.TestCase):
         with self.assertRaises((ValueError, FileNotFoundError, FileExistsError)):
             self.build()
         self.assertFalse(self.output.exists())
+
+    def test_runtime_excludes_support_files_and_preserves_licenses(self):
+        unwanted = ["Lib/site-packages/bin/f2py.exe", "Lib/site-packages/bin/onnxruntime_test.exe",
+                    "Lib/venv/scripts/nt/python.exe", "Lib/venv/scripts/common/Activate.ps1",
+                    "Lib/site-packages/numpy/tests/data.npy", "Lib/site-packages/onnxruntime/datasets/mul.onnx",
+                    "Lib/__pycache__/site.pyc", "DLLs/_testcapi.pyd", "Lib/distutils/tests/test.py",
+                    "Lib/site-packages/onnxruntime/tools/onnxruntime_test.py"]
+        for name in unwanted:
+            self.write(self.runtime / name, b"discard")
+        license_file = "Lib/site-packages/numpy.dist-info/licenses/LICENSE.txt"
+        self.write(self.runtime / license_file, b"retain")
+        self.build()
+        runtime = self.output / "app/resources/app/.face-engine/Scripts"
+        for name in unwanted:
+            self.assertFalse((runtime / name).exists(), name)
+        self.assertEqual((runtime / license_file).read_bytes(), b"retain")
+
+    def test_unexpected_executable_in_electron(self):
+        self.write(self.electron / "unexpected.EXE", b"binary")
+        self.fails()
+
+    def test_unexpected_private_file(self):
+        self.write(self.runtime / "Lib/extra.sqlite", b"private")
+        self.fails()
+
+    def test_unexpected_fixture_in_app(self):
+        self.files["src/fixtures/photo.png"] = b"excluded"
+        self.make_zip()
+        self.fails()
+
+    def test_unexpected_ldc_in_distribution(self):
+        self.write(self.electron / "tools/LDC/probe.js", b"excluded")
+        self.fails()
+
+    def test_relocated_distribution_rejects_tampering(self):
+        self.build()
+        archive = next(self.output.glob("*.zip"))
+        unpacked = self.root / "unpacked"
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(unpacked)
+        verify = runpy.run_path(str(pathlib.Path(__file__).with_name("verify-standalone-extraction.py")))["verify"]
+        with patch.dict(verify.__globals__["build"]["MODELS"], B.MODELS):
+            verify(archive, unpacked, SHA)
+            with self.assertRaisesRegex(ValueError, "source or version"):
+                verify(archive, unpacked, "f" * 40)
+            (unpacked / B.EXE).write_bytes(b"bad")
+            with self.assertRaisesRegex(ValueError, "hashes"):
+                verify(archive, unpacked, SHA)
+            (unpacked / "extra").write_bytes(b"unknown")
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                verify(archive, unpacked, SHA)
+            archive.write_bytes(b"replaced")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                verify(archive, unpacked, SHA)
 
     def test_missing_model(self):
         (self.models / next(iter(B.MODELS))).unlink()

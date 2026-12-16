@@ -20,7 +20,7 @@ MODELS = {
     "modnet-photographic.onnx": "d381d71c0e85f0edc28df99a6dd59544b0c33cc2bf234b1fc22aa417fec127be",
 }
 BUSINESS = {
-    "backup.cjs", "catalog.cjs", "desktop-backup.cjs", "desktop-main.cjs",
+    "backup.cjs", "catalog.cjs", "desktop-backup.cjs",
     "desktop-preload.cjs", "desktop-renderer.js", "desktop-service.cjs",
     "desktop-window.cjs", "desktop.css", "desktop.html", "integrated-main.cjs",
     "order.cjs", "quote.cjs", "report-csv.cjs", "report.cjs", "store.cjs",
@@ -67,6 +67,43 @@ def inventory(root):
             raise ValueError(f"Non-file package input: {rel}")
         result[rel] = {"bytes": p.stat().st_size, "sha256": digest(p)}
     return result
+
+
+def runtime_only(name):
+    """Drop build tools, example data and caches even if supplied by wheels."""
+    rel = name.casefold()
+    parts = rel.split("/")
+    if set(parts) & {"__pycache__", "tests", "test", "testdata", "samples",
+                     "examples", "_examples", "fixtures", "benchmarks"}:
+        return False
+    if rel.startswith(("lib/venv/", "lib/ensurepip/", "lib/site-packages/bin/",
+                       "lib/site-packages/pip/", "lib/site-packages/numpy/f2py/",
+                       "lib/site-packages/numpy/distutils/", "lib/site-packages/onnxruntime/datasets/",
+                       "lib/site-packages/onnxruntime/tools/", "lib/site-packages/onnxruntime/transformers/",
+                       "lib/site-packages/onnxruntime/quantization/", "dlls/_test", "dlls/_ctypes_test")):
+        return False
+    if rel.endswith((".exe", ".cmd", ".bat", ".ps1", ".pyc", ".pyo", ".lib", ".onnx")):
+        return name == "python.exe"
+    return not ("_tests." in parts[-1] or parts[-1] == "conftest.py")
+
+
+def verify_payload(files):
+    """Check the final distribution independently of copy selection."""
+    prefix = "resources/app/.face-engine/Scripts/"
+    executables = {name for name in files if name.lower().endswith(".exe")}
+    if executables != {EXE, prefix + "python.exe"}:
+        raise ValueError("Unexpected standalone executable inventory")
+    for name in files:
+        rel = name.casefold()
+        if name.startswith(prefix) and not runtime_only(name[len(prefix):]):
+            raise ValueError("Unexpected developer file in runtime")
+        if set(rel.split("/")) & {"ldc", "node_modules", "fixtures", "tests", ".git"}:
+            raise ValueError("Unexpected engineering or fixture directory")
+        if rel.endswith((".sqlite", ".sqlite-wal", ".sqlite-shm", ".log", ".jpg", ".jpeg", ".png", ".pyc")):
+            raise ValueError("Unexpected private, image or cache file")
+    models = {"resources/app/.face-engine/models/" + n: sha for n, sha in MODELS.items()}
+    if {n: e["sha256"] for n, e in files.items() if n.lower().endswith(".onnx")} != models:
+        raise ValueError("Unexpected model inventory or checksum")
 
 
 def verify_pe(path):
@@ -133,7 +170,7 @@ def assemble(pilot_zip, electron, runtime, models, output, expected):
         stage.mkdir()
         # Only trusted, dedicated runtime staging inputs; reject links/collisions.
         inventory(electron)
-        inventory(runtime)
+        runtime_files = inventory(runtime)
         if (electron / "resources/app").exists() or (electron / "resources/app.asar").exists():
             raise ValueError("Electron input already contains an application")
         verify_pe(electron / "electron.exe")
@@ -155,7 +192,11 @@ def assemble(pilot_zip, electron, runtime, models, output, expected):
         version = extract_application(pilot_zip, app, expected)
         if (electron / "version").read_text(encoding="ascii").strip().lstrip("v") != version:
             raise ValueError("Electron version differs from the pilot lock")
-        shutil.copytree(runtime, app / ".face-engine/Scripts")
+        for rel in runtime_files:
+            if runtime_only(rel):
+                target = app / ".face-engine/Scripts" / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(runtime / rel, target)
         for name in MODELS:
             target = app / ".face-engine/models" / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -170,6 +211,7 @@ def assemble(pilot_zip, electron, runtime, models, output, expected):
             "To roll back, close the pilot and reopen the accepted installation. "
             "Never import pilot data into the accepted release.\n", encoding="utf-8")
         files = inventory(stage)
+        verify_payload(files)
         manifest = {"version": VERSION, "status": "engineering-only-not-accepted",
                     "sourceCommit": expected, "acceptedBaseline": BASE,
                     "electronVersion": version, "pilotZipSha256": digest(pilot_zip),
@@ -196,6 +238,7 @@ def assemble(pilot_zip, electron, runtime, models, output, expected):
         if output.exists():
             raise FileExistsError("Refusing to overwrite output")
         deliver.rename(output)
+    print(f"Standalone ZIP SHA-256 {digest(output / archive.name)}")
     print(f"PASS: {len(files)} distribution payload files hashed and ZIP verified; source {expected}")
 
 
