@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -53,7 +53,7 @@ jobs:
           git config --global core.longpaths true
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -93,7 +93,7 @@ jobs:
       - name: Real seven-photo Step 2 YuNet engineering gate
         run: node tools/hosted-windows-ai-gate.cjs
   business-foundation:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows')
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -114,7 +114,7 @@ jobs:
       - name: Business pricing, catalog, order, transaction, reporting, refund and backup tests
         run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs business/report.test.cjs business/refund.test.cjs business/backup.test.cjs business/desktop-service.test.cjs
   business-desktop:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows')
     name: Windows Business desktop pilot
     runs-on: windows-latest
     timeout-minutes: 15
@@ -133,7 +133,7 @@ jobs:
       - name: Hosted integrated photo and business workspace
         run: node business/integrated-electron-gate.cjs
   business-packaged-pilot:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows')
     name: Windows versioned Business pilot archive
     runs-on: windows-latest
     timeout-minutes: 35
@@ -231,3 +231,61 @@ jobs:
           name: rush-id-v0.14.0-business-engineering-pilot
           path: pilot-output/*.zip*
           if-no-files-found: error
+
+
+  standalone-windows:
+    if: github.ref_name == 'candidate/v0.14.0-standalone-windows'
+    name: Windows LDC-free standalone engineering distribution
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: 'x64'
+      - name: Standalone assembly failure-path tests
+        run: python business/standalone-package.test.py
+      - name: Verify protected accepted source
+        shell: bash
+        run: git diff --exit-code aa83823d538a0181d9f05f205c6d2f6f6c5f8968 HEAD -- . ':!business/**' ':!AGENTS.md' ':!HANDOFF-INSTRUCTIONS.md' ':!.github/workflows/engineering.yml'
+      - name: Build exact versioned engineering pilot
+        run: python business/build-pilot-candidate.py --expected "${{ github.sha }}" --output standalone-pilot
+      - name: Provision locked Electron and test harness
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run electron:install
+      - name: Prepare portable Python runtime
+        run: python business/prepare-standalone-python.py --output standalone-python --requirements tools/face-detector-requirements.txt
+      - name: Acquire both pinned models
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force standalone-models | Out-Null
+          Invoke-WebRequest -Uri 'https://huggingface.co/pollen-robotics/face_detection_yunet_2023mar/resolve/main/face_detection_yunet_2023mar.onnx' -OutFile standalone-models/face_detection_yunet_2023mar.onnx
+          Invoke-WebRequest -Uri 'https://github.com/clibdev/MODNet/releases/latest/download/modnet-photographic.onnx' -OutFile standalone-models/modnet-photographic.onnx
+      - name: Assemble and verify standalone Windows x64 distribution
+        run: python business/build-standalone-windows.py --pilot-zip standalone-pilot/rush-id-v0.14.0-business-pilot.zip --electron node_modules/electron/dist --runtime standalone-python --models standalone-models --output standalone-output --expected "${{ github.sha }}"
+      - name: Extract exact distribution into a fresh folder
+        run: python -m zipfile -e standalone-output/rush-id-v0.14.0-standalone-windows-x64.zip standalone-extracted
+      - name: Bundled model loads, native EXE launch and isolated profile restart
+        run: node business/standalone-windows-smoke.cjs standalone-extracted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rush-id-v0.14.0-standalone-windows-x64-engineering
+          path: |
+            standalone-output/*.zip
+            standalone-output/*.sha256
+          if-no-files-found: error
+          retention-days: 14
+

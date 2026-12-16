@@ -1,3 +1,12 @@
+# Active standalone Windows candidate — 2026-12-16
+
+- Source checkpoint: development/business-layer `835c140b840f6b91b069106abd8f436a7e9815a6`; [run 47999531450](https://github.com/villartadh/Rush-ID-App/actions/runs/47999531450) passed 6/6, 366/366 historical commands (3 immutable accepted v0.13.6 identities + 363 generated v0.14.0 candidate commands). Issue #2 records scoped worklist engineering proof; operator, standalone and physical print acceptance remain separate.
+- Isolated branch `candidate/v0.14.0-standalone-windows`: build from the exact generated engineering ZIP; retain root package/lock at 0.13.6. New assembler verifies pilot identity and manifest, bundles locked Electron x64 and relocated Python 3.11 vision runtime with both pinned model checksums, excludes LDC, test fixtures and developer dependencies, produces a checksummed ZIP containing a runnable EXE with its required sidecar files. This is NOT a single-file installer. It does not modify any accepted installation or user profile.
+- Local assembly tests: 13/13 synthetic PASS; source syntax checks and workflow parsing PASS. Native Windows job must actually build, extract, load both models and launch the exact EXE using a restricted PATH and new synthetic profile, exercise authenticated Business catalog and verify persistence after restart. Existing required historical/candidate gates continue unchanged in scope. No native acceptance claimed from local tests.
+- Next: observe exact candidate CI. If green, verify artifact identity and checksums, then implement/execute a clean Windows account without developer tools (normal default profile, full Business workflow, actual Step 2 AI, exact 4x6 300 DPI file export, retention, backup/recovery and rollback; physical Epson L11050 check separate when applicable). No production promotion or owner acceptance inferred from hosted smoke. Preserve accepted release `aa83823d538a0181d9f05f205c6d2f6f6c5f8968` and prior rollback. Existing hourly automation unchanged.
+
+---
+
 # Active queue — 2026-12-08
 
 Restore four immutable historical documents to exact accepted blobs after CI 47477071021 rejected documentation-only changes. Current candidate must pass unchanged protected diff and all applicable CI jobs before integration. Historical native scaling and One-Click evidence below applies only to its recorded commits. Reconcile release publication and exact candidate artifacts; then installer, upgrade/recovery, security and usability. No repeated owner physical acceptance absent print-contract changes. The December 5 notes below are retained for traceability; historical references to HANDOFF_SNAPSHOT.md as active queue are superseded by this file.
@@ -104,3 +113,4 @@ Engineering candidate cloned from rejected v0.12.117 while preserving **ACCEPTED
 # Handoff Instructions - v0.12.117
 
 Use the v0.12.117 Source Candidate as the authoritative editable package. v0.12.115 is accepted and immutable. The v0.12.117 scope is Settings/Admin density and operator hierarchy with only `src/index.html`, `src/ui.css`, and `src/renderer.js` authorized as production changes. Do not promote without exact packaged Windows One-Click and 100/125/150 scaling evidence.
+
