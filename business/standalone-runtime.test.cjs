@@ -1,0 +1,51 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const { checkRuntime } = require('./standalone-runtime.cjs');
+
+test('uses the extracted interpreter, isolated mode and bounded startup', () => {
+  const root = path.resolve('app with spaces');
+  const result = checkRuntime(root, (exe, args, opts) => {
+    assert.equal(exe, path.join(root, '.face-engine', 'Scripts', 'python.exe'));
+    assert.equal(opts.cwd, path.dirname(exe));
+    assert.deepEqual(args.slice(0, 3), ['-I', '-B', '-c']);
+    assert.equal(opts.windowsHide, true);
+    assert.equal(opts.timeout, 20000);
+    return { status: 0, stdout: 'RUSH_VISION_READY\r\n' };
+  });
+  assert.equal(result, null);
+});
+
+test('missing launcher, timeout and unconfirmed success give only safe recovery guidance', () => {
+  for (const failure of [{ error: Error('private') }, { signal: 'SIGTERM' }, { status: 0, stdout: 'private' },
+    { status: 43, stderr: 'private' }, { status: 44 }, { status: null }]) {
+    const warning = checkRuntime('private', () => failure);
+    assert.match(warning, /Extract the entire ZIP/);
+    assert.doesNotMatch(warning, /private|Redistributable/);
+  }
+});
+
+// Exercise the real Python decision tree with controlled extension imports.
+for (const missing of ['msvcp140.dll', 'msvcp140_1.dll', 'neither']) {
+  test('classifies extension import failure when missing ' + missing, () => {
+    const warning = checkRuntime('app', (_, args) => {
+      const fixture = `
+import ctypes, sys
+sys.modules['cv2'] = None
+def load(name, winmode):
+    assert winmode == 0x800
+    if name == '${missing}':
+        raise OSError('private detail')
+ctypes.WinDLL = load
+`;
+      const p = spawnSync(process.platform === 'win32' ? 'python' : 'python3',
+        ['-I', '-B', '-c', fixture + args[3]], { encoding: 'utf8' });
+      assert.equal(p.status, missing === 'neither' ? 43 : 42);
+      return p;
+    });
+    assert.match(warning, missing === 'neither' ? /Extract the entire ZIP/ : /Visual C\+\+ v14 Redistributable \(x64\)/);
+    assert.doesNotMatch(warning, /private detail/);
+  });
+}

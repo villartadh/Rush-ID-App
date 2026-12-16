@@ -94,6 +94,16 @@ class StandalonePackaging(unittest.TestCase):
             self.build()
         self.assertFalse(self.output.exists())
 
+    def test_runtime_prerequisites(self):
+        self.build()
+        app = self.output / "app"
+        manifest = json.loads((app / B.MANIFEST).read_text())
+        guide = (app / "START-HERE.txt").read_text(encoding="utf-8")
+        self.assertEqual(manifest["windowsPrerequisites"], ["Microsoft Visual C++ v14 Redistributable (x64)"])
+        self.assertIn(manifest["windowsPrerequisites"][0], guide)
+        self.assertIn("https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist", guide)
+        self.assertIn("resources/app/business/standalone-runtime.cjs", manifest["files"])
+
     def test_runtime_excludes_support_files_and_preserves_licenses(self):
         unwanted = ["Lib/site-packages/bin/f2py.exe", "Lib/site-packages/bin/onnxruntime_test.exe",
                     "Lib/venv/scripts/nt/python.exe", "Lib/venv/scripts/common/Activate.ps1",

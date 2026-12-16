@@ -55,6 +55,10 @@ async function main() {
     await biz.waitForFunction(() => document.getElementById('status').textContent.includes('workspace unlocked'));
   }
   try {
+    const { checkRuntime } = require(path.join(appRoot, 'business', 'standalone-runtime.cjs'));
+    assert.equal(checkRuntime(appRoot, (command, args, opts) =>
+      spawnSync(command, args, { ...opts, env })), null, 'Packaged runtime preflight failed');
+    console.log('PASS: packaged photo startup check with restricted PATH');
     // Load both exact offline models using the relocated interpreter.
     const probe = spawnSync(python, ['-c',
       "import sys,pathlib,cv2,numpy,onnxruntime as ort; m=pathlib.Path(sys.argv[1]); " +

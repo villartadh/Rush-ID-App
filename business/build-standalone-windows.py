@@ -23,7 +23,7 @@ BUSINESS = {
     "backup.cjs", "catalog.cjs", "desktop-backup.cjs",
     "desktop-preload.cjs", "desktop-renderer.js", "desktop-service.cjs",
     "desktop-window.cjs", "desktop.css", "desktop.html", "integrated-main.cjs",
-    "order.cjs", "quote.cjs", "report-csv.cjs", "report.cjs", "store.cjs",
+    "order.cjs", "quote.cjs", "report-csv.cjs", "report.cjs", "store.cjs", "standalone-runtime.cjs",
 }
 VISION = {
     "detect-face.js", "face-detector.py", "face-detector-haar.py",
@@ -206,6 +206,10 @@ def assemble(pilot_zip, electron, runtime, models, output, expected):
             f"Source: {expected}\nAccepted rollback: v0.13.6 ({BASE}).\n"
             f"Extract the entire distribution to a new folder; launch {EXE}. "
             "Do not copy just the EXE or overwrite an accepted installation.\n"
+            "Windows x64 requires the Microsoft Visual C++ v14 Redistributable (x64) for photo tools.\n"
+            "If missing, install or repair it using Microsoft's x64 download and restart the app.\n"
+            "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist\n"
+            "Do not download individual DLLs. Windows N editions may also need Media Feature Pack.\n"
             "Default data profile: Rush-ID-Integration-Pilot. Use synthetic data only. "
             "Keep the accepted installation and data intact. No LDC or developer tools required at runtime.\n"
             "To roll back, close the pilot and reopen the accepted installation. "
@@ -214,6 +218,7 @@ def assemble(pilot_zip, electron, runtime, models, output, expected):
         verify_payload(files)
         manifest = {"version": VERSION, "status": "engineering-only-not-accepted",
                     "sourceCommit": expected, "acceptedBaseline": BASE,
+                    "windowsPrerequisites": ["Microsoft Visual C++ v14 Redistributable (x64)"],
                     "electronVersion": version, "pilotZipSha256": digest(pilot_zip),
                     "models": MODELS, "files": files}
         (stage / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

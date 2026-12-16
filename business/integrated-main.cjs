@@ -4,6 +4,12 @@ const {app,BrowserWindow,Menu,MenuItem,dialog}=require('electron');
 const fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {createBusinessWindowController}=require('./desktop-window.cjs');
+// The distribution has its own interpreter. Keep the source launcher unchanged.
+if (app.isPackaged && process.platform === 'win32') {
+  const warning = require('./standalone-runtime.cjs').checkRuntime(app.getAppPath());
+  // Keep the ledger and backup UI reachable even if the photo runtime needs repair.
+  if (warning) dialog.showErrorBox('Photo tools need attention', warning);
+}
 if(!process.env.RUSH_ID_AUTOMATION_USER_DATA){
   const root=path.join(app.getPath('appData'),'Rush-ID-Integration-Pilot');
   fs.mkdirSync(root,{recursive:true,mode:0o700});

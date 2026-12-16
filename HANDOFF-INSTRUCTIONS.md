@@ -1,3 +1,12 @@
+# Windows prerequisites and model acquisition — 2026-12-17, Manila
+
+- Integrated [c7c014c](https://github.com/villartadh/Rush-ID-App/commit/c7c014c7e470ad52364bec11c193588be5f264aa) after [7/7 candidate jobs](https://github.com/villartadh/Rush-ID-App/actions/runs/49930456860). The two historical lanes passed 3 + 363. Pilot scaling passed at 100/125/150 with restore. The packaged EXE passed the reviewed 4×6 PDF, 42 steps, 7 YuNet cases with a repeat, default pilot ledger, replay, refund, recovery and retention after isolated accepted-source launch. [Candidate ZIP](https://github.com/villartadh/Rush-ID-App/actions/runs/49930456860/artifacts/17061690034) inner SHA-256 38e2b60130d312b4f208634b6a811265419609fc21b68ca2c340fc89f2134583, 1,457 verified payload files.
+- [Development integration job](https://github.com/villartadh/Rush-ID-App/actions/runs/49931891387/job/153897354678) failed during model acquisition with HTTP 429. No rerun. The candidate/v0.14.0-windows-prerequisites branch uses OpenCV Zoo revision 48b10fa5 first, original mirror once on transport failure, same SHA-256 across all three Windows jobs. Wrong bytes stop immediately.
+- Inspection of 61 native files found ONNX imports MSVCP140.dll and MSVCP140_1.dll from outside the ZIP. Declare the x64 Visual C++ runtime prerequisite, check real imports at packaged startup and keep backups reachable when photo support needs repair. Never assume a hosted runner proves a clean machine. Local tests passed 20 packaging, 65 Node and 18 simulated model acquisition cases.
+- Verify the new branch run and issue #2 before integration. Next validate automatic prerequisite setup or a licensed offline deployment, fresh Windows without developer tools, operator photo-to-order and file export, persistence and full install rollback. Keep physical Epson acceptance separate. No promotion, protected source edits or schedule changes.
+
+---
+
 # Active queue — 2026-12-17, Manila
 
 - [Standalone parent 8907e1a](https://github.com/villartadh/Rush-ID-App/commit/8907e1ae8541867a9a460f963c544604e6e6343d) completed [7/7 jobs](https://github.com/villartadh/Rush-ID-App/actions/runs/49700200014), including 366/366 historical commands on the two required lanes. Saved Windows ZIP SHA-256 `add3a96c1c5ef72a283c6cc5a40cedb5b4303dfb74f6c30c2b4fcec1e78031eb` matched its embedded source identity and 2,705 payload hashes. The ZIP contained 579 dependency test files, extra venv launchers and wheel utilities. Supersede it for clean distribution testing.
