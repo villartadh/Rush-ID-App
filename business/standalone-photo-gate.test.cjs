@@ -21,6 +21,9 @@ test('standalone adapter launches only the exact distributed app and checks its 
 test('standalone runner preserves calibration and adds separate reviewed-sheet proof', () => {
   const s = runnerForExe(original);
   assert(s.includes('return renderPrintTestPage();'));
+  assert(s.includes("getMenuItemById('rush-save-sheet')"));
+  assert(s.includes("compressed.equals(chunks(sourceRaster,'IDAT'))"));
+  assert(s.includes("chunks(saved,'pHYs')"));
   assert(s.includes('const sheetProof = await runPrintPdfRegression(step, reviewedSheet)'));
   assert(s.includes('raster.pages[0] !== preview.src'));
   assert(s.includes("path.join(packagedApp, 'src', 'engines', 'PrintEngine.js')"));

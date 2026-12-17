@@ -1,3 +1,12 @@
+# Business pilot • Step 4 sheet export • 2026-12-17 Manila
+
+- Last integrated [339b996](https://github.com/villartadh/Rush-ID-App/commit/339b9968e19af31bf50a9f93ce15a3ca006202ae) passed [candidate](https://github.com/villartadh/Rush-ID-App/actions/runs/49932552953) and [development](https://github.com/villartadh/Rush-ID-App/actions/runs/49933572190) 7/7. The model rate limit incident is resolved. [Issue #2](https://github.com/villartadh/Rush-ID-App/issues/2) holds standalone build evidence, 4 of 7 criteria. Accepted v0.13.6 and root package identities remain frozen.
+- On candidate/v0.14.0-sheet-export, use Business → Save current 4×6 sheet as PNG from the photo window at Step 4. Only the displayed sheet is exported. Confirm the private copy, choose a new PNG name and repeat for additional sheets. The export is outside vault retention. No new IPC, printer submission, job mutation or source renderer edits.
+- Local checks passed 70 Node and 21 packaging tests. Verify exact GitHub run before integration. The standalone test drives the packaged menu with automated dialogs on a synthetic reprint and checks the file's pixel stream and physical density alongside the existing PDF and history checks. Distinguish hosted proof from actual operator acceptance.
+- Next work includes photo-to-order handoff, prerequisite installation, fresh Windows without developer tools, installer retention and rollback. Keep operator, hardware and release approvals separate. Preserve the single hourly writer. Record final SHA and run in issue #2.
+
+---
+
 # Windows prerequisites and model acquisition — 2026-12-17, Manila
 
 - Integrated [c7c014c](https://github.com/villartadh/Rush-ID-App/commit/c7c014c7e470ad52364bec11c193588be5f264aa) after [7/7 candidate jobs](https://github.com/villartadh/Rush-ID-App/actions/runs/49930456860). The two historical lanes passed 3 + 363. Pilot scaling passed at 100/125/150 with restore. The packaged EXE passed the reviewed 4×6 PDF, 42 steps, 7 YuNet cases with a repeat, default pilot ledger, replay, refund, recovery and retention after isolated accepted-source launch. [Candidate ZIP](https://github.com/villartadh/Rush-ID-App/actions/runs/49930456860/artifacts/17061690034) inner SHA-256 38e2b60130d312b4f208634b6a811265419609fc21b68ca2c340fc89f2134583, 1,457 verified payload files.

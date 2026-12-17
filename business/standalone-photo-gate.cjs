@@ -46,6 +46,62 @@ const CURRENT_RELEASE =`],
           throw Error('Reviewed sheet differs from production print raster');
         return raster.pages[0];
       });
+      // Exercise the packaged menu callback. Only the two OS dialogs are
+      // automated here. The main process writes a real file for the synthetic job.
+      const savedPath = path.join(automationDir, 'operator-sheet.png');
+      await electronApp.evaluate(async ({ BrowserWindow, Menu, dialog }, filePath) => {
+        const item = Menu.getApplicationMenu().getMenuItemById('rush-save-sheet');
+        const photo = BrowserWindow.getAllWindows().find(win => win.webContents.getURL().endsWith('/src/index.html'));
+        if (!photo || !item) throw Error('Missing photo window or PNG export action');
+        const message = dialog.showMessageBox, save = dialog.showSaveDialog;
+        let timer;
+        try {
+          await new Promise((resolve, reject) => {
+            let warned = false, picked = false;
+            timer = setTimeout(() => reject(Error('PNG export did not finish')), 12000);
+            dialog.showMessageBox = async (owner, options) => {
+              if (owner !== photo) reject(Error('Incorrect export owner'));
+              if (options.type === 'warning') {
+                if (options.defaultId !== 1 || !options.detail.includes('outside the encrypted vault'))
+                  reject(Error('Missing private copy warning'));
+                warned = true;
+              } else if (warned && picked && options.message.includes('Sheet saved')) resolve(true);
+              else reject(Error('Export interrupted: ' + options.message));
+              return {response:0};
+            };
+            dialog.showSaveDialog = async (owner, options) => {
+              if (owner !== photo || !warned || options.defaultPath !== 'Rush-ID-4x6-sheet-1.png')
+                reject(Error('Unexpected PNG prompt'));
+              picked = true;
+              return { canceled:false, filePath };
+            };
+            item.click({}, photo);
+          });
+        } finally {
+          clearTimeout(timer);
+          dialog.showMessageBox = message;
+          dialog.showSaveDialog = save;
+        }
+      }, savedPath);
+      const saved = fs.readFileSync(savedPath);
+      const sourceRaster = decodePngDataUrl(reviewedSheet).buffer;
+      const chunks = (png, kind) => {
+        const data = [];
+        for (let pos = 8; pos + 12 <= png.length;) {
+          const size = png.readUInt32BE(pos);
+          if (png.toString('ascii', pos+4, pos+8) === kind)
+            data.push(png.subarray(pos+8, pos+8+size));
+          pos += size+12;
+        }
+        return Buffer.concat(data);
+      };
+      const compressed = chunks(saved,'IDAT');
+      if (!saved.subarray(0,8).equals(sourceRaster.subarray(0,8)) ||
+          !chunks(saved,'IHDR').equals(chunks(sourceRaster,'IHDR')) ||
+          !compressed.length || !compressed.equals(chunks(sourceRaster,'IDAT')) ||
+          chunks(saved,'pHYs').toString('hex') !== '00002e2300002e2301')
+        throw Error('Exported PNG differs from reviewed 300 DPI sheet');
+      report.artifacts.operatorPng = { status:'PASS', sha256:sha256(savedPath), dpi:300 };
       const sheetProof = await runPrintPdfRegression(step, reviewedSheet);
       if (sheetProof.pdf.imageXObjectCount < 1 ||
           sha256(path.join(sessionDir, sheetProof.artifacts.pdf.path)) !== sheetProof.pdf.sha256)
@@ -67,6 +123,10 @@ function gateForExe(kind, source) {
   assert.equal(report.steps.length,42);
   assert.equal(report.artifacts.step4Sheet.status,'PASS');
   assert.equal(report.artifacts.step4Sheet.pageCount,1);
+  assert.equal(report.artifacts.operatorPng.status,'PASS');
+  assert.equal(report.artifacts.operatorPng.dpi,300);
+  assert.match(report.artifacts.operatorPng.sha256,/^[a-f0-9]{64}$/i);
+  console.log('PASS: packaged Business menu saved the reviewed PNG with identical pixels at 300 DPI using automated dialogs.');
   assert.notEqual(report.artifacts.step4Sheet.raster.sha256,report.artifacts.printPdf.raster.sha256);
   console.log('PASS: packaged EXE reviewed Step 4 raster matches production output, 1800x1200 at 300 DPI, 4x6 PDF file verified.');`);
 }
