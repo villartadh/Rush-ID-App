@@ -1,3 +1,14 @@
+# Current continuation — 2026-12-18
+
+This section supersedes the historical candidate status below; historical release records are retained unchanged.
+
+- v0.12.121 remains immutable; v0.13.5 was not promoted. v0.13.6 was owner-authorized and published at aa83823d538a0181d9f05f205c6d2f6f6c5f8968. See [acceptance issue #1](https://github.com/villartadh/Rush-ID-App/issues/1) for exact CI, native scaling and owner-attestation provenance. Human evidence was not independently inspected.
+- Active Business Layer source checkpoint: e2f25dd43b09a9857ba6cca89986e99eed84530d. [Issue #2](https://github.com/villartadh/Rush-ID-App/issues/2) is the live acceptance queue (4/7 exit criteria complete). Standalone EXE and Step 4 PNG export engineering evidence already exist; do not rebuild unchanged candidates merely to repeat proof.
+- Next: photo-to-order handoff engineering verification, then clean Windows prerequisite/setup, native dialogs, retention and rollback. Operator and applicable physical print acceptance remain open. No production promotion of v0.14 is authorized by existing engineering results.
+- Root package and lockfile remain v0.13.6; generated Business pilot is v0.14.0. Keep LDC separate, preserve accepted source and data, use synthetic fixtures only in public evidence.
+
+---
+
 ## v0.13.5 handoff
 Use the dedicated **Run 7-Photo AI UAT** LDC button to run the representative Advanced AI suite automatically. Do not mark the release promoted from local contract tests alone; actual Windows Step 2/YuNet execution plus the standard Windows/scaling gates remain mandatory.
 
