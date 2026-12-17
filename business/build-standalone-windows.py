@@ -23,7 +23,7 @@ BUSINESS = {
     "backup.cjs", "catalog.cjs", "desktop-backup.cjs",
     "desktop-preload.cjs", "desktop-renderer.js", "desktop-service.cjs",
     "desktop-window.cjs", "desktop.css", "desktop.html", "integrated-main.cjs",
-    "order.cjs", "quote.cjs", "report-csv.cjs", "report.cjs", "store.cjs", "standalone-runtime.cjs",
+    "order.cjs", "quote.cjs", "report-csv.cjs", "report.cjs", "store.cjs", "standalone-runtime.cjs", "save-sheet.cjs",
 }
 VISION = {
     "detect-face.js", "face-detector.py", "face-detector-haar.py",
@@ -212,6 +212,8 @@ def assemble(pilot_zip, electron, runtime, models, output, expected):
             "Do not download individual DLLs. Windows N editions may also need Media Feature Pack.\n"
             "Default data profile: Rush-ID-Integration-Pilot. Use synthetic data only. "
             "Keep the accepted installation and data intact. No LDC or developer tools required at runtime.\n"
+            "At Step 4 use Business > Save current 4×6 sheet as PNG to save the displayed sheet at 300 DPI.\n"
+            "Choose a private folder and a new filename. The PNG is outside the vault. Repeat for other sheets.\n"
             "To roll back, close the pilot and reopen the accepted installation. "
             "Never import pilot data into the accepted release.\n", encoding="utf-8")
         files = inventory(stage)

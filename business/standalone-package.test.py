@@ -94,6 +94,15 @@ class StandalonePackaging(unittest.TestCase):
             self.build()
         self.assertFalse(self.output.exists())
 
+    def test_consumer_export_has_guide_and_no_test_harness(self):
+        self.build()
+        app = self.output / "app"
+        self.assertIn("Save current 4×6 sheet as PNG", (app / "START-HERE.txt").read_text(encoding="utf-8"))
+        business = app / "resources/app/business"
+        self.assertTrue((business / "save-sheet.cjs").is_file())
+        self.assertFalse((business / "save-sheet.test.cjs").exists())
+        self.assertFalse((business / "standalone-photo-gate.cjs").exists())
+
     def test_runtime_prerequisites(self):
         self.build()
         app = self.output / "app"

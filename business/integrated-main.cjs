@@ -22,7 +22,11 @@ app.whenReady().then(()=>{
   if(!app.hasSingleInstanceLock())return;
   controller=createBusinessWindowController({root:path.join(app.getPath('userData'),'business-workspace')});
   const menu=Menu.getApplicationMenu()||new Menu();
-  menu.append(new MenuItem({label:'Business',submenu:[{id:'rush-business-workspace',label:'Open Business Workspace (Pilot)',click:()=>{
+  const saveSheet = require('./save-sheet.cjs').exportAction(dialog, photoUrl);
+  menu.append(new MenuItem({label:'Business',submenu:[{
+    id:'rush-save-sheet', label:'Save current 4×6 sheet as PNG…',
+    click: (_item, focused) => saveSheet(focused || BrowserWindow.getFocusedWindow())
+  },{type:'separator'},{id:'rush-business-workspace',label:'Open Business Workspace (Pilot)',click:()=>{
     const parent=BrowserWindow.getAllWindows().find(w=>!w.isDestroyed()&&w.webContents.getURL()===photoUrl);
     if(!parent)return;
     try{controller.open(parent);}catch{dialog.showErrorBox('Business workspace','The Business workspace could not be opened. Your photo session is unchanged.');}
