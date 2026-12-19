@@ -4,12 +4,6 @@ const {app,BrowserWindow,Menu,MenuItem,dialog}=require('electron');
 const fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {createBusinessWindowController}=require('./desktop-window.cjs');
-// The distribution has its own interpreter. Keep the source launcher unchanged.
-if (app.isPackaged && process.platform === 'win32') {
-  const warning = require('./standalone-runtime.cjs').checkRuntime(app.getAppPath());
-  // Keep the ledger and backup UI reachable even if the photo runtime needs repair.
-  if (warning) dialog.showErrorBox('Photo tools need attention', warning);
-}
 if(!process.env.RUSH_ID_AUTOMATION_USER_DATA){
   const root=path.join(app.getPath('appData'),'Rush-ID-Integration-Pilot');
   fs.mkdirSync(root,{recursive:true,mode:0o700});
@@ -32,5 +26,9 @@ app.whenReady().then(()=>{
     try{controller.open(parent);}catch{dialog.showErrorBox('Business workspace','The Business workspace could not be opened. Your photo session is unchanged.');}
   }}]}));
   Menu.setApplicationMenu(menu);
+  if (app.isPackaged && process.platform === 'win32') {
+    require('./standalone-runtime.cjs').offerSetup(app.getAppPath(),dialog)
+      .catch(()=>dialog.showErrorBox('Photo tools need attention','See START-HERE.txt for manual setup. Business and backups remain available.'));
+  }
 });
 app.on('before-quit',()=>controller?.close());

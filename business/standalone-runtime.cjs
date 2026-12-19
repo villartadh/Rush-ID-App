@@ -35,4 +35,39 @@ function checkRuntime(appRoot, run = spawnSync) {
   return result.status === 0 && result.stdout?.trim() === 'RUSH_VISION_READY' ? null : repair;
 }
 
-module.exports = { checkRuntime };
+// Use the Windows App Installer alias directly. Never search the current
+// directory or PATH, accept license terms, or elevate the application.
+function installRuntime(local, launch = require('node:child_process').execFile) {
+  if (!local || !path.isAbsolute(local)) return Promise.resolve(false);
+  const executable = path.join(local, 'Microsoft', 'WindowsApps', 'winget.exe');
+  return new Promise(resolve => {
+    try {
+      launch(executable, ['install', '--id', 'Microsoft.VCRedist.2015+.x64',
+        '--exact', '--source', 'winget', '--interactive'],
+        { shell: false, cwd: path.dirname(executable), timeout: 600000, windowsHide: true },
+        error => resolve(!error));
+    } catch { resolve(false); }
+  });
+}
+
+async function offerSetup(root, dialog, probeRuntime = checkRuntime,
+                          install = installRuntime, local = process.env.LOCALAPPDATA) {
+  const warning = probeRuntime(root);
+  if (!warning) return;
+  if (warning !== help) return dialog.showErrorBox('Photo tools need attention', warning);
+  const choice = await dialog.showMessageBox({
+    type: 'warning', title: 'Photo tools need attention',
+    message: 'Install the missing Microsoft Visual C++ runtime for photo tools?',
+    detail: 'Windows Package Manager will download the x64 runtime. Review the Microsoft installer and any Windows prompts. You can skip setup and still use Business and backups. See START-HERE.txt for manual setup.',
+    buttons: ['Start setup', 'Skip for now'], defaultId: 1, cancelId: 1
+  });
+  if (choice.response !== 0) return;
+  await install(local);
+  // The actual imports decide readiness, including after cancellation, a
+  // concurrent repair or a setup exit code that requests a restart.
+  const remaining = probeRuntime(root);
+  if (remaining) return dialog.showErrorBox('Photo tools still need attention', remaining);
+  await dialog.showMessageBox({ type: 'info', title: 'Photo tools', message: 'Photo tools are ready.', buttons: ['OK'] });
+}
+
+module.exports = { checkRuntime, installRuntime, offerSetup };

@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -53,7 +53,7 @@ jobs:
           git config --global core.longpaths true
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -117,7 +117,7 @@ jobs:
       - name: Real seven-photo Step 2 YuNet engineering gate
         run: node tools/hosted-windows-ai-gate.cjs
   business-foundation:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup')
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -138,7 +138,7 @@ jobs:
       - name: Business pricing, catalog, order, transaction, reporting, refund and backup tests
         run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs business/report.test.cjs business/refund.test.cjs business/backup.test.cjs business/desktop-service.test.cjs business/save-sheet.test.cjs
   business-desktop:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup')
     name: Windows Business desktop pilot
     runs-on: windows-latest
     timeout-minutes: 15
@@ -157,7 +157,7 @@ jobs:
       - name: Hosted integrated photo and business workspace
         run: node business/integrated-electron-gate.cjs
   business-packaged-pilot:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup')
     name: Windows versioned Business pilot archive
     runs-on: windows-latest
     timeout-minutes: 35
@@ -259,7 +259,7 @@ jobs:
 
 
   standalone-windows:
-    if: github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'development/business-layer'
+    if: github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'development/business-layer'
     name: Windows LDC-free standalone engineering distribution
     runs-on: windows-latest
     timeout-minutes: 30

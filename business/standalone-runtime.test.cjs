@@ -49,3 +49,47 @@ ctypes.WinDLL = load
     assert.doesNotMatch(warning, /private detail/);
   });
 }
+
+const { installRuntime, offerSetup } = require('./standalone-runtime.cjs');
+const missingRuntime = checkRuntime('app', () => ({status:42}));
+test('only launch the Windows alias with a fixed interactive x64 package', async () => {
+  const local = path.resolve('User Files');
+  let calls = 0;
+  const launch = (file,args,opts,done) => {
+    calls++;
+    assert.equal(file,path.join(local,'Microsoft','WindowsApps','winget.exe'));
+    assert.deepEqual(args,['install','--id','Microsoft.VCRedist.2015+.x64','--exact','--source','winget','--interactive']);
+    assert.equal(opts.shell,false);
+    assert.equal(opts.cwd,path.dirname(file));
+    assert.equal(opts.timeout,600000);
+    done(null);
+  };
+  assert.equal(await installRuntime(local,launch),true);
+  for (const invalid of [undefined,'','relative']) assert.equal(await installRuntime(invalid,launch),false);
+  assert.equal(calls,1);
+  assert.equal(await installRuntime(local,()=>{throw Error('private');}),false);
+  assert.equal(await installRuntime(local,(_f,_a,_o,done)=>done(Error('private'))),false);
+});
+
+for (const [name,initial,response,after,expected] of [
+  ['healthy',null,0,null,[]],
+  ['other damage','Extract again',0,null,['error']],
+  ['skip',missingRuntime,1,null,['ask']],
+  ['dismiss',missingRuntime,undefined,null,['ask']],
+  ['verified repair',missingRuntime,0,null,['ask','install','ready']],
+  ['unresolved',missingRuntime,0,missingRuntime,['ask','install','error']]
+]) test('runtime setup: '+name,async()=>{
+  const events=[];
+  let probes=0;
+  const dialog={
+    showErrorBox:(_title,message)=>{assert.equal(message,after||initial);events.push('error');},
+    showMessageBox:async options=>{
+      if(options.type==='info')events.push('ready');
+      else {assert.equal(options.defaultId,1);assert.equal(options.cancelId,1);events.push('ask');}
+      return {response};
+    }
+  };
+  await offerSetup('root',dialog,()=>probes++?after:initial,async()=>{events.push('install');return !!after;});
+  assert.deepEqual(events,expected);
+  assert.equal(probes,expected.includes('install')?2:1);
+});
