@@ -1,3 +1,18 @@
+# Business pilot recovery • 2026-12-19 Manila
+
+[Run 42](https://github.com/villartadh/Rush-ID-App/actions/runs/50168468159) at f7a912132bfba384f5e40ad721ec1684ca95720e failed both source comparisons on the added snapshot preface. Repair 1 restores the exact accepted snapshot and preserves the preface here. No CI exclusions changed. Last green [run 41](https://github.com/villartadh/Rush-ID-App/actions/runs/49938776953). Verify the repair before integrating photo-to-order work.
+
+# Current continuation — 2026-12-18
+
+This section supersedes the historical candidate status below; historical release records are retained unchanged.
+
+- v0.12.121 remains immutable; v0.13.5 was not promoted. v0.13.6 was owner-authorized and published at aa83823d538a0181d9f05f205c6d2f6f6c5f8968. See [acceptance issue #1](https://github.com/villartadh/Rush-ID-App/issues/1) for exact CI, native scaling and owner-attestation provenance. Human evidence was not independently inspected.
+- Active Business Layer source checkpoint: e2f25dd43b09a9857ba6cca89986e99eed84530d. [Issue #2](https://github.com/villartadh/Rush-ID-App/issues/2) is the live acceptance queue (4/7 exit criteria complete). Standalone EXE and Step 4 PNG export engineering evidence already exist; do not rebuild unchanged candidates merely to repeat proof.
+- Next: photo-to-order handoff engineering verification, then clean Windows prerequisite/setup, native dialogs, retention and rollback. Operator and applicable physical print acceptance remain open. No production promotion of v0.14 is authorized by existing engineering results.
+- Root package and lockfile remain v0.13.6; generated Business pilot is v0.14.0. Keep LDC separate, preserve accepted source and data, use synthetic fixtures only in public evidence.
+
+---
+
 # Business pilot • Step 4 sheet export • 2026-12-17 Manila
 
 - Last integrated [339b996](https://github.com/villartadh/Rush-ID-App/commit/339b9968e19af31bf50a9f93ce15a3ca006202ae) passed [candidate](https://github.com/villartadh/Rush-ID-App/actions/runs/49932552953) and [development](https://github.com/villartadh/Rush-ID-App/actions/runs/49933572190) 7/7. The model rate limit incident is resolved. [Issue #2](https://github.com/villartadh/Rush-ID-App/issues/2) holds standalone build evidence, 4 of 7 criteria. Accepted v0.13.6 and root package identities remain frozen.
