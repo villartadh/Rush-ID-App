@@ -120,4 +120,14 @@ function exportAction(dialog, photoUrl) {
   };
 }
 
-module.exports = { currentSheet, printPng, writeNew, exportAction };
+// Only a bounded sheet count crosses the photo window boundary.
+async function reviewedCount(parent, photoUrl, authorized) {
+  const trusted = () => parent && !parent.isDestroyed() &&
+    parent.webContents.getURL() === photoUrl && authorized();
+  if (!trusted()) return null;
+  const total = await parent.webContents.executeJavaScript(
+    '(' + currentSheet.toString() + ')()?.total ?? null');
+  return trusted() && Number.isSafeInteger(total) && total > 0 && total <= 10000 ? total : null;
+}
+
+module.exports = { reviewedCount, currentSheet, printPng, writeNew, exportAction };

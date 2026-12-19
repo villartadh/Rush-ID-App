@@ -13,6 +13,15 @@ function createBusinessWindowController({root}){
   let win,store,admin,action;
   function trusted(event){return win&&!win.isDestroyed()&&event.sender===win.webContents&&event.senderFrame===win.webContents.mainFrame&&event.senderFrame.url===url;}
   function handle(name,fn){ipcMain.handle(name,async(event,...args)=>{if(!trusted(event))return {ok:false,code:'UNTRUSTED'};try{return await fn(...args);}catch{return {ok:false,error:'Operation unavailable.'};}});}
+  handle('business:sheetCount',async token=>{
+    const owner=win, access=admin;
+    const authorized=()=>owner===win&&!owner.isDestroyed()&&access===admin&&access.requireAdmin(token).ok;
+    if(!authorized())return {ok:false,code:'ADMIN_REQUIRED'};
+    const photoUrl=pathToFileURL(path.resolve(__dirname,'../src/index.html')).href;
+    const total=await require('./save-sheet.cjs').reviewedCount(owner.getParentWindow(),photoUrl,authorized);
+    if(!authorized())return {ok:false,code:'ADMIN_REQUIRED'};
+    return total===null?{ok:false,code:'NO_SHEET'}:{ok:true,total};
+  });
   handle('business:status',()=>admin.getStatus());
   handle('business:setup',(pin,confirm)=>fs.existsSync(admin.file)?{ok:false,error:'Existing credential cannot be replaced here.'}:admin.setup(pin,confirm));
   handle('business:unlock',pin=>admin.unlock(pin));

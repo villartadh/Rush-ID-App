@@ -1,3 +1,7 @@
+# Step 4 to Business order draft • 2026-12-19 Manila
+
+Parent 29037341c524f9e667e932bd7997af4165fed942 [repair run 43](https://github.com/villartadh/Rush-ID-App/actions/runs/50440101425) passed both foundation jobs. Check all seven jobs on parent and candidate before integration. In an unlocked integrated workspace, enter a new order ID, select a per-sheet service and use Step 4 sheet count. This imports the total number of 4×6 layout sheets, excluding printer copies. Verify the quantity and choose Create order explicitly. No photos, paths, vault IDs or automatic charges cross into Business. No persistent photo link. Local sheet and standalone adapter tests 14/14 passed. Hosted EXE workflow and operator proof remain separate. See issue #2 for outstanding acceptance.
+
 # Business pilot recovery • 2026-12-19 Manila
 
 [Run 42](https://github.com/villartadh/Rush-ID-App/actions/runs/50168468159) at f7a912132bfba384f5e40ad721ec1684ca95720e failed both source comparisons on the added snapshot preface. Repair 1 restores the exact accepted snapshot and preserves the preface here. No CI exclusions changed. Last green [run 41](https://github.com/villartadh/Rush-ID-App/actions/runs/49938776953). Verify the repair before integrating photo-to-order work.

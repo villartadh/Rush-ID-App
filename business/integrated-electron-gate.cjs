@@ -19,6 +19,11 @@ async function main(){
     assert.equal(await biz.evaluate(async()=> (await window.RushBusiness.action('catalog',null,{})).code),'ADMIN_REQUIRED');
     await biz.locator('#pin').fill('123456');await biz.locator('#confirm').fill('123456');await biz.locator('#unlock').click();await biz.waitForFunction(()=>document.getElementById('status').textContent.includes('PIN configured.'));
     await biz.locator('#pin').fill('123456');await biz.locator('#unlock').click();await biz.waitForFunction(()=>document.getElementById('status').textContent.includes('workspace unlocked'));
+    assert.equal(await biz.evaluate(async()=> (await window.RushBusiness.sheetCount(null)).code),'ADMIN_REQUIRED');
+    await biz.locator('#quantity').fill('7');
+    await biz.locator('#useSheets').click();
+    await biz.waitForFunction(()=>document.getElementById('status').textContent.includes('Review a ready sheet'));
+    assert.equal(await biz.locator('#quantity').inputValue(),'7');
     stage='business data';await biz.locator('#serviceId').fill('synthetic-id');await biz.locator('#serviceName').fill('Synthetic ID');await biz.locator('#price').fill('100');await biz.locator('#saveService').click();await biz.waitForFunction(()=>document.getElementById('status').textContent==='Service saved.');
     stage='close and reopen';await biz.close();assert.equal(await photo.locator('#photoState').textContent(),before);assert(await photo.locator('#step1Continue').isDisabled());
     const reopened=await open();await reopened.waitForFunction(()=>!document.getElementById('unlock').disabled);assert(await reopened.locator('#workspace').isHidden());await reopened.locator('#pin').fill('123456');await reopened.locator('#unlock').click();await reopened.waitForFunction(()=>document.getElementById('catalog').textContent.includes('Synthetic ID'));

@@ -83,6 +83,44 @@ const CURRENT_RELEASE =`],
           dialog.showSaveDialog = save;
         }
       }, savedPath);
+      const expectedSheets = await page.evaluate(() => getLayout().sheets.length);
+      const [workspace] = await Promise.all([
+        electronApp.waitForEvent('window',{timeout:15000}),
+        electronApp.evaluate(({Menu})=>Menu.getApplicationMenu().getMenuItemById('rush-business-workspace').click())
+      ]);
+      try {
+        const waitStatus = text => workspace.waitForFunction(
+          msg=>document.getElementById('status').textContent.includes(msg),text,{timeout:12000});
+        await waitStatus('Administrator access required');
+        await workspace.fill('#pin','123456');
+        await workspace.fill('#confirm','123456');
+        await workspace.click('#unlock');
+        await waitStatus('PIN configured');
+        await workspace.fill('#pin','123456');
+        await workspace.click('#unlock');
+        await waitStatus('workspace unlocked');
+        await workspace.fill('#serviceId','sheet-test');
+        await workspace.fill('#serviceName','Synthetic sheet');
+        await workspace.fill('#price','10');
+        await workspace.check('#active');
+        await workspace.click('#saveService');
+        await waitStatus('Service saved');
+        await workspace.fill('#orderId','sheet-order-1');
+        await workspace.fill('#quantity',expectedSheets===1?'2':'1');
+        await workspace.click('#useSheets');
+        await waitStatus('Imported ');
+        if (await workspace.inputValue('#quantity')!==String(expectedSheets) ||
+            await workspace.textContent('#orderSummary')) throw Error('Unexpected draft handoff');
+        await workspace.click('#createOrder');
+        await waitStatus('Order created');
+        if (await workspace.textContent('#ledgerOrder')!=='Order sheet-order-1')
+          throw Error('Unexpected order after handoff');
+        await workspace.click('#lock');
+        await workspace.locator('#workspace').waitFor({state:'hidden'});
+        if (await workspace.inputValue('#quantity')!=='1') throw Error('Draft remained after lock');
+      } finally { await workspace.close(); }
+      if (await page.evaluate(()=>document.getElementById('printPreviewImage').src)!==reviewedSheet)
+        throw Error('Handoff changed the reviewed photo');
       const saved = fs.readFileSync(savedPath);
       const sourceRaster = decodePngDataUrl(reviewedSheet).buffer;
       const chunks = (png, kind) => {

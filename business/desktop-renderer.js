@@ -5,7 +5,7 @@ const status=message=>{$('status').textContent=message;};
 function cents(value){if(!/^\d{1,10}(\.\d{1,2})?$/.test(value))throw Error('Enter a valid peso amount.');const [a,b='']=value.split('.');return Number(a)*100+Number(b.padEnd(2,'0'));}
 const peso=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(n/100);
 function clearLedger(){current=null;$('ledgerOrder').textContent='';$('ledger').replaceChildren();$('recordedPayment').replaceChildren();$('receiptView').textContent='';$('refundConfirm').checked=false;$('cancelConfirm').checked=false;$('refundId').value='';$('refundAmount').value='';}
-function hide(){clearLedger();clearWorklist();$('worklistPrefix').value='';$('worklistStatus').value='all';$('backupSelect').replaceChildren();$('backupView').textContent='';$('recoveryConfirm').checked=false;$('reportView').textContent='';$('reportServices').replaceChildren();token=null;expiry=0;current=null;revision=0;$('workspace').hidden=true;$('lock').hidden=true;$('auth').hidden=false;$('catalog').replaceChildren();$('service').replaceChildren();$('orderSummary').textContent='';for(const id of ['serviceId','serviceName','price','orderId','paymentId','amount'])$(id).value='';}
+function hide(){$('quantity').value='1';clearLedger();clearWorklist();$('worklistPrefix').value='';$('worklistStatus').value='all';$('backupSelect').replaceChildren();$('backupView').textContent='';$('recoveryConfirm').checked=false;$('reportView').textContent='';$('reportServices').replaceChildren();token=null;expiry=0;current=null;revision=0;$('workspace').hidden=true;$('lock').hidden=true;$('auth').hidden=false;$('catalog').replaceChildren();$('service').replaceChildren();$('orderSummary').textContent='';for(const id of ['serviceId','serviceName','price','orderId','paymentId','amount'])$(id).value='';}
 async function call(op,p={}){const r=await api.action(op,token,p);if(!r.ok){if(r.code==='ADMIN_REQUIRED')hide();throw Error(r.error||'Request rejected.');}if(!token||Date.now()>=expiry){hide();throw Error('Administrator session expired.');}return r.value;}
 async function catalog(){const c=await call('catalog');revision=c.revision;$('catalog').replaceChildren();$('service').replaceChildren();for(const s of c.services){const li=document.createElement('li');li.textContent=s.name+' — '+peso(s.unitPriceCentavos)+(s.active?'':' (inactive)');$('catalog').append(li);if(s.active){const o=document.createElement('option');o.value=s.serviceId;o.textContent=s.name;$('service').append(o);}}}
 async function loadOrder(){
@@ -65,6 +65,17 @@ async function run(fn){if(busy)return;busy=true;try{await fn();}catch(e){status(
 $('unlock').onclick=()=>run(async()=>{const pin=$('pin').value,confirm=$('confirm').value;$('pin').value='';$('confirm').value='';if(!configured){const r=await api.setup(pin,confirm);if(!r.ok)throw Error(r.error);configured=true;$('confirmLabel').hidden=true;$('unlock').textContent='Unlock';status('PIN configured. Enter it to unlock.');return;}const r=await api.unlock(pin);if(!r.ok)throw Error(r.error);token=r.token;expiry=r.expiresAt;$('auth').hidden=true;$('workspace').hidden=false;$('lock').hidden=false;await catalog();await refreshBackups();await loadWorklist();status('Business workspace unlocked.');});
 $('lock').onclick=()=>run(async()=>{await api.lock(token);hide();status('Workspace locked.');});
 $('saveService').onclick=()=>run(async()=>{await call('saveService',{service:{serviceId:$('serviceId').value,name:$('serviceName').value,unitPriceCentavos:cents($('price').value),active:$('active').checked},expectedRevision:revision});await catalog();status('Service saved.');});
+$('useSheets').onclick=()=>run(async()=>{
+  if(!token||current)throw Error('Start a new order before importing sheets.');
+  const session=token, field=$('quantity'), before=field.value, id=$('orderId').value;
+  const r=await api.sheetCount(session);
+  if(session!==token)return;
+  if(r.code==='ADMIN_REQUIRED'||Date.now()>=expiry){hide();throw Error('Unlock the workspace again.');}
+  if(!r.ok)throw Error('Review a ready sheet in Step 4 of the photo window first.');
+  if(field.value!==before||id!==$('orderId').value||current)throw Error('Draft changed. Import again.');
+  field.value=String(r.total);
+  status('Imported '+r.total+' sheet(s). Check the per-sheet service and quantity before creating the order.');
+});
 $('createOrder').onclick=()=>run(async()=>{await call('createOrder',{orderId:$('orderId').value,selections:[{serviceId:$('service').value,quantity:Number($('quantity').value)}],at:new Date().toISOString(),expectedCatalogRevision:revision});await loadOrder();await loadWorklist();status('Order created.');});
 $('findOrder').onclick=()=>run(loadOrder);
 $('payment').onclick=()=>run(async()=>{await call('payment',{paymentId:$('paymentId').value,orderId:$('orderId').value,amountCentavos:cents($('amount').value),method:$('method').value,at:new Date().toISOString()});await loadOrder();await loadWorklist();status('Payment recorded locally.');});

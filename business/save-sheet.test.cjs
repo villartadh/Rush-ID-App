@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
 const { crc32, deflateSync } = require('node:zlib');
-const { currentSheet, printPng, writeNew, exportAction } = require('./save-sheet.cjs');
+const { reviewedCount, currentSheet, printPng, writeNew, exportAction } = require('./save-sheet.cjs');
 
 function chunk(type, bytes) {
   const data = Buffer.concat([Buffer.from(type), bytes]);
@@ -133,4 +133,22 @@ test('another window cannot trigger an export', async t => {
   s.parent.webContents.executeJavaScript=async()=>assert.fail('must not read a different page');
   await s.save(s.parent);
   assert.equal(s.messages.length,0);
+});
+
+test('only the reviewed sheet count leaves the photo page',async()=>{
+  const url='file:///trusted';
+  const parent={isDestroyed:()=>false,webContents:{getURL:()=>url,executeJavaScript:async script=>
+    vm.runInNewContext(script,{document:{body:{dataset:{workflowStep:'4'}},getElementById:id=>id==='printJob'?{disabled:false}:{complete:true,naturalWidth:1800,naturalHeight:1200,src:png}},
+      state:{printing:false,printPreviewSheet:0},getLayout:()=>({sheets:[{},{}]}),printPaperPixels:()=>({dpi:300}),drawPrintSheetCanvas:()=>({toDataURL:()=>png})})}};
+  assert.equal(await reviewedCount(parent,url,()=>true),2);
+  assert.equal(await reviewedCount(parent,url,()=>false),null);
+  assert.equal(await reviewedCount(parent,'file:///other',()=>true),null);
+  assert.equal(await reviewedCount(null,url,()=>true),null);
+  for(const bad of [0,-1,1.5,10001,'2',{png},null]){
+    parent.webContents.executeJavaScript=async()=>bad;
+    assert.equal(await reviewedCount(parent,url,()=>true),null);
+  }
+  let unlocked=true;
+  parent.webContents.executeJavaScript=async()=>{unlocked=false;return 3;};
+  assert.equal(await reviewedCount(parent,url,()=>unlocked),null);
 });
