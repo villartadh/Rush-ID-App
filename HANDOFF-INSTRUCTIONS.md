@@ -1,3 +1,9 @@
+# Windows per-user pilot installer and compatible rollback
+
+[Runtime setup 955e3be](https://github.com/villartadh/Rush-ID-App/actions/runs/50444964507) passed seven jobs after one transient 100% display probe failure. New candidate embeds the verified ZIP in an unsigned engineering setup EXE. Install folders are under %LOCALAPPDATA%\\RushID-Pilots by commit prefix. Close all instances before switching. The shared pilot database stays separate from accepted v0.13.6. Only switch between compatible pilot schemas. Preserve backups before an upgrade. Never overwrite a live database.
+
+Local synthetic packaging passed 22 tests. CI builds the prior f6c2562 payload from pinned source using the same runtime inputs, seeds synthetic transactions, installs the candidate, checks duplicate refusal, database hash and installed bytes, then runs current → prior → current. This exercises compatible app switching only. Clean Windows with missing runtimes, interactive dialogs, physical and operator acceptance remain open. No production release.
+
 # Windows photo prerequisite setup • 2026-12-19 Manila
 
 Photo order draft f6c25625154b4a86a107cc21b06b1b88256e0a3f passed [candidate 44](https://github.com/villartadh/Rush-ID-App/actions/runs/50440263121) and [development 45](https://github.com/villartadh/Rush-ID-App/actions/runs/50440863519), seven jobs each. The installer prompt is limited to the packaged Windows primary instance when the probe detects missing Visual C++ libraries. Skip is the default. Start setup uses the exact x64 WinGet package interactively, then rechecks actual imports. Manual Microsoft guidance remains available. Local 12 runtime and 21 packaging tests passed with synthetic failure paths. A hosted machine with prerequisites already present does not prove installation on a fresh Windows system. Keep clean Windows setup, operator acceptance, installer retention and rollback open. No production promotion.

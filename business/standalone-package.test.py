@@ -89,6 +89,21 @@ class StandalonePackaging(unittest.TestCase):
         with zipfile.ZipFile(archive) as z:
             self.assertEqual(set(z.namelist()), set(files) | {B.MANIFEST})
 
+    def test_setup_binds_exact_zip_and_source(self):
+        self.build()
+        archive = next(self.output.glob("*.zip"))
+        source = runpy.run_path(str(pathlib.Path(__file__).with_name("build-pilot-setup.py")))["source"]
+        code = source(archive, SHA)
+        self.assertIn(B.digest(archive), code)
+        self.assertIn(SHA[:12], code)
+        with self.assertRaises(ValueError):
+            source(archive, "b" * 40)
+        with self.assertRaises(ValueError):
+            source(archive, "../outside")
+        archive.write_bytes(archive.read_bytes() + b"tampered")
+        with self.assertRaises(ValueError):
+            source(archive, SHA)
+
     def fails(self):
         with self.assertRaises((ValueError, FileNotFoundError, FileExistsError)):
             self.build()

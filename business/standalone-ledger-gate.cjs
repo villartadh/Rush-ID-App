@@ -103,7 +103,10 @@ async function main() {
   assert.equal(process.platform,'win32');
   assert.equal(process.env.GITHUB_ACTIONS,'true');
   assert.equal(process.env.RUSH_HOSTED_RUNNER,'github-hosted');
-  const root = path.resolve(process.argv[2]);
+  const current = path.resolve(process.argv[2]);
+  const previous = path.resolve(process.argv[4]);
+  assert.notEqual(current, previous);
+  let root = previous;
   const baseline = path.resolve(process.argv[3]);
   assert.equal(require(path.join(baseline,'package.json')).version,'0.13.6');
   const profile = path.join(process.env.APPDATA,'Rush-ID-Integration-Pilot');
@@ -118,6 +121,7 @@ async function main() {
   async function open(first) {
     app = await _electron.launch({executablePath:path.join(root,'Rush ID Maker.exe'),args:[],cwd:root,env,timeout:30000});
     const identity = await app.evaluate(({app}) => [app.isPackaged, app.getVersion(), app.getPath('userData')]);
+    assert.equal(await app.evaluate(({app})=>app.getPath('exe')),path.join(root,'Rush ID Maker.exe'));
     assert.deepEqual(identity,[true,'0.14.0',profile]);
     const photo = await app.firstWindow();
     await photo.locator('#photoState').waitFor({state:'visible'});
@@ -143,6 +147,20 @@ async function main() {
     await app.close(); app=null;
     const before = hash(ledger);
     console.log('PASS: fresh default pilot profile, two orders, payment replay, refund, report, backup and separate recovery copy.');
+    stage = 'install over populated pilot profile without replacing prior build';
+    const {spawnSync} = require('node:child_process');
+    assert(!fs.existsSync(current));
+    for (const expected of [0,3]) {
+      const setup = spawnSync(process.env.RUSH_SETUP,['/install-only'],{timeout:180000});
+      assert.ifError(setup.error);
+      assert.equal(setup.status,expected);
+      assert.equal(hash(ledger),before);
+    }
+    const verify = spawnSync('python',['business/verify-standalone-extraction.py',
+      'standalone-output/rush-id-v0.14.0-standalone-windows-x64.zip',current,process.env.GITHUB_SHA],
+      {stdio:'inherit',timeout:120000});
+    assert.ifError(verify.error);
+    assert.equal(verify.status,0);
     stage = 'accepted source rollback rehearsal';
     const isolated = path.join(temp,'accepted');
     app = await _electron.launch({executablePath:require('electron'),args:[baseline],cwd:baseline,
@@ -151,18 +169,22 @@ async function main() {
     await (await app.firstWindow()).locator('#photoState').waitFor({state:'visible'});
     await app.close(); app=null;
     assert.equal(hash(ledger),before);
-    stage = 'pilot relaunch and retained orders';
-    const reopened = await open(false);
-    assert.equal(await reopened.locator('#backupSelect').inputValue(),saved.backup);
-    for (const [id,status,count] of [['order-a','completed',2],['order-b','cancelled',2]]) {
-      await reopened.getByRole('button',{name:'Open order '+id,exact:true}).click();
-      await reopened.waitForFunction(expected => document.getElementById('orderSummary').textContent.startsWith(expected) && !busy,status);
-      assert.equal(await reopened.locator('#ledger li').count(),count);
+    for (const folder of [current, previous, current]) {
+      root = folder;
+      stage = 'retention in installed build ' + path.basename(root);
+      const reopened = await open(false);
+      assert.equal(await reopened.locator('#backupSelect').inputValue(),saved.backup);
+      for (const [id,status,count] of [['order-a','completed',2],['order-b','cancelled',2]]) {
+        await reopened.getByRole('button',{name:'Open order '+id,exact:true}).click();
+        await reopened.waitForFunction(expected => document.getElementById('orderSummary').textContent.startsWith(expected) && !busy,status);
+        assert.equal(await reopened.locator('#ledger li').count(),count);
+      }
+      await reopened.locator('#report').click();
+      await reopened.waitForFunction(() => document.getElementById('status').textContent==='Daily report displayed.');
+      assert.equal(await reopened.locator('#reportView').textContent(),saved.report);
+      await app.close(); app=null;
     }
-    await reopened.locator('#report').click();
-    await reopened.waitForFunction(() => document.getElementById('status').textContent==='Daily report displayed.');
-    assert.equal(await reopened.locator('#reportView').textContent(),saved.report);
-    await app.close(); app=null;
+    console.log('PASS: previous to current to previous to current, retained synthetic orders, ledger, report and backup.');
     console.log('PASS: isolated accepted source launch left pilot DB hash unchanged. Pilot restart retained orders, ledger, report and backup.');
   } catch {
     throw Error('Standalone ledger gate failed at ' + stage);

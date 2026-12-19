@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'candidate/v0.14.0-pilot-installer') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -53,7 +53,7 @@ jobs:
           git config --global core.longpaths true
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
+          ref: ${{ (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'candidate/v0.14.0-pilot-installer') && 'aa83823d538a0181d9f05f205c6d2f6f6c5f8968' || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -117,7 +117,7 @@ jobs:
       - name: Real seven-photo Step 2 YuNet engineering gate
         run: node tools/hosted-windows-ai-gate.cjs
   business-foundation:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'candidate/v0.14.0-pilot-installer')
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -138,7 +138,7 @@ jobs:
       - name: Business pricing, catalog, order, transaction, reporting, refund and backup tests
         run: node --test business/quote.test.cjs business/catalog-order.test.cjs business/store.test.cjs business/report.test.cjs business/refund.test.cjs business/backup.test.cjs business/desktop-service.test.cjs business/save-sheet.test.cjs
   business-desktop:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'candidate/v0.14.0-pilot-installer')
     name: Windows Business desktop pilot
     runs-on: windows-latest
     timeout-minutes: 15
@@ -157,7 +157,7 @@ jobs:
       - name: Hosted integrated photo and business workspace
         run: node business/integrated-electron-gate.cjs
   business-packaged-pilot:
-    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup')
+    if: (github.ref_name == 'development/business-layer' || github.ref_name == 'candidate/v0.14.0-doc-integrity' || github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'candidate/v0.14.0-pilot-installer')
     name: Windows versioned Business pilot archive
     runs-on: windows-latest
     timeout-minutes: 35
@@ -259,7 +259,7 @@ jobs:
 
 
   standalone-windows:
-    if: github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'development/business-layer'
+    if: github.ref_name == 'candidate/v0.14.0-standalone-windows' || github.ref_name == 'candidate/v0.14.0-windows-prerequisites' || github.ref_name == 'candidate/v0.14.0-sheet-export' || github.ref_name == 'candidate/v0.14.0-photo-order' || github.ref_name == 'candidate/v0.14.0-runtime-setup' || github.ref_name == 'candidate/v0.14.0-pilot-installer' || github.ref_name == 'development/business-layer'
     name: Windows LDC-free standalone engineering distribution
     runs-on: windows-latest
     timeout-minutes: 30
@@ -327,16 +327,53 @@ jobs:
           ref: aa83823d538a0181d9f05f205c6d2f6f6c5f8968
           path: standalone-rollback
           persist-credentials: false
-      - name: Default profile, Business ledger, recovery and accepted-source switch
+      - name: Build prior Business payload and test side-by-side installation
+        shell: pwsh
+        run: |
+          $old = 'f6c25625154b4a86a107cc21b06b1b88256e0a3f'
+          git worktree add --detach prior-source $old
+          if ($LASTEXITCODE) { throw 'Previous checkout failed' }
+          python prior-source/business/build-pilot-candidate.py --source prior-source --expected $old --output prior-pilot
+          if ($LASTEXITCODE) { throw 'Previous source build failed' }
+          python prior-source/business/build-standalone-windows.py --pilot-zip prior-pilot/rush-id-v0.14.0-business-pilot.zip --electron node_modules/electron/dist --runtime standalone-python --models standalone-models --output prior-output --expected $old
+          if ($LASTEXITCODE) { throw 'Previous distribution failed' }
+          foreach ($commit in @($old, $env:GITHUB_SHA)) {
+            $folder = if ($commit -eq $old) { 'prior-output' } else { 'standalone-output' }
+            $key = $commit.Substring(0,12)
+            $target = Join-Path $env:LOCALAPPDATA "RushID-Pilots\$key"
+            if (Test-Path -LiteralPath $target) { throw 'Unexpected existing build' }
+            python business/build-pilot-setup.py $folder $commit
+            if ($LASTEXITCODE) { throw 'Installer build failed' }
+            $setup = (Resolve-Path "$folder/Rush-ID-Pilot-Setup-$key.exe").Path
+            if ($commit -eq $old) {
+              foreach ($expected in @(0,3)) {
+                $process = Start-Process -FilePath $setup -ArgumentList '/install-only' -Wait -PassThru
+                if ($process.ExitCode -ne $expected) { throw "Unexpected setup exit $($process.ExitCode)" }
+              }
+              python business/verify-standalone-extraction.py "$folder/rush-id-v0.14.0-standalone-windows-x64.zip" $target $commit
+              if ($LASTEXITCODE) { throw 'Installed bytes differ' }
+            } else {
+              "RUSH_SETUP=$setup" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+            }
+            $variable = if ($commit -eq $old) { 'RUSH_PREVIOUS' } else { 'RUSH_CURRENT' }
+            "$variable=$target" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          }
+      - name: Installed upgrade, downgrade, retention, recovery and accepted-source switch
         env:
           RUSH_HOSTED_RUNNER: ${{ runner.environment }}
-        run: node business/standalone-ledger-gate.cjs "$env:RUSH_DISTRIBUTION" standalone-rollback
+        run: node business/standalone-ledger-gate.cjs "$env:RUSH_CURRENT" standalone-rollback "$env:RUSH_PREVIOUS"
       - uses: actions/upload-artifact@v4
         with:
           name: rush-id-v0.14.0-standalone-windows-x64-engineering
           path: |
             standalone-output/*.zip
-            standalone-output/*.sha256
+            standalone-output/*.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rush-id-v0.14.0-windows-pilot-setup
+          path: |
+            standalone-output/*.exe
+            standalone-output/*.exe.sha256
           if-no-files-found: error
           retention-days: 14
 
