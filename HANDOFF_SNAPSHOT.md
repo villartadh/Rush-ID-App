@@ -4,7 +4,9 @@ Accepted immutable production release: [v0.13.6](https://github.com/villartadh/R
 
 Current Business engineering checkpoint: 2d9760f5e6f8699fc1b07fc2dace5fddcbe00e56. [CI run 50460457520](https://github.com/villartadh/Rush-ID-App/actions/runs/50460457520) has seven successful jobs. This is hosted engineering evidence, not operator acceptance. Root package remains v0.13.6; generated pilot is v0.14.0. [Issue #2](https://github.com/villartadh/Rush-ID-App/issues/2) is the live exit-criteria tracker.
 
-Next: preserve the exact [Windows setup artifact](https://github.com/villartadh/Rush-ID-App/actions/runs/50460457520/artifacts/17299050770) before expiration; verify clean Windows without developer tooling, operator photo-to-order and native export, retention and rollback, and applicable physical print acceptance. Do not repeat accepted baseline gates without a relevant change. No production promotion for v0.14.0 yet. Historical entries below are not current instructions; current owner direction and issues #1/#2 supersede them.
+Installer preservation: the exact [Windows setup artifact](https://github.com/villartadh/Rush-ID-App/actions/runs/50460457520/artifacts/17299050770) was downloaded, independently checksum-verified and archived in the owner's persistent file library in the preceding development session (stored-copy rehash pending). Outer SHA-256: `366906e0a8e45e609429a358cf48685a609504b98c9504e1d135a7187dea9584`. Artifact metadata and seven successful CI jobs rechecked on 2026-12-22. No private archive locator is published here.
+
+Next: verify clean Windows without developer tooling, operator photo-to-order and native export, retention and rollback, and applicable physical print acceptance. Do not repeat accepted baseline gates without a relevant change. No production promotion for v0.14.0 yet. Historical entries below are not current instructions; current owner direction and issues #1/#2 supersede them.
 
 ---
 
