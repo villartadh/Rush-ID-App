@@ -1,3 +1,11 @@
+## Current roadmap — 2026-12-22
+
+Advanced AI Phase 1 is accepted in immutable v0.13.6 (aa83823d538a0181d9f05f205c6d2f6f6c5f8968); see [owner acceptance #1](https://github.com/villartadh/Rush-ID-App/issues/1). v0.12.121 remains protected and v0.13.5 was not promoted. Current scope is the v0.14.0 Business pilot, generated from the v0.13.6 root package. Prioritize installer preservation, clean Windows prerequisites, operator photo-to-order, native export, retention/rollback and applicable physical print acceptance before promotion. Track exit criteria in [#2](https://github.com/villartadh/Rush-ID-App/issues/2). Later AI phases remain deferred, not silently accepted or deleted.
+
+---
+
+Historical records below are retained verbatim; they are not current instructions.
+
 ## Current v0.13.6 candidate
 Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
 
