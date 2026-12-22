@@ -1,3 +1,11 @@
+## Current open gates — 2026-12-22
+
+The historical v0.13.6 candidate gates below are superseded by [accepted release #1](https://github.com/villartadh/Rush-ID-App/issues/1), including owner attestation (not independently inspected human evidence). The v0.14.0 Business pilot remains unpromoted. Open: durable installer preservation, clean Windows prerequisites (including Visual C++ runtime), operator photo-to-order and native export, full retention/rollback acceptance, and applicable physical print acceptance. See [live tracker #2](https://github.com/villartadh/Rush-ID-App/issues/2). Do not repeat accepted baseline gates absent relevant changes.
+
+---
+
+Historical records below are retained verbatim; they are not current instructions.
+
 ## Current v0.13.6 candidate
 Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
 
