@@ -1,3 +1,11 @@
+## Current test priorities — 2026-12-22
+
+Preserve immutable v0.12.121 and accepted v0.13.6; see [acceptance #1](https://github.com/villartadh/Rush-ID-App/issues/1). Business pilot source 2d9760f5e6f8699fc1b07fc2dace5fddcbe00e56 has hosted engineering evidence in [run 50460457520](https://github.com/villartadh/Rush-ID-App/actions/runs/50460457520). This is not clean-machine or operator acceptance. Test exact standalone package on isolated clean Windows without developer tools: prerequisites, launch, synthetic photo-to-order, native 4x6 300 DPI export, payments, recovery, retention and rollback. Record exact package hashes and applicable physical print evidence separately in [#2](https://github.com/villartadh/Rush-ID-App/issues/2). Preserve historical assertions and baseline/candidate lane separation; no root version bump.
+
+---
+
+Historical records below are retained verbatim; they are not current instructions.
+
 ## Current v0.13.6 candidate
 Mixed-lighting advisory repair; development checkpoint d92b654 passed hosted Windows seven-photo test (8/8). Exact v0.13.6 engineering and native acceptance pending. See [release dossier](docs/releases/v0.13.6/RELEASE-DOSSIER-v0.13.6.md).
 
